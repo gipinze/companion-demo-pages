@@ -128,7 +128,7 @@ img{max-width:100%;display:block}
 .pubs{border-block:1px solid var(--cp-line);background:var(--neuwo-color-body-bg);padding-block:clamp(28px,4vw,44px);display:grid;gap:18px}
 .pubs p.h{text-align:center;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
 .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq .row{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite}
+.mq .row{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite reverse}
 .mq.rev .row{animation-direction:reverse;animation-duration:56s}
 .mq:hover .row{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
