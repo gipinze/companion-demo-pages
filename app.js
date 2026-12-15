@@ -215,7 +215,7 @@ const PLACE = [["top", "Sticky top", ["728x90", "970x90", "970x250"], "320x50"],
 const PIDS = PLACE.map(p => p[0]);
 const placeOf = id => PLACE.find(p => p[0] === id);
 const dims = t => t.split("x").map(Number);
-const DEF = { mode: "anchored", order: IDS.slice(), on: ["summary", "also", "questions", "ask"], helpful: true, ad: true, adPage: true, adPos: "aboveAsk", theme: "light", accent: ACCENT, title: "", width: "desktop",
+const DEF = { mode: "anchored", order: IDS.slice(), on: ["summary", "simple", "also", "questions", "ask"], helpful: true, ad: true, adPage: true, adPos: "aboveAsk", theme: "light", accent: ACCENT, title: "", width: "desktop",
     cardAd: 0, pg: { top: 0, bottom: 0, rails: 0, feed: 0, also: 0 }, feedEvery: 2, feedMax: 2, scope: "article" };
 const SCOPES = ["article", "auto", "site"]; // pg: size index per place, -1 = off
 const clone = s => JSON.parse(JSON.stringify(s));
