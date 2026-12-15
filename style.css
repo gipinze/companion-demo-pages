@@ -216,6 +216,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .c-chip.c-sm{min-height:36px;font-size:13px}
 .c-ci svg{width:16px;height:16px;display:block}
 .c-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--c-soft);font-size:14.5px}
+.c-lnote{margin:10px 0 0;font-size:13px;color:var(--c-muted)}
 .c-note p{margin:0 0 6px}.c-note p:last-child{margin:0}
 .c-pq{margin:6px 0 10px;font-weight:700;color:var(--c-strong)}
 .c-opt{display:block;width:100%;min-height:44px;margin:0 0 8px;padding:10px 14px;text-align:left;border-radius:10px;border:1px solid var(--c-line);background:var(--c-soft);font-size:14.5px}
@@ -745,3 +746,4 @@ svg.spark :is(.s1,.s2){stroke:none}
 .dots-l li::before{content:"";flex:none;width:6px;height:6px;margin-top:.5em;border-radius:50%;background:var(--green)}
 .look-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:28px 0 0}
 @media (max-width:860px){.lift{flex-direction:column;text-align:center}}
+.c-note:lang(ko){word-break:keep-all}
