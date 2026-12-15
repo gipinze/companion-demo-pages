@@ -284,18 +284,6 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .wshot .ph{aspect-ratio:16/9;max-height:380px;width:auto;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:24px;border:2px dashed color-mix(in srgb,var(--neuwo-color-warning-400) 55%,transparent);margin:14px;border-radius:var(--neuwo-radius-lg);color:var(--neuwo-color-text-muted)}
 .wshot .ph svg{width:34px;height:34px;color:var(--neuwo-color-warning-400)}
 .wshot figcaption{padding:0 18px 16px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
-.qpanel{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);background:var(--neuwo-color-surface-solid);overflow:hidden}
-.qpanel .qh{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--cp-line);font:600 var(--neuwo-font-size-sm) var(--neuwo-font-heading);color:var(--neuwo-color-heading)}
-.qpanel .qh span{font:400 var(--neuwo-font-size-xs) var(--neuwo-font-text);color:var(--neuwo-color-text-muted)}
-.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--cp-line)}
-.qrow:last-child{border-bottom:0}
-.qrow q{quotes:none;color:var(--neuwo-color-heading);font-size:.92rem}
-.qrow .cnt{font:600 .9rem var(--neuwo-font-heading);color:var(--neuwo-color-text-muted);grid-row:span 2}
-.qrow .meter{height:4px;border-radius:2px;background:var(--cp-line);overflow:hidden}
-.qrow .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
-.qrow .st{grid-column:1;display:flex;gap:6px;align-items:center;font-size:var(--neuwo-font-size-xs)}
-.st.ok{color:var(--neuwo-color-green-ink)}.st.gap{color:color-mix(in oklab,var(--neuwo-color-warning-400) 55%,white)}
-.st svg{width:13px;height:13px}
 .tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tcards>div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:22px;display:grid;gap:8px;align-content:start;background:var(--neuwo-color-surface-solid)}
 .tcards.t2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}
@@ -334,27 +322,9 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .sk-ask{display:flex;justify-content:space-between;align-items:center;margin:0 14px 14px;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);border-radius:999px;padding:6px 6px 6px 14px;font-size:.84rem;color:color-mix(in srgb,var(--tx) 78%,var(--bg))}
 .sk-go{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:.7rem;transition:background .3s}
 /* contextual intelligence */
-.ctx{display:grid;gap:10px}
-.cx{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-xl);padding:12px 14px;background:var(--neuwo-color-surface-solid);display:grid;gap:6px}
-.cx small,.bh{font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--neuwo-color-text-muted)}
-.cx p{color:var(--neuwo-color-heading);font-size:.92rem}
-.tg{display:flex;flex-wrap:wrap;gap:6px}
-.tg span{font-size:.74rem;padding:3px 10px;border-radius:var(--neuwo-radius-full);background:var(--cp-soft);color:var(--neuwo-color-blue-ink)}
-.tg span.g{background:var(--cp-gsoft);color:var(--neuwo-color-green-ink)}
-.bid{border:1px solid color-mix(in srgb,var(--neuwo-color-green) 45%,transparent);border-radius:var(--neuwo-radius-xl);padding:12px 14px;display:grid;gap:8px;background:color-mix(in srgb,var(--neuwo-color-green) 6%,var(--neuwo-color-surface-solid))}
-.bh{display:flex;align-items:center;gap:6px}.bh svg{width:14px;height:14px}
-.br{display:flex;justify-content:space-between;gap:12px;font-size:.86rem}
-.br .ok{color:var(--neuwo-color-green-ink);font-weight:600}.br .no{color:var(--neuwo-color-text-muted);font-weight:600}
 /* earn + why + dashboard */
 .tcards.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:860px){.tcards.t3{grid-template-columns:minmax(0,1fr)}}
-.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
-.dash>div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:22px;display:grid;gap:10px;align-content:start;background:var(--neuwo-color-surface-solid)}
-.dash h3{font-size:var(--neuwo-font-size-lg)}
-.dash ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.dash li{display:flex;gap:8px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text)}
-.dash li::before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:linear-gradient(135deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
-@media (max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}}
 @keyframes wv{50%{transform:scaleY(1)}}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .modes div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-lg);padding:8px;display:grid;gap:5px;aspect-ratio:4/3.4;align-content:start;position:relative;font-size:.72rem;color:var(--neuwo-color-text-muted)}
@@ -410,6 +380,82 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:var(--neuwo-space-6);align-items:ce
 footer neuwo-logo{--neuwo-logo-height:22px}
 footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted);max-width:72ch}
 
+/* The bid and the sample dashboard (js/motion.js), same as on the live demo site, in this page's colours */
+#bid-play,#dash{--tx:var(--neuwo-color-text);--tx2:var(--neuwo-color-text-muted);--edge:var(--cp-line);--blue:var(--neuwo-color-blue);--green:var(--neuwo-color-green)}
+.mo-pause{min-height:44px;padding:0 12px;border:0;background:none;color:var(--neuwo-color-text-muted);font:500 14px/1 var(--neuwo-font-heading);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.mo-pause:hover{color:var(--neuwo-color-heading)}
+.mo-pause[hidden]{display:none}
+@keyframes hpdot{from{opacity:.35;transform:none}to{opacity:1;transform:translateY(-3px)}}
+.bid{margin:0 0 16px}
+.bp{display:grid;grid-template-columns:minmax(0,1.1fr) 72px minmax(0,1.1fr) 72px minmax(0,.8fr);align-items:stretch}
+.bp p{margin:0}
+.bp-box{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;border:1px solid var(--edge);background:rgb(255 255 255/.03)}
+.bp-k{color:var(--tx2);font-size:13.5px;font-weight:600}
+.bp-q{align-self:flex-end;padding:10px 15px;border-radius:16px 16px 4px 16px;background:var(--blue);color:#04101c;font-size:15.5px;line-height:1.4}
+.bp-stay{margin-top:auto!important;padding:12px 14px;border:1px dashed rgb(148 163 184/.45);border-radius:12px;color:var(--tx2);font-size:14px;line-height:1.45}
+.bp-stay b{display:block;color:var(--tx)}
+.bp-ai dl{margin:0;display:grid;gap:8px}
+.bp-ai dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;background:rgb(10 165 195/.12);font-size:14.5px}
+.bp-ai dt{color:var(--tx2)}.bp-ai dd{margin:0;color:#fff;font-weight:600;text-align:right}
+.bp-b{display:flex;justify-content:space-between;padding:10px 14px;border-radius:10px;background:rgb(255 255 255/.05);color:var(--tx2);font-size:15px;font-weight:600}
+.bp-b::after{content:"Bid";opacity:0}
+.bp-b.bid{color:var(--tx)}.bp-b.bid::after{opacity:1}
+.bp-b.won{background:rgb(138 203 70/.18);color:#fff}.bp-b.won::after{content:"✓ Wins";color:#a9df6c}
+.bp-line{position:relative;align-self:center;height:2px;margin:0 8px;background:rgb(148 163 184/.35)}
+.bp-line i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--green);opacity:0}
+.bid.live .bp-q,.bid.live .bp-ai dl div,.bid.live .bp-b{transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,color .3s}
+.bid.live[data-step="0"] .bp-q{opacity:0;transform:translateY(10px)}
+.bid.live:is([data-step="0"],[data-step="1"],[data-step="2"]) .bp-ai dl div{opacity:0;transform:translateX(-14px)}
+.bid.live .bp-ai dl div:nth-child(2){transition-delay:.15s}.bid.live .bp-ai dl div:nth-child(3){transition-delay:.3s}.bid.live .bp-ai dl div:nth-child(4){transition-delay:.45s}
+.bid.live[data-step="2"] .bp-line:nth-of-type(2) i,.bid.live[data-step="4"] .bp-line:nth-of-type(4) i{animation:bpgo .85s ease-in-out both}
+@keyframes bpgo{0%{opacity:0;left:0}15%,85%{opacity:1}100%{opacity:0;left:calc(100% - 12px)}}
+.bid figcaption,.dash figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin-top:8px;color:var(--tx2);font-size:14.5px}
+
+.dash{margin:0;padding:20px;border-radius:22px;border:1px solid var(--edge);background:#0b1324}
+.da-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px;font:600 17px/1.3 var(--neuwo-font-heading);color:#fff}
+.da-live{display:inline-flex;align-items:center;gap:7px;color:var(--tx2);font-size:14px}
+.da-live i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.running .da-live i{animation:hpdot 1s ease-in-out infinite alternate}
+.da-s{margin-left:auto;padding:5px 12px;border-radius:999px;border:1px solid rgb(148 163 184/.45);color:var(--tx);font-size:13px}
+.da-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.da-k div,.da-c{padding:16px;border-radius:14px;background:rgb(255 255 255/.04)}
+.da-k dt{color:var(--tx2);font-size:14px;line-height:1.35}
+.da-k dd{margin:6px 0 0;font:600 28px/1.1 var(--neuwo-font-heading);color:#fff}
+.da-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+.da-c h3{margin-bottom:12px;font-size:17px;color:#fff}
+.da-c ol,.da-c ul{margin:0;padding:0;list-style:none}
+.da-rise li,.da-top li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:7px 0;font-size:14.5px;line-height:1.35}
+.da-c li b{font-weight:500;color:var(--tx)}
+.da-c em{font-style:normal;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.da-bar{grid-column:1/-1;height:6px;border-radius:0 4px 4px 0;background:rgb(148 163 184/.14);overflow:hidden}
+.da-bar i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0;transform-origin:left}
+.live .da-bar i{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.da-feed{height:264px;overflow:hidden}
+.da-feed li{display:grid;gap:2px;height:58px;align-content:center;margin-bottom:8px!important;padding:0 14px;border-radius:10px;background:rgb(255 255 255/.04);font-size:14.5px;line-height:1.3}
+.da-feed li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.da-feed li span{color:var(--tx2);font-size:13px}
+.da-c table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.da-c th,.da-c td{padding:10px 0 10px 10px;text-align:right;border-bottom:1px solid var(--edge);color:var(--tx)}
+.da-c th:first-child{padding-left:0;text-align:left;font-weight:500}
+.da-c thead th{padding-top:0;color:var(--tx2);font-weight:500;font-size:13px}
+.da-c td:last-child{font-weight:600;color:#fff}
+.da-c tbody tr:last-child>*{border-bottom:0}
+@media (max-width:860px){
+  .bp{grid-template-columns:minmax(0,1fr)}
+  .bp-line{width:2px;height:34px;margin:4px auto}
+  .bp-line i{left:-5px;top:0}
+  .bid.live[data-step="2"] .bp-line:nth-of-type(2) i,.bid.live[data-step="4"] .bp-line:nth-of-type(4) i{animation-name:bpdown}
+  .da-g{grid-template-columns:minmax(0,1fr)}
+  .da-k{grid-template-columns:repeat(2,minmax(0,1fr))}.da-k div:last-child{grid-column:1/-1}
+}
+@keyframes bpdown{0%{opacity:0;top:0}15%,85%{opacity:1}100%{opacity:0;top:calc(100% - 12px)}}
+.dash{background:var(--neuwo-color-surface-solid)}
+#bid-play{margin-bottom:clamp(20px,3vw,32px)}
+.da-rise small{grid-column:1/-1;font-size:12.5px;color:var(--tx2)}
+.da-rise small.gap{color:color-mix(in oklab,var(--neuwo-color-warning-400) 55%,white)}
+.da-feed{height:330px}
+@media (max-width:700px){.dash{padding:14px}.da-k div,.da-c{padding:13px}.da-c table{font-size:13.5px}.da-c th,.da-c td{padding-left:6px}.da-feed{height:124px}.da-hd{font-size:15.5px;gap:8px 10px;flex-wrap:nowrap}.da-hd>*{white-space:nowrap}.da-s{padding:4px 9px;font-size:12.5px}}
+@media (max-width:420px){.da-live{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -643,30 +689,25 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 </section>
 
 <section class="band tour" id="context">
-  <div class="wrap adv">
-    <div style="display:grid;gap:var(--neuwo-space-6)">
-      <div class="head" style="margin:0">
-        <h2>The Neuwo difference in every bid</h2>
-        <p class="lede">Our own AI tags every article, every paragraph and every question. Buyers know what they are bidding on, so every answer placement is worth more.</p>
-      </div>
-      <ul>
-        <li><span class="tico"><i data-lucide="tags"></i></span><div><b>10,000+ IAB-aligned topics</b><p>Tagged by Neuwo's own AI, down to the paragraph and the reader's question.</p></div></li>
-        <li><span class="tico g"><i data-lucide="shield-check"></i></span><div><b>Brand safety signals</b><p>Every page carries brand safety signals, so buyers bid with confidence.</p></div></li>
-        <li><span class="tico"><i data-lucide="eye-off"></i></span><div><b>The topic, never the reader</b><p>Bids carry the topic and where the slot sits. No question text, no answer text, no profile.</p></div></li>
-      </ul>
+  <div class="wrap">
+    <div class="head">
+      <h2>The Neuwo difference in every bid</h2>
+      <p class="lede">Our own AI tags every article, every paragraph and every question. Buyers know what they are bidding on, so every answer placement is worth more.</p>
     </div>
-    <div class="ctx" aria-label="Sample: what Neuwo's AI tags and what a bid carries">
-      <div class="cx"><small>Article</small><p>Tram Line 4 reopens early and under budget</p><div class="tg"><span>Public transport</span><span>City infrastructure</span><span>Local government</span></div></div>
-      <div class="cx"><small>Paragraph</small><p>Trams now come every six minutes at peak hours…</p><div class="tg"><span>Public transport schedules</span></div></div>
-      <div class="cx"><small>Question</small><p>Where can I buy a monthly pass?</p><div class="tg"><span>Transit passes</span><span class="g">Purchase intent</span></div></div>
-      <div class="bid">
-        <div class="bh"><i data-lucide="send-horizontal"></i>What the bid carries</div>
-        <div class="br"><span>Topics</span><b class="ok">✓ sent</b></div>
-        <div class="br"><span>Brand safety: safe</span><b class="ok">✓ sent</b></div>
-        <div class="br"><span>Where the slot sits</span><b class="ok">✓ sent</b></div>
-        <div class="br"><span>The reader, their question</span><b class="no">✕ never sent</b></div>
+    <figure class="bid" id="bid-play" data-step="4" aria-label="An example bid. A reader's question gets its topic, section and brand safety signal from Neuwo's AI. Only those and the ad place go to the buyers. The reader's words and who they are stay on the site.">
+      <div class="bp" aria-hidden="true">
+        <div class="bp-box bp-site"><p class="bp-k">On your site</p><p class="bp-q">Is the new track quieter?</p><p class="bp-stay"><b>Stays here</b>The question's words, the answer, who asked</p></div>
+        <div class="bp-line"><i></i></div>
+        <div class="bp-box bp-ai"><p class="bp-k">Neuwo's AI</p><dl><div><dt>Topic</dt><dd class="bp-topic">Public transport</dd></div><div><dt>Section</dt><dd class="bp-sec">City news</dd></div><div><dt>Brand safety</dt><dd>✓ Suitable</dd></div><div><dt>Ad place</dt><dd>Between answers</dd></div></dl></div>
+        <div class="bp-line"><i></i></div>
+        <div class="bp-box bp-buy"><p class="bp-k">Buyers</p><p class="bp-b bid">Buyer A</p><p class="bp-b bid won">Buyer B</p><p class="bp-b bid">Buyer C</p></div>
       </div>
-      <p class="small">Sample tags for the demo article.</p>
+      <figcaption>Example. Buyers get the topic, never the reader. <button class="mo-pause" type="button" hidden>Pause the animation</button></figcaption>
+    </figure>
+    <div class="tcards t3">
+      <div><span class="tico"><i data-lucide="tags"></i></span><h3>10,000+ IAB-aligned topics</h3><p>Tagged by Neuwo's own AI, down to the paragraph and the reader's question.</p></div>
+      <div><span class="tico g"><i data-lucide="shield-check"></i></span><h3>Brand safety signals</h3><p>Every page carries brand safety signals, so buyers bid with confidence.</p></div>
+      <div><span class="tico"><i data-lucide="eye-off"></i></span><h3>The topic, never the reader</h3><p>Bids carry the topic and where the slot sits. No question text, no answer text, no profile.</p></div>
     </div>
   </div>
 </section>
@@ -687,27 +728,21 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 
 <section class="band tour" id="analytics">
   <div class="wrap">
-    <div class="adv">
-      <div class="qpanel" aria-label="Sample: top and rising questions">
-        <div class="qh">Top and rising questions<span>Transport section · last 7 days · sample</span></div>
-        <div class="qrow"><q>When does the night tram start?</q><b class="cnt">412</b><span class="meter"><i style="width:100%"></i></span><span class="st ok"><i data-lucide="book-open-check"></i>Answered by 3 of your stories</span></div>
-        <div class="qrow"><q>Will fares go up next year?</q><b class="cnt">289</b><span class="meter"><i style="width:70%"></i></span><span class="st gap"><i data-lucide="trending-up"></i>Rising · no story answers this yet</span></div>
-        <div class="qrow"><q>Is every Line 4 stop step-free?</q><b class="cnt">174</b><span class="meter"><i style="width:42%"></i></span><span class="st ok"><i data-lucide="book-open-check"></i>Answered by 1 story</span></div>
-        <div class="qrow"><q>Where do I park for the ferry?</q><b class="cnt">96</b><span class="meter"><i style="width:23%"></i></span><span class="st gap"><i data-lucide="lightbulb"></i>No story answers this yet</span></div>
-      </div>
-      <div style="display:grid;gap:var(--neuwo-space-6)">
-        <div class="head" style="margin:0">
-          <h2>Real-time reader intent, in an extended dashboard</h2>
-          <p class="lede">See what readers ask as they ask it: the top and rising questions, so editors can plan the stories readers want next.</p>
-        </div>
-        <p class="small">Sample questions from the demo article.</p>
-      </div>
+    <div class="head">
+      <h2>Real-time reader intent, in an extended dashboard</h2>
+      <p class="lede">See what readers ask as they ask it: the top and rising questions, and which ones no story of yours answers yet, so editors can plan the stories readers want next.</p>
     </div>
-    <div class="dash">
-      <div><span class="tico"><i data-lucide="message-circle-question"></i></span><h3>Engagement</h3><ul><li>Questions asked</li><li>Readers who interact</li><li>Time on site</li><li>Click-throughs to other articles</li><li>Answer feedback: helpful or not</li></ul></div>
-      <div><span class="tico g"><i data-lucide="badge-dollar-sign"></i></span><h3>Revenue</h3><ul><li>Impressions</li><li>CPM</li><li>Revenue</li><li>For each answer-page placement: bands, rails, in-thread</li></ul></div>
-      <div><span class="tico"><i data-lucide="trending-up"></i></span><h3>Reader intent</h3><ul><li>Top questions</li><li>Rising questions</li><li>Most-asked topics by section</li></ul></div>
-    </div>
+    <figure class="dash" id="dash" aria-label="Sample dashboard with made-up numbers">
+      <div class="da-hd"><b>Companion dashboard</b><span class="da-live"><i aria-hidden="true"></i>Live</span><span class="da-s">Sample data</span></div>
+      <dl class="da-k"><div><dt>Questions asked</dt><dd data-kpi="asked" data-v="4180">4,180</dd></div><div><dt>Readers who interact</dt><dd>6%</dd></div><div><dt>Time on site</dt><dd>3:40</dd></div><div><dt>Clicks to other articles</dt><dd data-kpi="clicks" data-v="926">926</dd></div><div><dt>Found it helpful</dt><dd>84%</dd></div></dl>
+      <div class="da-g">
+        <section class="da-c"><h3>Rising questions</h3><ol class="da-rise"><li data-v="412"><b>Is the Line 2 extension approved?</b><em>412</em><span class="da-bar"><i style="transform:scaleX(1.000)"></i></span><small class="gap">Rising · no story answers this yet</small></li><li data-v="388"><b>What does the new budget change for renters?</b><em>388</em><span class="da-bar"><i style="transform:scaleX(0.942)"></i></span><small>Answered by 3 of your stories</small></li><li data-v="351"><b>When does the ferry timetable change?</b><em>351</em><span class="da-bar"><i style="transform:scaleX(0.852)"></i></span><small>Answered by 1 story</small></li><li data-v="326"><b>Will the pool reopen this month?</b><em>326</em><span class="da-bar"><i style="transform:scaleX(0.791)"></i></span><small class="gap">No story answers this yet</small></li><li data-v="291"><b>Who is playing at the winter concert?</b><em>291</em><span class="da-bar"><i style="transform:scaleX(0.706)"></i></span><small>Answered by 2 of your stories</small></li></ol></section>
+        <section class="da-c"><h3>Just asked</h3><ul class="da-feed"><li><b>How do I get a Bay Card?</b><span>Transport</span></li><li><b>What is the snow forecast for Friday?</b><span>Weather</span></li><li><b>Which shops stay open on Sunday?</b><span>City</span></li><li><b>Is the new track quieter?</b><span>Transport</span></li><li><b>Who is playing at the winter concert?</b><span>Culture</span></li></ul></section>
+        <section class="da-c"><h3>Revenue by ad place</h3><table><thead><tr><th scope="col">Ad place</th><th scope="col">Impressions</th><th scope="col">CPM</th><th scope="col">Revenue</th></tr></thead><tbody><tr data-imp="8200" data-cpm="2"><th scope="row">Top and bottom bands</th><td>8,200</td><td>€2.00</td><td>€16.40</td></tr><tr data-imp="5400" data-cpm="2.5"><th scope="row">Side rails</th><td>5,400</td><td>€2.50</td><td>€13.50</td></tr><tr data-imp="6100" data-cpm="4"><th scope="row">Between answers</th><td>6,100</td><td>€4.00</td><td>€24.40</td></tr><tr data-imp="3900" data-cpm="2"><th scope="row">Under the articles</th><td>3,900</td><td>€2.00</td><td>€7.80</td></tr></tbody></table></section>
+        <section class="da-c"><h3>Most-asked topics by section</h3><ul class="da-top"><li><b>Transport</b><em>38%</em><span class="da-bar"><i style="transform:scaleX(1.000)"></i></span></li><li><b>City</b><em>24%</em><span class="da-bar"><i style="transform:scaleX(0.632)"></i></span></li><li><b>Money</b><em>17%</em><span class="da-bar"><i style="transform:scaleX(0.447)"></i></span></li><li><b>Culture</b><em>12%</em><span class="da-bar"><i style="transform:scaleX(0.316)"></i></span></li><li><b>Sport</b><em>9%</em><span class="da-bar"><i style="transform:scaleX(0.237)"></i></span></li></ul></section>
+      </div>
+      <figcaption>Made-up numbers, to show what the dashboard holds. Not results. <button class="mo-pause" type="button" hidden>Pause the animation</button></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -799,6 +834,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 </footer>
 
 <script type="module" src="js/neuwo.js"></script>
+<script type="module" src="js/motion.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>

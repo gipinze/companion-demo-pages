@@ -64,8 +64,8 @@ scene("hero-play", async nap => {
 /* ---------- the bid: question, topic, buyers ---------- */
 const BIDS = [
     { q: "Is the new track quieter?", topic: "Public transport", section: "City news", win: 1 },
-    { q: "What can I cook with leeks tonight?", topic: "Vegetarian cooking", section: "Food", win: 0 },
-    { q: "How do I compare two mortgages?", topic: "Home loans", section: "Money", win: 2 }
+    { q: "What can I cook with leeks?", topic: "Vegetarian cooking", section: "Food", win: 0 },
+    { q: "How do I compare mortgages?", topic: "Home loans", section: "Money", win: 2 }
 ];
 scene("bid-play", async nap => {
     const r = document.getElementById("bid-play"), g = q => r.querySelector(q), buyers = $$(".bp-b", r);
@@ -97,7 +97,7 @@ scene("dash", async nap => {
         await nap(1900);
         // a new question arrives
         const [q, s] = FEED[i % FEED.length], li = el("li"); li.append(el("b", "", q), el("span", "", s));
-        feed.prepend(li); while (feed.children.length > 4) feed.lastChild.remove();
+        feed.prepend(li); while (feed.children.length > 5) feed.lastChild.remove();
         [...feed.children].forEach(n => n.animate([{ transform: "translateY(-66px)", opacity: n === li ? 0 : 1 }, { transform: "none", opacity: 1 }], { duration: 500, easing: "cubic-bezier(.2,.7,.2,1)" }));
         asked += 1 + rand(3); kpi("asked").textContent = num(asked);
         if (i % 2) { clicks += 1; kpi("clicks").textContent = num(clicks); }
