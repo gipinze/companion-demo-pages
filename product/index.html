@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuwo Companion</title>
+<meta name="description" content="Neuwo Companion is the AI answer engine that lives on your articles: readers ask, it answers from your own journalism with numbered sources, and the answer page carries your ads.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neuwo">
+<meta property="og:title" content="Neuwo Companion: the AI answer engine that lives on your articles">
+<meta property="og:description" content="Neuwo Companion is the AI answer engine that lives on your articles: readers ask, it answers from your own journalism with numbered sources, and the answer page carries your ads.">
+<meta property="og:url" content="https://gipinze.github.io/companion-demo-pages/product/">
+<meta property="og:image" content="https://gipinze.github.io/companion-demo-pages/product/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Neuwo Companion answering a reader's question on a news article, with numbered sources">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300A3C7'/%3E%3Cstop offset='1' stop-color='%2376BC21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M16 5l2.2 7.8L26 15l-7.8 2.2L16 25l-2.2-7.8L6 15l7.8-2.2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="claude:search" content="A product page for the Neuwo Companion, an AI answer card that publishers place on their articles. A live demo card answers questions with numbered sources, a moving strip lists publishers on the Neuwo platform, and the page walks through the reader's journey, features, ad places, set-up and a FAQ. Dark Neuwo look with cyan and green, motion and a bento feature grid; similar to an AI answer engine landing page.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@neuwo/web-ui-library--demo@0.7.0/dist/neuwo.css">
 <style>
@@ -62,9 +76,9 @@ img{max-width:100%;display:block}
 .mast b{font-size:.98rem;white-space:nowrap}
 .mast small{font-family:var(--neuwo-font-text);font-size:.7rem;color:#5d6673}
 .kick{font-family:var(--neuwo-font-text);font-size:.72rem;color:#a2361f;font-weight:600}
-.art h4{font-family:Georgia,'Times New Roman',serif;color:#1d232c;font-size:1.22rem;line-height:1.2;margin:4px 0 10px;font-weight:700}
-.art .lead{border-radius:4px;aspect-ratio:16/9;object-fit:cover;width:100%}
-.art .cap{font-family:var(--neuwo-font-text);font-size:.68rem;color:#6a7280;margin:4px 0 10px}
+.art .hl{font-family:Georgia,'Times New Roman',serif;color:#1d232c;font-size:1.22rem;line-height:1.2;margin:4px 0 10px;font-weight:700}
+.art .lead{border-radius:4px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
+.art .cap{font-family:var(--neuwo-font-text);font-size:.68rem;color:#4b5361;margin:4px 0 10px}
 .art p.t{font-size:.86rem;line-height:1.5;margin:0 0 8px;color:#2b313b}
 @media (max-width:640px){.page{grid-template-columns:minmax(0,1fr)}.art .t{display:none}}
 .sample{margin-top:12px;font-size:var(--neuwo-font-size-xs);color:var(--neuwo-color-text-muted)}
@@ -92,7 +106,7 @@ img{max-width:100%;display:block}
 @keyframes blink{50%{opacity:0}}
 .ask b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--neuwo-color-blue);color:var(--neuwo-color-on-brand);flex:none}
 .ask b svg{width:15px;height:15px}
-.you{align-self:flex-end;background:var(--neuwo-color-blue);color:var(--neuwo-color-on-brand);border-radius:16px 16px 4px 16px;padding:7px 12px;font-size:.84rem;max-width:85%;animation:pop .35s var(--neuwo-easing-emphasis)}
+.you{align-self:flex-end;background:color-mix(in oklab,var(--neuwo-color-blue) 70%,black);color:#fff;border-radius:16px 16px 4px 16px;padding:7px 12px;font-size:.84rem;max-width:85%;animation:pop .35s var(--neuwo-easing-emphasis)}
 .lab{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--neuwo-color-text-muted);display:flex;align-items:center;gap:6px}
 .lab svg{width:13px;height:13px}
 .shim{background:linear-gradient(90deg,var(--neuwo-color-text-muted) 0%,var(--neuwo-color-heading) 50%,var(--neuwo-color-text-muted) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.4s linear infinite}
@@ -207,7 +221,7 @@ img{max-width:100%;display:block}
 
 .tour{background:var(--cp-deep);border-block:1px solid var(--cp-line);overflow:hidden}
 .jr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.jr ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps{display:grid;gap:10px}
 .js{display:grid;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:var(--neuwo-radius-xl);padding:18px 20px;cursor:pointer;position:relative;overflow:hidden;transition:background var(--neuwo-transition-base),border-color var(--neuwo-transition-base)}
 .js h3{display:flex;align-items:center;gap:10px;font-size:var(--neuwo-font-size-xl)}
 .js h3 svg{color:var(--neuwo-color-blue-ink)}
@@ -340,8 +354,8 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
           <div class="art">
             <div class="mast"><b>Marlowe Bay Courier</b></div>
             <div class="kick">City · 15 Dec</div>
-            <h4>Tram Line 4 reopens early and under budget</h4>
-            <img class="lead" src="img/lead-waving-at-tram.jpg" alt="A woman waves at an arriving tram on a city square">
+            <p class="hl">Tram Line 4 reopens early and under budget</p>
+            <img class="lead" src="img/lead-waving-at-tram.webp" width="800" height="600" fetchpriority="high" alt="A woman waves at an arriving tram on a city square">
             <p class="cap">The first tram of the morning on the reopened line.</p>
             <p class="t">Line 4 is running again, a month ahead of plan, after eleven months in which crews rebuilt the track one short stretch at a time, mostly at night.</p>
             <p class="t">Trams now come every six minutes at peak hours, and every stop shows the next three arrivals.</p>
@@ -383,7 +397,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <p class="lede">What a reader sees, step by step. It plays on its own; pick a step to stop on it.</p>
     </div>
     <div class="jr">
-      <ol role="tablist" aria-label="The reader's journey" id="steps"></ol>
+      <div class="steps" role="tablist" aria-label="The reader's journey" id="steps"></div>
       <div class="stage"><div class="beam"><div class="card" id="stepCard" role="tabpanel"></div></div></div>
     </div>
   </div>
@@ -523,15 +537,19 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 </footer>
 
 <script type="module" src="https://cdn.jsdelivr.net/npm/@neuwo/web-ui-library--demo@0.7.0/dist/neuwo.js"></script>
-<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
-{
+addEventListener('DOMContentLoaded', () => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
-const icons = () => { try { window.lucide && lucide.createIcons(); } catch (e) {} };
+/* Lucide icons (ISC licence): only the ones this page uses, built from the lucide@0.469.0 package */
+const ICONS = {"copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path>","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\"></path><path d=\"m8.5 8.5 7 7\"></path>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"></path><path d=\"m9 12 2 2 4-4\"></path>","languages":"<path d=\"m5 8 6 6\"></path><path d=\"m4 14 6-6 2-3\"></path><path d=\"M2 5h12\"></path><path d=\"M7 2h1\"></path><path d=\"m22 22-5-10-5 10\"></path><path d=\"M14 18h6\"></path>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path>","play":"<polygon points=\"6 3 20 12 6 21 6 3\"></polygon>","pause":"<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect>","message-square-text":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"></path><path d=\"M13 8H7\"></path><path d=\"M17 12H7\"></path>","headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path>","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path>","arrow-right":"<path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path>","layout-panel-left":"<rect width=\"7\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect>","thumbs-up":"<path d=\"M7 10v12\"></path><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"></path>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"></path><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>","megaphone":"<path d=\"m3 11 18-5v12L3 14v-3z\"></path><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"></path>","code-xml":"<path d=\"m18 16 4-4-4-4\"></path><path d=\"m6 8-4 4 4 4\"></path><path d=\"m14.5 4-5 16\"></path>","mouse-pointer-click":"<path d=\"M14 4.1 12 6\"></path><path d=\"m5.1 8-2.9-.8\"></path><path d=\"m6 12-1.9 2\"></path><path d=\"M7.2 2.2 8 5.1\"></path><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"></path>","toggle-right":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"6\" ry=\"6\"></rect><circle cx=\"16\" cy=\"12\" r=\"2\"></circle>","contact":"<path d=\"M16 2v2\"></path><path d=\"M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"></path><path d=\"M8 2v2\"></path><circle cx=\"12\" cy=\"11\" r=\"3\"></circle><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"></rect>","send-horizontal":"<path d=\"M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z\"></path><path d=\"M6 12h16\"></path>","library":"<path d=\"m16 6 4 14\"></path><path d=\"M12 6v14\"></path><path d=\"M8 8v12\"></path><path d=\"M4 4v16\"></path>","corner-down-right":"<polyline points=\"15 10 20 15 15 20\"></polyline><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"></path>","message-circle-question":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"></path><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>","book-open-check":"<path d=\"M12 21V7\"></path><path d=\"m16 12 2 2 4-4\"></path><path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\"></path>","library-big":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><path d=\"M7 3v18\"></path><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"></path>","book-open":"<path d=\"M12 7v14\"></path><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"></path>","badge-dollar-sign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"></path><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"></path><path d=\"M12 18V6\"></path>","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle>","landmark":"<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"></line><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"></line><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"></line><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"></line><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"></line><polygon points=\"12 2 20 7 4 7\"></polygon>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path>","train-front":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"></path><path d=\"m9 15-1-1\"></path><path d=\"m15 15 1-1\"></path><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"></path><path d=\"m8 19-2 3\"></path><path d=\"m16 19 2 3\"></path>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"></path><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"></path><path d=\"M4 22h16\"></path><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"></path><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"></path><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"></path>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>","list-checks":"<path d=\"m3 17 2 2 4-4\"></path><path d=\"m3 7 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path>","check":"<path d=\"M20 6 9 17l-5-5\"></path>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>","sparkle":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path>","vote":"<path d=\"m9 12 2 2 4-4\"></path><path d=\"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z\"></path><path d=\"M22 19H2\"></path>","git-commit-vertical":"<path d=\"M12 3v6\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 15v6\"></path>","chevron-down":"<path d=\"m6 9 6 6 6-6\"></path>","shopping-bag":"<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"></path><path d=\"M3 6h18\"></path><path d=\"M16 10a4 4 0 0 1-8 0\"></path>","bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"15\" cy=\"5\" r=\"1\"></circle><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"></path>","wallet-cards":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2\"></path><path d=\"M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21\"></path>","umbrella":"<path d=\"M22 12a10.06 10.06 1 0 0-20 0Z\"></path><path d=\"M12 12v8a2 2 0 0 0 4 0\"></path><path d=\"M12 2v1\"></path>","pi":"<line x1=\"9\" x2=\"9\" y1=\"4\" y2=\"20\"></line><path d=\"M4 7c0-1.7 1.3-3 3-3h13\"></path><path d=\"M18 20c-1.7 0-3-1.3-3-3V4\"></path>","plus":"<path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path>","scroll":"<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"></path><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"></path>"};
+const icons = () => document.querySelectorAll('i[data-lucide]').forEach(el => {
+  const n = el.getAttribute('data-lucide'), body = ICONS[n]; if (!body) return;
+  el.outerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-${n}" aria-hidden="true">${body}</svg>`;
+});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MARK = '<span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path fill="#fff" opacity=".8" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>';
 const head = right => `<div class="ct">${MARK}Neuwo Companion${right ? `<small>${right}</small>` : ''}</div>`;
@@ -546,19 +564,20 @@ const LOGOS = [
   ['Diario Libre', 'img/pubs/diariolibre.svg'], ['Clarín', 'img/pubs/clarin.svg', 's'], ['Publimetro', 'img/pubs/publimetro.png'], ['AsiaOne', 'img/pubs/asiaone.svg', 's'],
   ['NTV Spor', 'img/pubs/ntvspor.png'], ['TyC Sports', 'img/pubs/tycsports.svg', 'l raw'], ['Betisweb', 'img/pubs/betisweb.png', 'l'], ['Nueva Mujer', 'img/pubs/nuevamujer.svg', 's']
 ];
-const logoEl = (l, hide) => `<div class="logo${l[2] ? ' ' + l[2] : ''}"${hide ? ' aria-hidden="true"' : ''}>${l[1] ? `<img src="${l[1]}" alt="${hide ? '' : l[0]}">` : `<b>${l[0]}</b>`}</div>`;
+const LOGO_WH = { 'Diario Libre': [1280, 250], 'Clarín': [86, 19], Publimetro: [447, 96], AsiaOne: [180, 28], 'NTV Spor': [136, 32], 'TyC Sports': [220, 53], Betisweb: [326, 120], 'Nueva Mujer': [181, 27] };
+const logoEl = (l, hide) => `<div class="logo${l[2] ? ' ' + l[2] : ''}"${hide ? ' aria-hidden="true"' : ''}>${l[1] ? `<img src="${l[1]}" width="${LOGO_WH[l[0]][0]}" height="${LOGO_WH[l[0]][1]}" alt="${hide ? '' : l[0]}">` : `<b>${l[0]}</b>`}</div>`;
 $('#mq1').innerHTML = LOGOS.map(l => logoEl(l)).join('') + LOGOS.map(l => logoEl(l, true)).join('');
 
 /* the live demo in the hero */
-const S_THIS = { img: 'img/lead-waving-at-tram.jpg', t: 'Tram Line 4 reopens early and under budget', m: 'This story · 15 Dec' };
+const S_THIS = { img: 'img/lead-waving-at-tram.webp', t: 'Tram Line 4 reopens early and under budget', m: 'This story · 15 Dec' };
 const QA = [
   { q: 'Why did it finish early?', srcs: [S_THIS,
-      { img: 'img/th-roadworks.jpg', t: 'Night shifts on the track, stretch by stretch', m: 'City · 12 Dec' },
-      { img: 'img/th-blue-tram.jpg', t: 'The new cables that go down in a day', m: 'Tech · 9 Dec' }],
+      { img: 'img/th-roadworks.webp', t: 'Night shifts on the track, stretch by stretch', m: 'City · 12 Dec' },
+      { img: 'img/th-blue-tram.webp', t: 'The new cables that go down in a day', m: 'Tech · 9 Dec' }],
     a: [['The work was split into short stretches, each with its own night crew', [1, 2]], [', and a lighter cable could be laid a hundred metres a day', [3]], ['.', []]],
     next: ['Will other lines get the same work?', 'Who paid for the new cables?'] },
   { q: 'How often do the trams run now?', srcs: [S_THIS,
-      { img: 'img/level-platform.jpg', t: 'The new timetable, stop by stop', m: 'City · 14 Dec' }],
+      { img: 'img/level-platform.webp', t: 'The new timetable, stop by stop', m: 'City · 14 Dec' }],
     a: [['Every six minutes at peak times and every ten in the evening', [2]], ['. Every stop now shows the next three arrivals', [1]], ['.', []]],
     next: ['Are there night trams?', 'Which stops are step-free?'] },
   { q: 'What did it cost?', srcs: [S_THIS],
@@ -647,12 +666,12 @@ const STEPS = [
   { ic: 'book-open-check', tab: 'The answer', p: 'A short answer written from the article or the whole site. Each sentence carries the numbers of its sources; a sentence about this article must quote it.',
     mock: () => card(`<div class="you">${QA[0].q}</div><p class="ans">${finalAnswer(QA[0])}</p>${srcList(QA[0].srcs)}<div class="help">Did this help? <i>Yes</i><i>No</i></div>`, 'EN') },
   { ic: 'library-big', tab: 'Keep reading', p: '"Read deeper" picks more of your stories and says why: the latest, the background, the context. Follow-up questions keep the conversation going.',
-    mock: () => card(`<div class="lab"><i data-lucide="book-open"></i>Read deeper</div><div class="deep"><div><img src="img/level-platform.jpg" alt=""><span><small>Latest</small><b>The new timetable, stop by stop</b></span></div><div><img src="img/th-green-track.jpg" alt=""><span><small>Background</small><b>Why the city chose grass tracks</b></span></div><div><img src="img/th-roadworks.jpg" alt=""><span><small>Context</small><b>Night shifts on the track, stretch by stretch</b></span></div></div>${nextQs(QA[0])}`, 'EN') },
+    mock: () => card(`<div class="lab"><i data-lucide="book-open"></i>Read deeper</div><div class="deep"><div><img src="img/level-platform.webp" alt=""><span><small>Latest</small><b>The new timetable, stop by stop</b></span></div><div><img src="img/th-green-track.webp" alt=""><span><small>Background</small><b>Why the city chose grass tracks</b></span></div><div><img src="img/th-roadworks.webp" alt=""><span><small>Context</small><b>Night shifts on the track, stretch by stretch</b></span></div></div>${nextQs(QA[0])}`, 'EN') },
   { ic: 'badge-dollar-sign', tab: 'Ads beside the answer', p: 'The answer page carries clearly labelled ad places, auctioned once each, and an advertiser can sponsor a question with approved copy.',
     mock: () => card(`<div class="you">Where do I buy a monthly pass?</div><p class="ans">At any ticket machine on the line, or in the city's transport app${cite(1)}.</p><div class="adbox"><small>Advertisement</small><div class="ad">Marlowe Bay Transit<span>Monthly pass, now in the app</span></div></div>`, 'EN') }
 ];
 const stepsEl = $('#steps'), stepCard = $('#stepCard');
-stepsEl.innerHTML = STEPS.map((s, i) => `<li><button class="js" type="button" role="tab" id="st-${i}" aria-controls="stepCard" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><h3><i data-lucide="${s.ic}"></i>${s.tab}</h3><p>${s.p}</p><span class="bar2"></span></button></li>`).join('');
+stepsEl.innerHTML = STEPS.map((s, i) => `<button class="js" type="button" role="tab" id="st-${i}" aria-controls="stepCard" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><h3><i data-lucide="${s.ic}"></i>${s.tab}</h3><p>${s.p}</p><span class="bar2"></span></button>`).join('');
 const sBtns = [...stepsEl.querySelectorAll('.js')];
 let cur = 0, auto = !RM, stepT0 = performance.now(), tourSeen = false;
 const STEP_MS = 6000;
@@ -831,7 +850,7 @@ if (!RM && window.gsap && window.ScrollTrigger) {
   words.forEach(w => w.classList.add('lit'));
 }
 icons();
-}
+});
 </script>
 </body>
 </html>
