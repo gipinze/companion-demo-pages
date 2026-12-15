@@ -668,3 +668,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .tour-cap{width:max-content;max-width:min(560px,calc(100% - 24px))}
 .frame[data-width=phone] .tour-cap{font-size:12.5px;padding:7px 12px;border-radius:14px}
 @media (max-width:600px){.tour-cap{font-size:12.5px;padding:7px 12px;border-radius:14px}}
+
+/* a mode tile shown at rest: the question to tap pulses until the visitor asks */
+.c-q.invite{position:relative;box-shadow:0 0 0 3px #0aa5c3;border-radius:10px;animation:invite 1.4s ease-in-out infinite}
+@keyframes invite{50%{box-shadow:0 0 0 3px #0aa5c3,0 0 0 10px rgb(10 165 195/.18)}}

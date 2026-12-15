@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215f";
+import { mustRows } from "./must.js?v=20261215i";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -427,6 +427,7 @@ function cv({ home, kind }) {
 let scrollToMsg = -1, opener = null;
 function ask(q, via) {
     ui.seen = true;
+    if (via === "card" && AT_REST[S.mode] && !$("frame").classList.contains("touring")) { $("tour-cap").textContent = AT_REST[S.mode][1]; requestAnimationFrame(() => $("frame").classList.add("shown")); }
     q = String(q || "").replace(/\s+/g, " ").trim();
     if (!q) return;
     if (!ui.open) opener = document.activeElement;
@@ -757,21 +758,21 @@ function miniMode(id) {
 }
 // the two captions of the modes that differ only once a reader asks: at rest, then after the question
 const AT_REST = {
-    anchored: ["Anchored: the card sits in the article, under the main image.", "Anchored: a question expands it to the full page, with more ad places."],
-    inline: ["Inline: the card sits in the article, under the main image.", "Inline: the conversation grows inside the card; the article stays around it."],
-    lightbox: ["Lightbox: the card sits in the article, under the main image.", "Lightbox: a question opens a window over the dimmed article."]
+    anchored: ["Anchored: the card sits in the article, under the main image.", "Anchored: a question expands it to the full page, with more ad places.", "Anchored: the card sits in the article. Tap a question to expand it to the full page."],
+    inline: ["Inline: the card sits in the article, under the main image.", "Inline: the conversation grows inside the card; the article stays around it.", "Inline: the card sits in the article. Tap a question: the conversation grows inside the card."],
+    lightbox: ["Lightbox: the card sits in the article, under the main image.", "Lightbox: a question opens a window over the dimmed article.", "Lightbox: the card sits in the article. Tap a question: a window opens over the dimmed article."]
 };
 const PAGE_TEXT = "Once a reader asks, the conversation opens as a page of its own, with more ad places: sticky top and bottom, rails, between answers.";
 const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›" };
 function buildSite() {
-    $("mode-tabs").replaceChildren(...MODES.map(([v, t]) => el("button", { type: "button", role: "radio", class: "mt", "data-mode": v, onclick: () => showMode(v) },
+    $("mode-tabs").replaceChildren(...MODES.map(([v, t]) => el("button", { type: "button", role: "radio", class: "mt", "data-mode": v, onclick: () => pickMode(v) },
         el("span", { class: "mt-pic" }), el("span", { class: "mt-t", text: t }))));
     // the full page is not an 8th mode: it is the view a question opens (anchored), or the expand button opens (the others)
     $("mode-tabs").append(el("button", { type: "button", role: "radio", class: "mt mt-page", "data-mode": "page", onclick: () => showAdPage() }, el("span", { class: "mt-pic" }), el("span", { class: "mt-t", text: "Full page" })));
     $("mode-tabs").querySelectorAll(".mt-pic").forEach((n, i) => n.insertAdjacentHTML("afterbegin", miniMode(i < MODES.length ? MODES[i][0] : "page")));
     $("mode-grid").replaceChildren(...MODES.map(([v, t]) => {
         const c = el("article", { class: "mg" }, el("div", { class: "mg-pic" }), el("h3", { text: t }), el("p", { text: MODE_TEXT[v] }),
-            el("button", { type: "button", class: "lnk", onclick: () => { $("demo").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); setTimeout(() => showMode(v), reduced() ? 0 : 600); }, text: "Try It in the Demo" }));
+            el("button", { type: "button", class: "lnk", onclick: () => { $("demo").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); setTimeout(() => pickMode(v), reduced() ? 0 : 600); }, text: "Try It in the Demo" }));
         c.firstChild.insertAdjacentHTML("afterbegin", miniMode(v));
         return c;
     }), (() => {
@@ -838,6 +839,24 @@ function stopTour() { tour++; $("frame").classList.remove("touring", "shown"); }
 function frameIntoView() {
     const r = $("frame").getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 64);
     if (seen < Math.min(r.height, innerHeight - 64) * 0.6) scrollBy({ top: $("mode-tabs").getBoundingClientRect().top - 76, behavior: reduced() ? "auto" : "smooth" }); // the tiles stay in reach above the frame
+}
+// a mode tile: the modes that differ only once a reader asks (anchored, inline, lightbox) are shown at rest, with the first
+// question pulsing, and wait for the visitor's tap; the others play their short tour. Play the Tour plays every mode.
+function pickMode(m) {
+    if (!AT_REST[m]) return showMode(m);
+    stopTour(); frameIntoView();
+    ui.seen = true; ui.thread = []; ui.open = false; ui.full = false; ui.menu = false;
+    set({ mode: m });
+    $("tour-cap").textContent = AT_REST[m][2];
+    $("frame").classList.add("shown");
+    setTimeout(() => { // after the page scroll of frameIntoView has settled
+        // the question to tap in view, with as much of the card above it as fits in the visible part of the frame
+        const v = $("view"), vr = v.getBoundingClientRect(), qb = document.querySelector(".card .c-q:not(.c-q-sp)");
+        if (!qb) return viewTo(cardBox().top - 150);
+        qb.classList.add("invite");
+        const seenH = Math.min(vr.bottom, innerHeight) - Math.max(vr.top, 64), qTop = qb.getBoundingClientRect().top - vr.top + v.scrollTop;
+        viewTo(Math.min(cardBox().top - 24, qTop - Math.max(120, seenH - 140)));
+    }, reduced() ? 0 : 450);
 }
 async function showMode(m) {
     const id = ++tour, live = () => id === tour;
