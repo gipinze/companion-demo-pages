@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215i";
+import { mustRows } from "./must.js?v=20261215k";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -727,13 +727,13 @@ function openModal() {
 
 /* ---------------- the website around the demo: mode tabs, the modes gallery, the widget grid ---------------- */
 const MODE_TEXT = {
-    anchored: "The card sits under the main image. A question opens the conversation full screen, with more ad places.",
+    anchored: "The card sits under the main image; a question opens the full page, with more ad places.",
     inline: "The conversation grows inside the card, in the article: the page around it stays.",
     lightbox: "A question opens a window over the dimmed article; closing it goes back to reading.",
     floating: "No card in the article: an Ask AI button in the corner opens a panel.",
     sidebar: "A round button on the edge opens a full-height side panel.",
     compact: "One line and the ask box, with the 300 × 250 ad right beside it.",
-    anchoredFloat: "The card in the article, plus an Ask AI button once the reader scrolls past it, which brings them back to the card."
+    anchoredFloat: "The card in the article, plus an Ask AI button after the reader scrolls past it."
 };
 // a small wireframe of each mode: the page, the article lines, and the card in Neuwo blue
 function miniMode(id) {
@@ -762,7 +762,7 @@ const AT_REST = {
     inline: ["Inline: the card sits in the article, under the main image.", "Inline: the conversation grows inside the card; the article stays around it.", "Inline: the card sits in the article. Tap a question: the conversation grows inside the card."],
     lightbox: ["Lightbox: the card sits in the article, under the main image.", "Lightbox: a question opens a window over the dimmed article.", "Lightbox: the card sits in the article. Tap a question: a window opens over the dimmed article."]
 };
-const PAGE_TEXT = "Once a reader asks, the conversation opens as a page of its own, with more ad places: sticky top and bottom, rails, between answers.";
+const PAGE_TEXT = "After a question, the conversation becomes its own page, with ads on top, bottom, rails and between answers.";
 const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›" };
 function buildSite() {
     $("mode-tabs").replaceChildren(...MODES.map(([v, t]) => el("button", { type: "button", role: "radio", class: "mt", "data-mode": v, onclick: () => pickMode(v) },

@@ -672,3 +672,11 @@ svg.spark :is(.s1,.s2){stroke:none}
 /* a mode tile shown at rest: the question to tap pulses until the visitor asks */
 .c-q.invite{position:relative;box-shadow:0 0 0 3px #0aa5c3;border-radius:10px;animation:invite 1.4s ease-in-out infinite}
 @keyframes invite{50%{box-shadow:0 0 0 3px #0aa5c3,0 0 0 10px rgb(10 165 195/.18)}}
+
+/* the demo header keeps one layout for every mode: title and buttons on one row, the mode's line below at a fixed height */
+.demo-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools" "now now";align-items:center;gap:6px 16px}
+.demo-hd>h2{grid-area:title}
+.demo-hd>.demo-tools{grid-area:tools;justify-content:flex-end}
+.demo-hd>.mode-now{grid-area:now;margin:0;min-height:calc(2 * 1.6em);line-height:1.6;max-width:none}
+@media (max-width:900px){.demo-hd{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "now" "tools"}.demo-hd>.demo-tools{justify-content:flex-start}}
+@media (max-width:600px){.demo-hd>.mode-now{min-height:calc(3 * 1.6em)}}
