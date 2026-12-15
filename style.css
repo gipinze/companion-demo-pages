@@ -99,7 +99,8 @@ svg.spark :is(.s1,.s2){stroke:none}
 .screen{position:relative;height:min(780px,calc(100dvh - 140px));min-height:520px;color:var(--ink);color-scheme:light}
 /* the mode tour: a caption over the frame and a ring on the element it taps */
 .tour-cap{position:absolute;left:50%;top:12px;z-index:60;transform:translate(-50%,-8px);max-width:calc(100% - 24px);margin:0;padding:8px 14px;border-radius:999px;background:rgb(8 13 26/.88);color:#fff;font:600 13.5px/1.35 Outfit,sans-serif;text-align:center;box-shadow:0 8px 24px rgb(0 0 0/.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-.frame.touring .tour-cap{opacity:1;transform:translate(-50%,0)}
+.frame.touring .tour-cap,.frame.shown .tour-cap{opacity:1;transform:translate(-50%,0)}
+.frame.shown .tour-cap{background:var(--blue);color:#04101c}
 .tour-tap{position:relative;box-shadow:0 0 0 3px #0aa5c3,0 0 0 9px rgb(10 165 195/.25)!important;animation:tourtap .7s ease-out}
 @keyframes tourtap{0%{box-shadow:0 0 0 0 #0aa5c3,0 0 0 0 rgb(10 165 195/.45)}60%{box-shadow:0 0 0 3px #0aa5c3,0 0 0 14px rgb(10 165 195/0)}100%{box-shadow:0 0 0 3px #0aa5c3,0 0 0 9px rgb(10 165 195/.25)}}
 @media (prefers-reduced-motion:reduce){.tour-tap{animation:none}.tour-cap{transition:none}}
@@ -330,9 +331,9 @@ svg.spark :is(.s1,.s2){stroke:none}
 .cv-lightbox:not(.is-full){position:absolute;top:48px;bottom:48px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 64px));border-radius:16px;box-shadow:0 20px 60px rgb(0 0 0/.35)}
 .cv-floating:not(.is-full){position:absolute;right:16px;bottom:16px;width:min(390px,calc(100% - 32px));height:min(600px,calc(100% - 32px));border-radius:16px;border:1px solid var(--c-line);box-shadow:0 20px 50px rgb(11 17 32/.25)}
 .cv-sidebar:not(.is-full){position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);box-shadow:-12px 0 40px rgb(11 17 32/.22)}
-.cv-inline:not(.is-full),.cv-compact:not(.is-full){height:560px;max-height:70vh}
+.cv-inline:not(.is-full),.cv-compact:not(.is-full){height:440px;max-height:58vh}
 @container ov (max-width:600px){.cv-lightbox:not(.is-full),.cv-floating:not(.is-full){inset:0;width:auto;height:auto;transform:none;border-radius:0}}
-.vp-dim{position:absolute;inset:0;background:rgb(11 17 32/.5)}
+.vp-dim{position:absolute;inset:0;background:rgb(11 17 32/.66);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .vp-pill{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px 0 16px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-strong);font:700 17px/1 "Noto Sans",sans-serif;box-shadow:0 10px 30px rgb(11 17 32/.22)}
 .vp-edge{position:absolute;right:12px;top:50%;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--c-line);background:var(--c-bg);box-shadow:0 10px 30px rgb(11 17 32/.22)}
 .vp-edge .spark{width:26px;height:26px}

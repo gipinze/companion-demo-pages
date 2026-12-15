@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215c";
+import { mustRows } from "./must.js?v=20261215d";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -726,9 +726,9 @@ function openModal() {
 
 /* ---------------- the website around the demo: mode tabs, the modes gallery, the widget grid ---------------- */
 const MODE_TEXT = {
-    anchored: "The card sits under the main image. A question opens the conversation full screen.",
-    inline: "The conversation grows inside the card while the reader keeps scrolling.",
-    lightbox: "A question opens a window over the dimmed article.",
+    anchored: "The card sits under the main image. A question opens the conversation full screen, with more ad places.",
+    inline: "The conversation grows inside the card, in the article: the page around it stays.",
+    lightbox: "A question opens a window over the dimmed article; closing it goes back to reading.",
     floating: "No card in the article: an Ask AI button in the corner opens a panel.",
     sidebar: "A round button on the edge opens a full-height side panel.",
     compact: "One line and the ask box, with the 300 × 250 ad right beside it.",
@@ -827,7 +827,7 @@ async function typeIn(sel, text, live) {
     for (let i = 1; i <= text.length; i++) { if (!live()) return false; n.value = text.slice(0, i); await wait(28); }
     return live();
 }
-function stopTour() { tour++; $("frame").classList.remove("touring"); }
+function stopTour() { tour++; $("frame").classList.remove("touring", "shown"); }
 // when most of the demo frame is off screen, scroll the page so the mode tiles sit under the top bar and the frame below them
 function frameIntoView() {
     const r = $("frame").getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 64);
@@ -837,6 +837,7 @@ async function showMode(m) {
     const id = ++tour, live = () => id === tour;
     frameIntoView();
     ui.seen = true;
+    $("frame").classList.remove("shown");
     ui.thread = []; ui.open = false; ui.full = false; ui.menu = false;
     set({ mode: m });
     $("tour-cap").textContent = `${MODES.find(x => x[0] === m)[1]}: ${MODE_TEXT[m]}`;
@@ -864,12 +865,14 @@ async function showMode(m) {
             if (qb) { if (!await tap(".card .c-q:not(.c-q-sp)", live)) return; }
             else { if (!await typeIn(".card .c-in", q, live) || !await tap(".card .c-go", live)) return; const n = document.querySelector(".card .c-in"); if (n) n.value = ""; }
             ask(q, "card");
-            if (m === "inline" || m === "compact") { await wait(900); if (live()) viewTo(cardBox().top - 24); }
+            // inline: keep some article above the card, so it reads as part of the page
+            if (m === "inline" || m === "compact") { await wait(900); if (live()) viewTo(cardBox().top - (m === "inline" ? 150 : 24)); }
         }
         await wait(2600);
-    } finally { if (live()) $("frame").classList.remove("touring"); }
+    } finally { if (live()) { $("frame").classList.remove("touring"); $("frame").classList.add("shown"); } } // the caption stays, so the result is labelled
 }
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach(t => $("frame").addEventListener(t, e => { if (e.isTrusted && $("frame").classList.contains("touring")) stopTour(); }, { passive: true, capture: true }));
+$("frame").addEventListener("pointerdown", e => { if (e.isTrusted) $("frame").classList.remove("shown"); }, { passive: true, capture: true });
 
 /* ---------------- start ---------------- */
 buildSite();
@@ -915,7 +918,7 @@ async function showAdPage() {
     await wait(reduced() ? 50 : 700);
     for (const x of ART.questions.slice(0, 3)) { if (t !== tour) return; ask(x.q, "card"); await wait(reduced() ? 300 : 1500); }
     await wait(1200);
-    if (t === tour) $("frame").classList.remove("touring");
+    if (t === tour) { $("frame").classList.remove("touring"); $("frame").classList.add("shown"); }
 }
 $("adpage-btn").addEventListener("click", showAdPage);
 $("edit-btn").addEventListener("click", () => { ui.edit = !ui.edit; stopTour(); syncSite(); render(); if (!$("drawer").hidden) renderDrawer(); toast(ui.edit ? "Edit Ad Places: change a size, remove an ad, or add one back, right in the demo." : "Edit Ad Places is off."); });
