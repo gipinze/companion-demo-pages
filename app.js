@@ -171,7 +171,7 @@ function answerNow(q) {
 /* ---------------- sections, modes, state ---------------- */
 const SEC = [
     ["listen", "Listen to this article", "A strip that reads the article aloud"], ["summary", "AI summary", "Two lines, then Full summary"], ["facts", "Key facts", "3-5 bullets from the article"],
-    ["who", "Who and what", "Chips for the people, places and organisations"], ["simple", "Explain simply / Translate", "Easy words, or 5 other languages"], ["poll", "Reader poll", "The publisher's own question"],
+    ["who", "Who and what", "Chips for the people, places and organisations"], ["simple", "Explain simply / Translate", "Easy words, or any other language"], ["poll", "Reader poll", "The publisher's own question"],
     ["quiz", "Quiz", "3 questions on the article, then a score"], ["timeline", "Timeline", "Earlier articles on the story"], ["sponsor", "Sponsored question", "An advertiser's approved question and FAQ"],
     ["shop", "Shop the article", "Up to 4 labelled product cards"], ["video", "Related video", "A clip from the site's own video feed"], ["newsletter", "Newsletter sign-up", "The publisher's sign-up form"],
     ["also", "You might also like", "More articles from the site"], ["questions", "Suggested questions", "2-3 questions the article answers"], ["ask", "Ask box", "The reader types any question (always last)"]
@@ -312,7 +312,7 @@ const iconBtn = (icon, label, onclick, k, cls = "") => el("button", { type: "but
 // a demo creative of any size; it keeps its shape and scales down (never up) to the room it has, as the SDK pins a creative
 function pgBox([w, h], cls) {
     return el("div", { class: `pg-box ${cls} ${w / h > 3 ? "wide" : h / w > 2 ? "tall" : "rect"}`, style: `width:${w}px;aspect-ratio:${w}/${h}`, role: "img", "aria-label": `Demo ad, ${w} by ${h}` },
-        el("span", { class: "c-adtag", text: "Demo ad" }), el("b", { text: "Your campaign here" }), w / h <= 3 && h >= 200 ? el("span", { class: "c-adtx", text: "Sold through the site's own waterfall." }) : null,
+        el("span", { class: "c-adtag", text: "Demo ad" }), el("b", { text: "Your campaign here" }), w / h <= 3 && h >= 200 ? el("span", { class: "c-adtx", text: "A premium ad place." }) : null,
         el("span", { class: "pg-sz", text: `${w} × ${h}` }));
 }
 // "Edit Ads" (ui.edit): every ad in the frame gets its size menu and Remove; a removed place leaves an "Add" button where it was
@@ -1042,9 +1042,12 @@ $("site-try").addEventListener("click", trySite);
 $("dr-x").addEventListener("click", () => openDrawer(false));
 $("scrim").addEventListener("click", () => openDrawer(false));
 $("reset-btn").addEventListener("click", () => { S = clone(DEF); set({}); });
-$("get-btn").addEventListener("click", openModal);
 $("dr-get").addEventListener("click", openModal);
 $("get-btn2").addEventListener("click", openModal);
+// "Looks like your site": each press gives the card in the demo the next made-up brand (accent, theme, title)
+const LOOKS = [["#c8102e", "light", "Ask the Courier"], ["#2e7d32", "light", "Courier Answers"], ["#1f4e79", "light", "Ask our newsroom"]];
+let lookAt = -1;
+$("look-try").addEventListener("click", () => { lookAt = (lookAt + 1) % LOOKS.length; const [accent, theme, title] = LOOKS[lookAt]; stopTour(); set({ accent, theme, title }); $("demo").scrollIntoView(); });
 $("md-x").addEventListener("click", () => $("modal").close());
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) $("modal").close(); });
 addEventListener("keydown", e => {

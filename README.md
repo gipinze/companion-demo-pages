@@ -14,5 +14,4 @@ Run locally: `python3 -m http.server 8000`, then open http://localhost:8000/.
 ## Product page
 
 `product/` is the Neuwo Companion product page (served at `/product/`): what the Companion does, the reader's journey, the
-widgets, the ad places, set-up and a FAQ, with a button to this demo. Static files only; the moving strip shows publishers on
-the Neuwo platform with their own logos (credits in `product/img/CREDITS.md`).
+widgets, the ad places, contextual bids, how publishers earn, the dashboard, set-up and a FAQ, with a link to this demo. Static files only (photo credits in `product/img/CREDITS.md`).
