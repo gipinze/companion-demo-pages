@@ -252,6 +252,7 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .tico.g{background:var(--cp-gsoft);color:var(--neuwo-color-green-ink)}
 .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .langs span{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:4px 12px;font-size:.82rem;transition:all var(--neuwo-transition-base)}
+.langs span.more{border-style:dashed;color:var(--neuwo-color-text-muted)}
 .langs span.on{background:var(--neuwo-color-blue);border-color:var(--neuwo-color-blue);color:var(--neuwo-color-on-brand)}
 .hi{font:600 1.3rem/1.2 var(--neuwo-font-heading);color:var(--neuwo-color-heading);min-height:2.4em}
 .wave{display:flex;align-items:center;gap:4px;height:44px}
@@ -349,7 +350,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       </div>
       <div class="trust">
         <span><i data-lucide="badge-check"></i>Grounded in your text</span>
-        <span><i data-lucide="languages"></i>Six languages</span>
+        <span><i data-lucide="languages"></i>Every language</span>
         <span><i data-lucide="shield-check"></i>No reader profile</span>
       </div>
     </div>
@@ -388,7 +389,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   <div class="wrap">
     <p class="stmt" id="stmt">Most AI answers send readers away from the page that earned them. The Companion keeps the answer where the reporting is: on your page, in your words, next to your ads.</p>
     <div class="facts">
-      <div><b class="grad" data-to="6">6</b><span>languages, picked from the page</span></div>
+      <div><b class="grad">All</b><span>languages: the card speaks the page's own</span></div>
       <div><b class="grad" data-to="5">5</b><span>sources at most, all on your site</span></div>
       <div><b class="grad" data-to="5">5</b><span>kinds of ad place on the answer page</span></div>
       <div><b class="grad" data-to="0">0</b><span>lines of new code on your pages</span></div>
@@ -425,7 +426,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <div class="tile w2">
         <div><span class="tico g"><i data-lucide="languages"></i></span></div>
         <div><div class="hi" id="hello">Ask about this story</div><div class="langs" id="langs"></div></div>
-        <div><h3>Six languages</h3><p>The card speaks the page's language.</p></div>
+        <div><h3>Every language</h3><p>It is AI-powered, so the card speaks whatever language the page is in.</p></div>
       </div>
       <div class="tile w2">
         <div><span class="tico"><i data-lucide="headphones"></i></span></div>
@@ -780,8 +781,8 @@ $('#bento').addEventListener('pointermove', e => {
   const r = t.getBoundingClientRect();
   t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px');
 });
-const LANGS = [['EN', 'Ask about this story'], ['ES', 'Pregunta sobre esta noticia'], ['FI', 'Kysy tästä jutusta'], ['FR', 'Une question sur cet article ?'], ['IT', 'Chiedi di questo articolo'], ['PT', 'Pergunte sobre esta notícia']];
-$('#langs').innerHTML = LANGS.map((l, i) => `<span${i ? '' : ' class="on"'}>${l[0]}</span>`).join('');
+const LANGS = [['EN', 'Ask about this story'], ['DE', 'Fragen zu diesem Artikel'], ['TR', 'Bu haber hakkında sorun'], ['JA', 'この記事について質問する'], ['PL', 'Zapytaj o ten artykuł'], ['ES', 'Pregunta sobre esta noticia'], ['FI', 'Kysy tästä jutusta'], ['FR', 'Une question sur cet article ?'], ['IT', 'Chiedi di questo articolo'], ['PT', 'Pergunte sobre esta notícia']];
+$('#langs').innerHTML = LANGS.map((l, i) => `<span${i ? '' : ' class="on"'}>${l[0]}</span>`).join('') + '<span class="more">+ every other</span>';
 let li = 0;
 if (!RM) setInterval(() => {
   if ($('#langs').closest('.idle')) return;
@@ -816,6 +817,7 @@ const FAQ = [
   ['Does it slow the article down?', 'The card is drawn by the Neuwo SDK, which loads after your page, and its questions go to Neuwo\'s answer service, not to your servers. Nothing is added to your page\'s own code.'],
   ['What do advertisers learn?', 'The topic of the page (IAB content ids) and where the slot sits. Questions, answers and anything about the reader stay out of the bid request.'],
   ['What about our archive and paywall?', 'You decide which stories the site index covers and for how long, and that is written into the agreement. Answers only link to your own domains.'],
+  ['Which languages does it speak?', 'All of them. The Companion is AI-powered: it reads the language of the page and answers in it, whichever language that is.'],
   ['How do we start?', 'Book a demo. We set the card up on one of your article templates, you try it on your own stories, and turn on more parts when you are ready.']
 ];
 $('#faqList').innerHTML = FAQ.map(f => `<details><summary>${f[0]}<i data-lucide="plus"></i></summary><p>${f[1]}</p></details>`).join('');
@@ -854,7 +856,7 @@ if (!RM && window.gsap && window.ScrollTrigger) {
   gsap.to('#shot', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   ScrollTrigger.create({ trigger: st, start: 'top 85%', end: 'bottom 45%', scrub: true,
     onUpdate: s => { const n = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < n)); } });
-  document.querySelectorAll('.facts b').forEach(b => {
+  document.querySelectorAll('.facts b[data-to]').forEach(b => {
     const to = +b.dataset.to; const o = { v: 0 };
     ScrollTrigger.create({ trigger: b, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.2, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v); } }) });
   });
