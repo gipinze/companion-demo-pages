@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215b";
+import { mustRows } from "./must.js?v=20261215c";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -828,10 +828,10 @@ async function typeIn(sel, text, live) {
     return live();
 }
 function stopTour() { tour++; $("frame").classList.remove("touring"); }
-// when most of the demo frame is off screen, scroll the page so the frame sits under the top bar
+// when most of the demo frame is off screen, scroll the page so the mode tiles sit under the top bar and the frame below them
 function frameIntoView() {
     const r = $("frame").getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 64);
-    if (seen < Math.min(r.height, innerHeight - 64) * 0.75) scrollBy({ top: r.top - 72, behavior: reduced() ? "auto" : "smooth" });
+    if (seen < Math.min(r.height, innerHeight - 64) * 0.6) scrollBy({ top: $("mode-tabs").getBoundingClientRect().top - 76, behavior: reduced() ? "auto" : "smooth" }); // the tiles stay in reach above the frame
 }
 async function showMode(m) {
     const id = ++tour, live = () => id === tour;
