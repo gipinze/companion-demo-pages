@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215e";
+import { mustRows } from "./must.js?v=20261215f";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -755,6 +755,12 @@ function miniMode(id) {
     }[id];
     return `<svg class="mm" viewBox="0 0 160 110" aria-hidden="true">${page}${body}</svg>`;
 }
+// the two captions of the modes that differ only once a reader asks: at rest, then after the question
+const AT_REST = {
+    anchored: ["Anchored: the card sits in the article, under the main image.", "Anchored: a question expands it to the full page, with more ad places."],
+    inline: ["Inline: the card sits in the article, under the main image.", "Inline: the conversation grows inside the card; the article stays around it."],
+    lightbox: ["Lightbox: the card sits in the article, under the main image.", "Lightbox: a question opens a window over the dimmed article."]
+};
 const PAGE_TEXT = "Once a reader asks, the conversation opens as a page of its own, with more ad places: sticky top and bottom, rails, between answers.";
 const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›" };
 function buildSite() {
@@ -860,11 +866,15 @@ async function showMode(m) {
             else if (!await typeIn(".card .c-in", q, live)) return;
             ask(q, "card");
         } else {
-            viewTo(box.top - 24); await wait(m === "compact" ? 2000 : 1000);
+            // anchored, inline, lightbox look the same at rest: show the card in the article first, then what a question does
+            const two = AT_REST[m];
+            if (two) { $("tour-cap").textContent = two[0]; viewTo(box.top - 150); await wait(2400); if (!live()) return; viewTo(box.top - 24); await wait(600); }
+            else { viewTo(box.top - 24); await wait(m === "compact" ? 2000 : 1000); }
             const qb = m === "compact" ? null : document.querySelector(".card .c-q:not(.c-q-sp)");
             if (qb) { if (!await tap(".card .c-q:not(.c-q-sp)", live)) return; }
             else { if (!await typeIn(".card .c-in", q, live) || !await tap(".card .c-go", live)) return; const n = document.querySelector(".card .c-in"); if (n) n.value = ""; }
             ask(q, "card");
+            if (two) $("tour-cap").textContent = two[1];
             // inline: keep some article above the card, so it reads as part of the page
             if (m === "inline" || m === "compact") { await wait(900); if (live()) viewTo(cardBox().top - (m === "inline" ? 150 : 24)); }
         }
