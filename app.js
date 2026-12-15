@@ -83,12 +83,12 @@ const TRAM = {
     sponsor: { who: "Bayside Bike Share (demo sponsor)", q: "Can I take a shared bike to the next tram stop?", a: "Demo sponsor copy: Bayside Bike Share docks sit next to every Line 4 stop, and the first 30 minutes are free with a Bay Card. (A fictional sponsor for this demo.)",
         faq: [["Where are the bike docks?", "Demo sponsor copy: next to every Line 4 stop, including Eastgate Market and Customs Square."], ["How much does a ride cost?", "Demo sponsor copy: the first 30 minutes are free with a Bay Card, then 1 mark per 30 minutes."], ["Can I return the bike anywhere?", "Demo sponsor copy: return it to any dock in Marlowe Bay."]] },
     timeline: [["12 Jan", "Tram Line 4 closes for an eleven-month rebuild"], ["18 Mar", "Line 4 rails arrive in a single large order"], ["20 Sep", "Riders tour the depot as the Line 4 rebuild nears its end"], ["24 Nov", "Line 4 to reopen three weeks early, Transit says"], ["7 Dec", "Tram Line 4 reopens early and under budget (this article)"]],
-    also: [["Line 4 to reopen three weeks early, Transit says", 170], ["Riders tour the depot as the Line 4 rebuild nears its end", 200], ["Central library trials Sunday opening for the first time in 112 years", 30], ["Harbour Quarter night market returns to the old fish quay", 260]],
+    also: [["Line 4 to reopen three weeks early, Transit says", 170, "th-blue-tram"], ["Night crews race to finish the Customs Square junction", 200, "th-roadworks"], ["Grass track planned for the Saltmarsh curve after a residents' petition", 30, "th-green-track"], ["Mill Street traders count the cost of eleven quiet months", 260, "th-tram-street"]],
     video: "Tram Line 4 reopens: riding the new line on the first morning (demo clip)"
 };
 // the demo addresses the MUST values name (as text only: nothing here is ever fetched)
-const DEMO = { articleFeed: "https://feeds.demo-news.example/articles.json", videoFeed: "https://feeds.demo-news.example/videos.json", sponsorFeed: "https://feeds.demo-news.example/sponsor.json",
-    newsletterUrl: "https://news.demo-news.example/subscribe", newsletterPrivacy: "https://www.demo-news.example/privacy", newsletterText: "Get the Neuwo Demo News morning briefing", newsletterList: "morning-briefing",
+const DEMO = { articleFeed: "https://feeds.baycourier.example/articles.json", videoFeed: "https://feeds.baycourier.example/videos.json", sponsorFeed: "https://feeds.baycourier.example/sponsor.json",
+    newsletterUrl: "https://news.baycourier.example/subscribe", newsletterPrivacy: "https://www.baycourier.example/privacy", newsletterText: "Get the Courier morning briefing", newsletterList: "morning-briefing",
     poll: { id: "line-4-ride", q: TRAM.poll.q, a: TRAM.poll.a } };
 
 /* ---------------- sections, modes, state ---------------- */
@@ -331,10 +331,10 @@ function sec(id) {
         } }, el("label", { class: "sr", for: "nl-mail", text: "Your email" }), el("input", { id: "nl-mail", type: "email", placeholder: "Your email", autocomplete: "off", "data-k": "nl-in" }), el("button", { type: "submit", class: "c-btn", "data-k": "nl-go", text: "Subscribe" }));
         box.append(...wt(DEMO.newsletterText), W.nl === "ok" ? el("p", { class: "c-note", role: "status", text: "Demo only: nothing was sent and nothing was kept. On a real site this signs the reader up to the publisher's own list." }) : form,
             W.nl === "bad" ? el("p", { class: "c-err", role: "alert", text: "Please type a full email address (demo: it is never sent)." }) : null,
-            el("p", { class: "c-sub", text: "By subscribing you agree to get emails from demo-news.example. Privacy policy." }));
-    } else if (id === "also") box.append(el("p", { class: "c-sh", text: "You might also like" }), el("div", { class: "c-row" }, TRAM.also.map(([t, h]) => {
+            el("p", { class: "c-sub", text: "By subscribing you agree to get emails from baycourier.example. Privacy policy." }));
+    } else if (id === "also") box.append(el("p", { class: "c-sh", text: "You might also like" }), el("div", { class: "c-row" }, TRAM.also.map(([t, h, img]) => {
         const b = el("button", { type: "button", class: "c-al", onclick: () => toast("Demo: the other articles are not part of this page.") });
-        b.insertAdjacentHTML("afterbegin", hills(h));
+        if (img) b.append(el("img", { class: "c-al-img", src: `img/${img}.jpg`, alt: "", loading: "lazy" })); else b.insertAdjacentHTML("afterbegin", hills(h));
         b.append(el("span", { text: t }));
         return b;
     })));
