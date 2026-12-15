@@ -838,8 +838,11 @@ if (!RM && window.gsap && window.ScrollTrigger) {
       if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -76 }); }
     }));
   }
-  gsap.from('.hero .copy > *', { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' });
-  gsap.from('#shot', { y: 40, opacity: 0, scale: .97, duration: 1, delay: .15, ease: 'power3.out' });
+  /* The hero fades in on wider screens only; on phones it is there from the first paint. */
+  if (matchMedia('(min-width: 768px)').matches) {
+    gsap.from('.hero .copy > *', { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' });
+    gsap.from('#shot', { y: 40, opacity: 0, scale: .97, duration: 1, delay: .15, ease: 'power3.out' });
+  }
   gsap.to('#shot', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   ScrollTrigger.create({ trigger: st, start: 'top 85%', end: 'bottom 45%', scrub: true,
     onUpdate: s => { const n = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < n)); } });
