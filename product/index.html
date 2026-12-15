@@ -91,7 +91,10 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 /* The light is a rotating square behind the card; only its rotation changes, so the browser never repaints the card for it. */
 .beam::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:200%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(transparent 0 70%,var(--neuwo-color-blue-light) 82%,var(--neuwo-color-green) 90%,transparent 100%);animation:spin 5s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-.card{font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);color:var(--neuwo-color-text);border-radius:calc(var(--neuwo-radius-lg) - 1px);display:flex;flex-direction:column;height:520px;overflow:hidden}
+#demo{height:566px}
+/* The Companion card is light, like the publisher page around it, and reads as a chat. */
+.card{color-scheme:light;--neuwo-color-surface-solid:#fff;--neuwo-color-body-bg:#f3f5f9;--neuwo-color-text:#2b3240;--neuwo-color-heading:#0f1626;--neuwo-color-text-muted:#5a6373;--cp-line:#e1e6ee;--cp-soft:color-mix(in srgb,var(--neuwo-color-blue) 12%,white);--cp-gsoft:color-mix(in srgb,var(--neuwo-color-green) 16%,white);--neuwo-color-blue-ink:color-mix(in oklab,var(--neuwo-color-blue) 62%,black);--neuwo-color-green-ink:color-mix(in oklab,var(--neuwo-color-green) 50%,black);--neuwo-color-code-bg:#eef1f6;
+font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);color:var(--neuwo-color-text);border-radius:calc(var(--neuwo-radius-lg) - 1px);display:flex;flex-direction:column;height:520px;overflow:hidden}
 .cb{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 16px 4px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
 .ct{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--cp-line);font-family:var(--neuwo-font-heading);font-weight:600;color:var(--neuwo-color-heading);font-size:.95rem;flex:none}
 .ct .mk{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--neuwo-color-blue),var(--neuwo-color-green));flex:none}
@@ -111,7 +114,7 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 @keyframes blink{50%{opacity:0}}
 .ask b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--neuwo-color-blue);color:var(--neuwo-color-on-brand);flex:none}
 .ask b svg{width:15px;height:15px}
-.you{align-self:flex-end;background:color-mix(in oklab,var(--neuwo-color-blue) 70%,black);color:#fff;border-radius:16px 16px 4px 16px;padding:7px 12px;font-size:.84rem;max-width:85%;animation:pop .35s var(--neuwo-easing-emphasis)}
+.you{align-self:flex-end;background:color-mix(in oklab,var(--neuwo-color-blue) 78%,black);color:#fff;border-radius:16px 16px 4px 16px;padding:7px 12px;font-size:.84rem;max-width:85%;animation:pop .35s var(--neuwo-easing-emphasis)}
 .lab{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--neuwo-color-text-muted);display:flex;align-items:center;gap:6px}
 .lab svg{width:13px;height:13px}
 .shim{background:linear-gradient(90deg,var(--neuwo-color-text-muted) 0%,var(--neuwo-color-heading) 50%,var(--neuwo-color-text-muted) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.4s linear infinite}
@@ -125,7 +128,7 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .src span{display:block;font-size:.68rem;color:var(--neuwo-color-text-muted)}
 .n{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--cp-soft);color:var(--neuwo-color-blue-ink);font-size:.6rem;font-weight:700;vertical-align:2px;margin-left:2px;line-height:1;animation:pop .3s both}
 .src span.n{display:grid;width:20px;height:20px;font-size:.66rem;vertical-align:0;margin:0}
-.ans{font-size:.88rem;line-height:1.6;color:var(--neuwo-color-heading)}
+.ans{font-size:.88rem;line-height:1.6;color:var(--neuwo-color-heading);background:var(--neuwo-color-body-bg);border-radius:16px 16px 16px 4px;padding:9px 13px;align-self:flex-start;max-width:94%}
 .deep{display:grid;gap:8px}
 .deep div{display:flex;gap:10px;align-items:center;font-size:.8rem}
 .deep img{width:52px;height:38px;object-fit:cover;border-radius:6px;flex:none}
@@ -291,19 +294,65 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .qrow .st{grid-column:1;display:flex;gap:6px;align-items:center;font-size:var(--neuwo-font-size-xs)}
 .st.ok{color:var(--neuwo-color-green-ink)}.st.gap{color:color-mix(in oklab,var(--neuwo-color-warning-400) 55%,white)}
 .st svg{width:13px;height:13px}
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.trust>div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:22px;display:grid;gap:8px;align-content:start;background:var(--neuwo-color-surface-solid)}
-.trust.t2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}
-@media (max-width:560px){.trust.t2{grid-template-columns:minmax(0,1fr)}}
-.trust>div[hidden]{display:none}
-.trust h3{font-size:var(--neuwo-font-size-lg)}
-.trust p{color:var(--neuwo-color-text-muted);font-size:var(--neuwo-font-size-sm)}
-@media (max-width:980px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.trust{grid-template-columns:minmax(0,1fr)}}
+.tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tcards>div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:22px;display:grid;gap:8px;align-content:start;background:var(--neuwo-color-surface-solid)}
+.tcards.t2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}
+@media (max-width:560px){.tcards.t2{grid-template-columns:minmax(0,1fr)}}
+.tcards>div[hidden]{display:none}
+.tcards h3{font-size:var(--neuwo-font-size-lg)}
+.tcards p{color:var(--neuwo-color-text-muted);font-size:var(--neuwo-font-size-sm)}
+@media (max-width:980px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tcards{grid-template-columns:minmax(0,1fr)}}
 .snote[hidden]{display:none}
 .snote{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .snote span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:7px 14px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text)}
 .snote svg{width:16px;height:16px;color:var(--neuwo-color-green-ink)}
+
+/* +200% band */
+.stat{border-block:1px solid var(--cp-line);background:var(--neuwo-color-body-bg);padding-block:clamp(28px,4.5vw,56px)}
+.statw{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3.5vw,48px);flex-wrap:wrap}
+.big{font:700 clamp(3.6rem,10vw,7.5rem)/1 var(--neuwo-font-heading);letter-spacing:-.045em}
+.stx{display:grid;gap:6px;max-width:46ch}
+.st1{font:700 clamp(1.5rem,2.8vw,2.2rem)/1.1 var(--neuwo-font-heading);color:var(--neuwo-color-heading)}
+.st2{font-size:var(--neuwo-font-size-lg);color:var(--neuwo-color-text)}
+/* look and feel */
+.skinbox{display:grid;gap:14px;justify-items:center}
+.skins{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.skins button{display:inline-flex;align-items:center;gap:8px;font:500 var(--neuwo-font-size-sm) var(--neuwo-font-text);color:var(--neuwo-color-text);background:transparent;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:7px 14px;cursor:pointer;min-height:36px}
+.skins button[aria-pressed=true]{border-color:var(--neuwo-color-blue);background:var(--cp-soft);color:var(--neuwo-color-heading)}
+.skins i{width:12px;height:12px;border-radius:50%}
+.skin{--acc:#0a7ea4;--sf:'Noto Sans',system-ui,sans-serif;--hf:'Outfit',system-ui,sans-serif;--bg:#fff;--tx:#232a36;width:min(100%,380px);background:var(--bg);color:var(--tx);border-radius:16px;overflow:hidden;font-family:var(--sf);box-shadow:0 30px 80px oklch(0% 0 0/.45);transition:background .3s}
+.sk-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--tx) 12%,transparent);font:700 1rem var(--hf)}
+.sk-m{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;font:800 .72rem var(--hf);letter-spacing:.02em;transition:background .3s}
+.sk-b{display:flex;flex-direction:column;gap:10px;padding:14px}
+.sk-you{align-self:flex-end;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px;padding:7px 12px;font-size:.86rem;transition:background .3s}
+.sk-ans{align-self:flex-start;background:color-mix(in srgb,var(--tx) 6%,var(--bg));border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:.88rem;line-height:1.55}
+.sk-c{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:var(--acc);font-size:.6rem;font-weight:700;vertical-align:2px}
+.sk-q{border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);border-radius:10px;padding:8px 10px;font-size:.84rem;display:flex;justify-content:space-between;color:var(--acc)}
+.sk-ask{display:flex;justify-content:space-between;align-items:center;margin:0 14px 14px;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);border-radius:999px;padding:6px 6px 6px 14px;font-size:.84rem;color:color-mix(in srgb,var(--tx) 78%,var(--bg))}
+.sk-go{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:.7rem;transition:background .3s}
+/* contextual intelligence */
+.ctx{display:grid;gap:10px}
+.cx{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-xl);padding:12px 14px;background:var(--neuwo-color-surface-solid);display:grid;gap:6px}
+.cx small,.bh{font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--neuwo-color-text-muted)}
+.cx p{color:var(--neuwo-color-heading);font-size:.92rem}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{font-size:.74rem;padding:3px 10px;border-radius:var(--neuwo-radius-full);background:var(--cp-soft);color:var(--neuwo-color-blue-ink)}
+.tg span.g{background:var(--cp-gsoft);color:var(--neuwo-color-green-ink)}
+.bid{border:1px solid color-mix(in srgb,var(--neuwo-color-green) 45%,transparent);border-radius:var(--neuwo-radius-xl);padding:12px 14px;display:grid;gap:8px;background:color-mix(in srgb,var(--neuwo-color-green) 6%,var(--neuwo-color-surface-solid))}
+.bh{display:flex;align-items:center;gap:6px}.bh svg{width:14px;height:14px}
+.br{display:flex;justify-content:space-between;gap:12px;font-size:.86rem}
+.br .ok{color:var(--neuwo-color-green-ink);font-weight:600}.br .no{color:var(--neuwo-color-text-muted);font-weight:600}
+/* earn + why + dashboard */
+.tcards.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.tcards.t3{grid-template-columns:minmax(0,1fr)}}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.dash>div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:22px;display:grid;gap:10px;align-content:start;background:var(--neuwo-color-surface-solid)}
+.dash h3{font-size:var(--neuwo-font-size-lg)}
+.dash ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.dash li{display:flex;gap:8px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text)}
+.dash li::before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:linear-gradient(135deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
+@media (max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}}
 @keyframes wv{50%{transform:scaleY(1)}}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .modes div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-lg);padding:8px;display:grid;gap:5px;aspect-ratio:4/3.4;align-content:start;position:relative;font-size:.72rem;color:var(--neuwo-color-text-muted)}
@@ -360,7 +409,7 @@ footer neuwo-logo{--neuwo-logo-height:22px}
 footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted);max-width:72ch}
 
 @media (prefers-reduced-motion:reduce){
-  *:not(#mq1),*::before,*::after{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -372,12 +421,13 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
     <nav aria-label="Page sections" id="nav">
       <a href="#tour">How it works</a>
       <a href="#features">Features</a>
-      <a href="#widgets">Widgets</a>
+      <a href="#analytics">Analytics</a>
       <a href="#ads">For advertisers</a>
-      <a href="#setup">Set-up</a>
+      <a href="#why">Why Neuwo</a>
       <a href="#faq">FAQ</a>
+      <a href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
     </nav>
-    <neuwo-button variant="solid" size="sm" href="#contact">Book a Demo</neuwo-button>
+    <neuwo-button variant="solid" size="sm" href="#contact">Book a demo</neuwo-button>
   </div>
 </header>
 
@@ -386,16 +436,14 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   <div class="dots"></div><div class="aur"></div>
   <div class="wrap">
     <div class="copy">
-      <span class="pill"><neuwo-badge variant="green" size="s">Companion</neuwo-badge>AI answers, built into the Neuwo SDK</span>
       <h1>The AI answer engine that lives on <span class="grad">your articles</span></h1>
       <p class="lede">Readers ask. The Companion answers from your own journalism, with every source numbered and one tap away. They stay longer, read more, and the answer page carries your ads.</p>
       <div class="btns">
-        <neuwo-button variant="solid" size="lg" href="#contact">Book a Demo</neuwo-button>
-        <neuwo-button variant="outline" size="lg" href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Try the Live Demo</neuwo-button>
+        <neuwo-button variant="solid" size="lg" href="#contact">Book a demo</neuwo-button>
       </div>
       <div class="trust">
         <span><i data-lucide="badge-check"></i>Grounded in your text</span>
-        <span><i data-lucide="languages"></i>Every language</span>
+        <span><i data-lucide="languages"></i>All languages</span>
         <span><i data-lucide="shield-check"></i>No reader profile</span>
       </div>
     </div>
@@ -425,9 +473,15 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   </div>
 </section>
 
-<section class="pubs" aria-label="Publishers on the Neuwo platform">
-  <div class="h"><p class="small">Publishers on the Neuwo platform</p><button class="rp" type="button" id="railBtn" aria-label="Pause the logos" aria-pressed="false"><i data-lucide="pause"></i></button></div>
-  <div class="mq"><div class="row" id="mq1"></div></div>
+<section class="stat" aria-label="Engagement">
+  <div class="wrap statw">
+    <b class="big grad">+200%</b>
+    <div class="stx">
+      <p class="st1">longer visits</p>
+      <p class="st2">Up to 3× the time on site for readers who ask.</p>
+      <p class="small">Industry figure: published results of an on-site AI answer engine on a US magazine site, 2026. Not yet a Neuwo measurement.</p>
+    </div>
+  </div>
 </section>
 
 <section class="band">
@@ -471,7 +525,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <div class="tile w2">
         <div><span class="tico g"><i data-lucide="languages"></i></span></div>
         <div><div class="hi" id="hello">Ask about this story</div><div class="langs" id="langs"></div></div>
-        <div><h3>Every language</h3><p>It is AI-powered, so the card speaks whatever language the page is in.</p></div>
+        <div><h3>All languages</h3><p>It is AI-powered, so the card speaks whatever language the page is in. Not a short list.</p></div>
       </div>
       <div class="tile w2">
         <div><span class="tico"><i data-lucide="headphones"></i></span></div>
@@ -517,29 +571,38 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 </section>
 
 
-<section class="band" id="insights">
-  <div class="wrap dwrap">
-  <div class="adv" style="width:100%">
-    <div class="qpanel" aria-label="Sample list of the questions readers asked">
-      <div class="qh">Questions readers asked<span>Transport section · last 7 days · sample</span></div>
-      <div class="qrow"><q>When does the night tram start?</q><b class="cnt">412</b><span class="meter"><i style="width:100%"></i></span><span class="st ok"><i data-lucide="book-open-check"></i>Answered by 3 of your stories</span></div>
-      <div class="qrow"><q>Will fares go up next year?</q><b class="cnt">289</b><span class="meter"><i style="width:70%"></i></span><span class="st gap"><i data-lucide="lightbulb"></i>No story answers this yet</span></div>
-      <div class="qrow"><q>Is every Line 4 stop step-free?</q><b class="cnt">174</b><span class="meter"><i style="width:42%"></i></span><span class="st ok"><i data-lucide="book-open-check"></i>Answered by 1 story</span></div>
-      <div class="qrow"><q>Where do I park for the ferry?</q><b class="cnt">96</b><span class="meter"><i style="width:23%"></i></span><span class="st gap"><i data-lucide="lightbulb"></i>No story answers this yet</span></div>
+
+<section class="band" id="look">
+  <div class="wrap adv">
+    <div class="skinbox">
+      <div class="skins" role="group" aria-label="Try a site's look">
+        <button type="button" aria-pressed="true" data-skin="0"><i style="background:#0a7ea4"></i>Courier</button>
+        <button type="button" aria-pressed="false" data-skin="1"><i style="background:#b3261e"></i>Daily red</button>
+        <button type="button" aria-pressed="false" data-skin="2"><i style="background:#1d6b4f"></i>Green weekly</button>
+      </div>
+      <div class="skin" id="skin" aria-live="polite">
+        <div class="sk-h"><span class="sk-m">MB</span><span class="sk-n">Ask the Courier</span></div>
+        <div class="sk-b">
+          <span class="sk-you">How often do the trams run now?</span>
+          <span class="sk-ans">Every six minutes at peak hours, and every ten in the evening. <span class="sk-c">1</span></span>
+          <span class="sk-q">What did it cost? <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="sk-ask">Ask about this story… <span class="sk-go" aria-hidden="true">➤</span></div>
+      </div>
+      <p class="small">Sample looks for made-up sites.</p>
     </div>
     <div style="display:grid;gap:var(--neuwo-space-6)">
       <div class="head" style="margin:0">
-        <h2>See what your readers ask</h2>
-        <p class="lede">Every question is a signal from your audience. The Companion shows you which ones your coverage already answers, and which ones no story covers yet.</p>
+        <h2>Looks like your site, not a plug-in</h2>
+        <p class="lede">Readers should feel they are still on your site. The Companion takes on your brand.</p>
       </div>
       <ul>
-        <li><span class="tico"><i data-lucide="message-circle-question"></i></span><div><b>Top questions by section</b><p>What readers want to know, in their own words, per section and per week.</p></div></li>
-        <li><span class="tico g"><i data-lucide="lightbulb"></i></span><div><b>Gaps worth a story</b><p>Questions that come back often and that no story answers: ready-made ideas for the newsroom.</p></div></li>
-        <li><span class="tico"><i data-lucide="arrow-right"></i></span><div><b>Questions that lead to a read</b><p>Which answers send readers on to another of your articles.</p></div></li>
+        <li><span class="tico"><i data-lucide="palette"></i></span><div><b>Your colours</b><p>Accent, background and text colours from your own palette.</p></div></li>
+        <li><span class="tico g"><i data-lucide="type"></i></span><div><b>Your fonts</b><p>Headings and text in the fonts your site already uses.</p></div></li>
+        <li><span class="tico"><i data-lucide="badge-check"></i></span><div><b>Your logo</b><p>Your logo or name in the header of the card.</p></div></li>
+        <li><span class="tico g"><i data-lucide="layout-panel-left"></i></span><div><b>Your placement</b><p>A card under the lead image, inline in the text, or a floating button that opens a panel.</p></div></li>
       </ul>
-      <p class="small">Sample questions from the demo article.</p>
     </div>
-  </div>
   </div>
 </section>
 
@@ -563,8 +626,8 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
     </div>
     <div style="display:grid;gap:var(--neuwo-space-6)">
       <div class="head" style="margin:0">
-        <h2>An answer page is an ad page</h2>
-        <p class="lede">When a reader opens the conversation, the screen is yours. Each place is its own placement, with its own template, sizes and SSP zones.</p>
+        <h2>Premium ads on every answer page</h2>
+        <p class="lede">When a reader opens the conversation, the screen is yours: premium placements next to an engaged reader. Each place has its own template, sizes and SSP zones.</p>
       </div>
       <ul>
         <li><span class="tico"><i data-lucide="layout-grid"></i></span><div><b>Bands, rails and in-thread places</b><p>Each is auctioned once, the first time it is shown, and reported as its own zone.</p></div></li>
@@ -576,20 +639,72 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   </div>
 </section>
 
+<section class="band tour" id="context">
+  <div class="wrap adv">
+    <div style="display:grid;gap:var(--neuwo-space-6)">
+      <div class="head" style="margin:0">
+        <h2>The Neuwo difference in every bid</h2>
+        <p class="lede">Our own AI tags every article, every paragraph and every question. Buyers know what they are bidding on, so every answer placement is worth more.</p>
+      </div>
+      <ul>
+        <li><span class="tico"><i data-lucide="tags"></i></span><div><b>10,000+ IAB-aligned topics</b><p>Tagged by Neuwo's own AI, down to the paragraph and the reader's question.</p></div></li>
+        <li><span class="tico g"><i data-lucide="shield-check"></i></span><div><b>Brand safety signals</b><p>Every page carries brand safety signals, so buyers bid with confidence.</p></div></li>
+        <li><span class="tico"><i data-lucide="eye-off"></i></span><div><b>The topic, never the reader</b><p>Bids carry the topic and where the slot sits. No question text, no answer text, no profile.</p></div></li>
+      </ul>
+    </div>
+    <div class="ctx" aria-label="Sample: what Neuwo's AI tags and what a bid carries">
+      <div class="cx"><small>Article</small><p>Tram Line 4 reopens early and under budget</p><div class="tg"><span>Public transport</span><span>City infrastructure</span><span>Local government</span></div></div>
+      <div class="cx"><small>Paragraph</small><p>Trams now come every six minutes at peak hours…</p><div class="tg"><span>Public transport schedules</span></div></div>
+      <div class="cx"><small>Question</small><p>Where can I buy a monthly pass?</p><div class="tg"><span>Transit passes</span><span class="g">Purchase intent</span></div></div>
+      <div class="bid">
+        <div class="bh"><i data-lucide="send-horizontal"></i>What the bid carries</div>
+        <div class="br"><span>Topics</span><b class="ok">✓ sent</b></div>
+        <div class="br"><span>Brand safety: safe</span><b class="ok">✓ sent</b></div>
+        <div class="br"><span>Where the slot sits</span><b class="ok">✓ sent</b></div>
+        <div class="br"><span>The reader, their question</span><b class="no">✕ never sent</b></div>
+      </div>
+      <p class="small">Sample tags for the demo article.</p>
+    </div>
+  </div>
+</section>
 
-<!-- Hidden until real numbers are in: see drafts/gist-sections/TO-CONFIRM.md -->
-<section class="band" id="results" hidden>
-  <div class="wrap dwrap"><p class="dflag"><i data-lucide="pencil-line"></i>Draft · amber text is a placeholder or needs confirming</p>
+<section class="band" id="earn">
+  <div class="wrap">
     <div class="head c">
-      <h2>What publishers see</h2>
-      <p class="lede">Readers who ask stay longer and read more of your site.</p>
+      <h2>How you earn</h2>
+      <p class="lede">The Companion costs nothing to add. The answer pages it opens are new ad inventory, and you share in it.</p>
     </div>
-    <div class="facts f3" style="width:100%">
-      <div><b class="grad"><mark class="tbc" title="To confirm">[x]×</mark></b><span>longer visits for readers who ask</span></div>
-      <div><b class="grad"><mark class="tbc" title="To confirm">[x]×</mark></b><span>pages per visit</span></div>
-      <div><b class="grad"><mark class="tbc" title="To confirm">[x]%</mark></b><span>of readers who open the card ask a question</span></div>
+    <div class="tcards t3">
+      <div><span class="tico g"><i data-lucide="badge-check"></i></span><h3>Free to add</h3><p>No fee to put the Companion on your site.</p></div>
+      <div><span class="tico"><i data-lucide="wallet-cards"></i></span><h3>A revenue share</h3><p>You earn a share of the revenue from every ad on the answer pages: bands, rails and in-thread places.</p></div>
+      <div><span class="tico g"><i data-lucide="trending-up"></i></span><h3>Reported per placement</h3><p>Impressions, CPM and revenue for each answer-page placement, in your dashboard.</p></div>
     </div>
-    <p class="small srcline"><mark class="tbc" title="To confirm">[Publisher], [dates], [how it was measured, e.g. readers who asked vs readers who did not]</mark></p>
+  </div>
+</section>
+
+<section class="band tour" id="analytics">
+  <div class="wrap">
+    <div class="adv">
+      <div class="qpanel" aria-label="Sample: top and rising questions">
+        <div class="qh">Top and rising questions<span>Transport section · last 7 days · sample</span></div>
+        <div class="qrow"><q>When does the night tram start?</q><b class="cnt">412</b><span class="meter"><i style="width:100%"></i></span><span class="st ok"><i data-lucide="book-open-check"></i>Answered by 3 of your stories</span></div>
+        <div class="qrow"><q>Will fares go up next year?</q><b class="cnt">289</b><span class="meter"><i style="width:70%"></i></span><span class="st gap"><i data-lucide="trending-up"></i>Rising · no story answers this yet</span></div>
+        <div class="qrow"><q>Is every Line 4 stop step-free?</q><b class="cnt">174</b><span class="meter"><i style="width:42%"></i></span><span class="st ok"><i data-lucide="book-open-check"></i>Answered by 1 story</span></div>
+        <div class="qrow"><q>Where do I park for the ferry?</q><b class="cnt">96</b><span class="meter"><i style="width:23%"></i></span><span class="st gap"><i data-lucide="lightbulb"></i>No story answers this yet</span></div>
+      </div>
+      <div style="display:grid;gap:var(--neuwo-space-6)">
+        <div class="head" style="margin:0">
+          <h2>Real-time reader intent, in an extended dashboard</h2>
+          <p class="lede">See what readers ask as they ask it: the top and rising questions, so editors can plan the stories readers want next.</p>
+        </div>
+        <p class="small">Sample questions from the demo article.</p>
+      </div>
+    </div>
+    <div class="dash">
+      <div><span class="tico"><i data-lucide="message-circle-question"></i></span><h3>Engagement</h3><ul><li>Questions asked</li><li>Readers who interact</li><li>Time on site</li><li>Click-throughs to other articles</li><li>Answer feedback: helpful or not</li></ul></div>
+      <div><span class="tico g"><i data-lucide="badge-dollar-sign"></i></span><h3>Revenue</h3><ul><li>Impressions</li><li>CPM</li><li>Revenue</li><li>For each answer-page placement: bands, rails, in-thread</li></ul></div>
+      <div><span class="tico"><i data-lucide="trending-up"></i></span><h3>Reader intent</h3><ul><li>Top questions</li><li>Rising questions</li><li>Most-asked topics by section</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -607,13 +722,31 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   </div>
 </section>
 
+<section class="band tour" id="why">
+  <div class="wrap">
+    <div class="head c">
+      <h2>Why Neuwo</h2>
+      <p class="lede">Four things that set the Companion apart.</p>
+    </div>
+    <div class="tcards whyg">
+      <div><span class="tico"><i data-lucide="library"></i></span><h3>Only your content</h3><p>No outside library and no other publishers in your answers. Every source is one of your own stories.</p></div>
+      <div><span class="tico g"><i data-lucide="languages"></i></span><h3>All languages</h3><p>Not a short list. The Companion speaks every language, from Latin America to Asia and Southern Europe.</p></div>
+      <div><span class="tico"><i data-lucide="shield-check"></i></span><h3>EU data, GDPR by design</h3><p>Data stays in the EU. No reader profile, ever.</p></div>
+      <div><span class="tico g"><i data-lucide="tags"></i></span><h3>Contextual intelligence in every bid</h3><p>Topic and brand safety signals in every bid raise the value of every answer placement.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+
 <section class="band" id="trust">
   <div class="wrap dwrap">
     <div class="head c">
       <h2>Your journalism stays yours</h2>
       <p class="lede">The Companion works for your site, with your stories, under your rules.</p>
     </div>
-    <div class="trust" style="width:100%">
+    <div class="tcards" style="width:100%">
       <div><span class="tico"><i data-lucide="library"></i></span><h3>Only your stories</h3><p>Answers come from your own site, with up to five of your articles cited by number.</p></div>
       <div><span class="tico g"><i data-lucide="shield-check"></i></span><h3>No reader profile</h3><p>Ads get the page's topic and the slot's place. Never the question, the answer or the reader.</p></div>
       <div><span class="tico"><i data-lucide="brain"></i></span><h3>Not used for training</h3><p>Your articles are not used to train AI models.</p></div>
@@ -625,15 +758,15 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 <section class="band" id="setup">
   <div class="wrap">
     <div class="head c">
-      <h2>Live on a site without a code release</h2>
-      <p class="lede">The Companion ships inside the Neuwo SDK. Turning it on is configuration, per site and per device.</p>
+      <h2>Live in minutes</h2>
+      <p class="lede">The Companion ships inside the Neuwo SDK. Turning it on is configuration, per site and per device, with no code release.</p>
     </div>
     <div class="setup">
       <div><span class="tico"><i data-lucide="code-xml"></i></span><h3>Already on the page</h3><p>Sites running Neuwo ads already load the SDK. Nothing new goes into your page's code.</p></div>
       <div><span class="tico g"><i data-lucide="mouse-pointer-click"></i></span><h3>Pick the place</h3><p>One setting places the card, for example under the lead image: <code>ui.aianswer.assistant</code>.</p></div>
       <div><span class="tico"><i data-lucide="toggle-right"></i></span><h3>Switch parts on</h3><p>Site-wide answers with <code>ui.aianswer.scope</code>, the ad places with <code>ui.aianswer.pageAds</code>, one key at a time.</p></div>
     </div>
-    <div class="snote" hidden><span><i data-lucide="calendar-check"></i>Already on Neuwo: live <mark class="tbc" title="To confirm">[the same day]</mark> the settings are on</span><span><i data-lucide="code-xml"></i>New to Neuwo: one loader tag, live in <mark class="tbc" title="To confirm">[x] days</mark></span><span><i data-lucide="badge-dollar-sign"></i><mark class="tbc" title="To confirm">[AI costs: who pays, e.g. included]</mark></span></div>
+    <div class="snote"><span><i data-lucide="calendar-check"></i>Live in minutes once the settings are on</span><span><i data-lucide="badge-dollar-sign"></i>Free to add</span><span><i data-lucide="shield-check"></i>Data stays in the EU</span></div>
   </div>
 </section>
 
@@ -649,8 +782,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
     <neuwo-cta variant="spotlight" pulse>
       Ready to <span data-accent>own the answer</span> on your site?
       <span slot="sub">See the Companion on one of your own articles, with your stories as its sources.</span>
-      <neuwo-button slot="actions" variant="solid" size="lg" href="https://neuwo.ai/" target="_blank" rel="noopener">Book a Demo</neuwo-button>
-      <neuwo-button slot="actions" variant="outline" size="lg" href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Try the Live Demo</neuwo-button>
+      <neuwo-button slot="actions" variant="solid" size="lg" href="https://neuwo.ai/" target="_blank" rel="noopener">Book a demo</neuwo-button>
     </neuwo-cta>
   </div>
 </section>
@@ -659,7 +791,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 <footer>
   <div class="wrap">
     <neuwo-logo></neuwo-logo>
-    <p>Neuwo Companion is part of the Neuwo monetisation platform. The news site, stories, answers, polls, products and advertisers in the demos are examples; photos: Fons Heijnsbroek, CC0 1.0. Publisher logos belong to their owners; NTV Spor logo via Wikimedia Commons (CC BY-SA 4.0).</p>
+    <p>Neuwo Companion is part of the Neuwo monetisation platform. The news site, stories, answers, polls, products and advertisers in the demos are examples; photos: Fons Heijnsbroek, CC0 1.0.</p>
   </div>
 </footer>
 
@@ -672,7 +804,7 @@ addEventListener('DOMContentLoaded', () => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 /* Lucide icons (ISC licence): only the ones this page uses, built from the lucide@0.469.0 package */
-const ICONS = {"copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path>","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\"></path><path d=\"m8.5 8.5 7 7\"></path>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"></path><path d=\"m9 12 2 2 4-4\"></path>","languages":"<path d=\"m5 8 6 6\"></path><path d=\"m4 14 6-6 2-3\"></path><path d=\"M2 5h12\"></path><path d=\"M7 2h1\"></path><path d=\"m22 22-5-10-5 10\"></path><path d=\"M14 18h6\"></path>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path>","play":"<polygon points=\"6 3 20 12 6 21 6 3\"></polygon>","pause":"<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect>","message-square-text":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"></path><path d=\"M13 8H7\"></path><path d=\"M17 12H7\"></path>","headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path>","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path>","arrow-right":"<path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path>","layout-panel-left":"<rect width=\"7\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect>","thumbs-up":"<path d=\"M7 10v12\"></path><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"></path>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path>","pencil-line":"<path d=\"M12 20h9\"></path><path d=\"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\"></path><path d=\"m15 5 3 3\"></path>","book-open-check":"<path d=\"M12 21V7\"></path><path d=\"m16 12 2 2 4-4\"></path><path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\"></path>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>","message-circle-question":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"></path><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"></path><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>","megaphone":"<path d=\"m3 11 18-5v12L3 14v-3z\"></path><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"></path>","library":"<path d=\"m16 6 4 14\"></path><path d=\"M12 6v14\"></path><path d=\"M8 8v12\"></path><path d=\"M4 4v16\"></path>","brain":"<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"></path><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"></path><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"></path><path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\"></path><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"></path><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"></path><path d=\"M19.938 10.5a4 4 0 0 1 .585.396\"></path><path d=\"M6 18a4 4 0 0 1-1.967-.516\"></path><path d=\"M19.967 17.484A4 4 0 0 1 18 18\"></path>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"></path><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"></path><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"></path><path d=\"m2 2 20 20\"></path>","code-xml":"<path d=\"m18 16 4-4-4-4\"></path><path d=\"m6 8-4 4 4 4\"></path><path d=\"m14.5 4-5 16\"></path>","mouse-pointer-click":"<path d=\"M14 4.1 12 6\"></path><path d=\"m5.1 8-2.9-.8\"></path><path d=\"m6 12-1.9 2\"></path><path d=\"M7.2 2.2 8 5.1\"></path><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"></path>","toggle-right":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"6\" ry=\"6\"></rect><circle cx=\"16\" cy=\"12\" r=\"2\"></circle>","calendar-check":"<path d=\"M8 2v4\"></path><path d=\"M16 2v4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"></rect><path d=\"M3 10h18\"></path><path d=\"m9 16 2 2 4-4\"></path>","badge-dollar-sign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"></path><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"></path><path d=\"M12 18V6\"></path>","contact":"<path d=\"M16 2v2\"></path><path d=\"M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"></path><path d=\"M8 2v2\"></path><circle cx=\"12\" cy=\"11\" r=\"3\"></circle><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"></rect>","send-horizontal":"<path d=\"M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z\"></path><path d=\"M6 12h16\"></path>","corner-down-right":"<polyline points=\"15 10 20 15 15 20\"></polyline><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"></path>","library-big":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><path d=\"M7 3v18\"></path><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"></path>","book-open":"<path d=\"M12 7v14\"></path><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"></path>","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle>","landmark":"<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"></line><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"></line><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"></line><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"></line><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"></line><polygon points=\"12 2 20 7 4 7\"></polygon>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path>","train-front":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"></path><path d=\"m9 15-1-1\"></path><path d=\"m15 15 1-1\"></path><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"></path><path d=\"m8 19-2 3\"></path><path d=\"m16 19 2 3\"></path>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"></path><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"></path><path d=\"M4 22h16\"></path><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"></path><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"></path><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"></path>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>","list-checks":"<path d=\"m3 17 2 2 4-4\"></path><path d=\"m3 7 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path>","check":"<path d=\"M20 6 9 17l-5-5\"></path>","sparkle":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path>","vote":"<path d=\"m9 12 2 2 4-4\"></path><path d=\"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z\"></path><path d=\"M22 19H2\"></path>","git-commit-vertical":"<path d=\"M12 3v6\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 15v6\"></path>","chevron-down":"<path d=\"m6 9 6 6 6-6\"></path>","shopping-bag":"<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"></path><path d=\"M3 6h18\"></path><path d=\"M16 10a4 4 0 0 1-8 0\"></path>","bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"15\" cy=\"5\" r=\"1\"></circle><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"></path>","wallet-cards":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2\"></path><path d=\"M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21\"></path>","umbrella":"<path d=\"M22 12a10.06 10.06 1 0 0-20 0Z\"></path><path d=\"M12 12v8a2 2 0 0 0 4 0\"></path><path d=\"M12 2v1\"></path>","pi":"<line x1=\"9\" x2=\"9\" y1=\"4\" y2=\"20\"></line><path d=\"M4 7c0-1.7 1.3-3 3-3h13\"></path><path d=\"M18 20c-1.7 0-3-1.3-3-3V4\"></path>","plus":"<path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path>","scroll":"<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"></path><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"></path>","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path>"};
+const ICONS = {"copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"></path><path d=\"m9 12 2 2 4-4\"></path>","languages":"<path d=\"m5 8 6 6\"></path><path d=\"m4 14 6-6 2-3\"></path><path d=\"M2 5h12\"></path><path d=\"M7 2h1\"></path><path d=\"m22 22-5-10-5 10\"></path><path d=\"M14 18h6\"></path>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path>","play":"<polygon points=\"6 3 20 12 6 21 6 3\"></polygon>","pause":"<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"></rect>","message-square-text":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"></path><path d=\"M13 8H7\"></path><path d=\"M17 12H7\"></path>","headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path>","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path><path d=\"M20 3v4\"></path><path d=\"M22 5h-4\"></path><path d=\"M4 17v2\"></path><path d=\"M5 18H3\"></path>","arrow-right":"<path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path>","layout-panel-left":"<rect width=\"7\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect>","thumbs-up":"<path d=\"M7 10v12\"></path><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"></path>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path>","group":"<path d=\"M3 7V5c0-1.1.9-2 2-2h2\"></path><path d=\"M17 3h2c1.1 0 2 .9 2 2v2\"></path><path d=\"M21 17v2c0 1.1-.9 2-2 2h-2\"></path><path d=\"M7 21H5c-1.1 0-2-.9-2-2v-2\"></path><rect width=\"7\" height=\"5\" x=\"7\" y=\"7\" rx=\"1\"></rect><rect width=\"7\" height=\"5\" x=\"10\" y=\"12\" rx=\"1\"></rect>","palette":"<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"></circle><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\"></path>","type":"<polyline points=\"4 7 4 4 20 4 20 7\"></polyline><line x1=\"9\" x2=\"15\" y1=\"20\" y2=\"20\"></line><line x1=\"12\" x2=\"12\" y1=\"4\" y2=\"20\"></line>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"></path><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>","megaphone":"<path d=\"m3 11 18-5v12L3 14v-3z\"></path><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"></path>","tags":"<path d=\"m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19\"></path><path d=\"M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z\"></path><circle cx=\"6.5\" cy=\"9.5\" r=\".5\" fill=\"currentColor\"></circle>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"></path><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"></path><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"></path><path d=\"m2 2 20 20\"></path>","send-horizontal":"<path d=\"M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z\"></path><path d=\"M6 12h16\"></path>","wallet-cards":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2\"></path><path d=\"M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21\"></path>","trending-up":"<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"></polyline><polyline points=\"16 7 22 7 22 13\"></polyline>","book-open-check":"<path d=\"M12 21V7\"></path><path d=\"m16 12 2 2 4-4\"></path><path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\"></path>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>","message-circle-question":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"></path><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>","badge-dollar-sign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"></path><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"></path><path d=\"M12 18V6\"></path>","pencil-line":"<path d=\"M12 20h9\"></path><path d=\"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\"></path><path d=\"m15 5 3 3\"></path>","library":"<path d=\"m16 6 4 14\"></path><path d=\"M12 6v14\"></path><path d=\"M8 8v12\"></path><path d=\"M4 4v16\"></path>","brain":"<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"></path><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"></path><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"></path><path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\"></path><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"></path><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"></path><path d=\"M19.938 10.5a4 4 0 0 1 .585.396\"></path><path d=\"M6 18a4 4 0 0 1-1.967-.516\"></path><path d=\"M19.967 17.484A4 4 0 0 1 18 18\"></path>","code-xml":"<path d=\"m18 16 4-4-4-4\"></path><path d=\"m6 8-4 4 4 4\"></path><path d=\"m14.5 4-5 16\"></path>","mouse-pointer-click":"<path d=\"M14 4.1 12 6\"></path><path d=\"m5.1 8-2.9-.8\"></path><path d=\"m6 12-1.9 2\"></path><path d=\"M7.2 2.2 8 5.1\"></path><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"></path>","toggle-right":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"6\" ry=\"6\"></rect><circle cx=\"16\" cy=\"12\" r=\"2\"></circle>","calendar-check":"<path d=\"M8 2v4\"></path><path d=\"M16 2v4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"></rect><path d=\"M3 10h18\"></path><path d=\"m9 16 2 2 4-4\"></path>","contact":"<path d=\"M16 2v2\"></path><path d=\"M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"></path><path d=\"M8 2v2\"></path><circle cx=\"12\" cy=\"11\" r=\"3\"></circle><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"></rect>","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\"></path><path d=\"m8.5 8.5 7 7\"></path>","corner-down-right":"<polyline points=\"15 10 20 15 15 20\"></polyline><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"></path>","library-big":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><path d=\"M7 3v18\"></path><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"></path>","book-open":"<path d=\"M12 7v14\"></path><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"></path>","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle>","landmark":"<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"></line><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"></line><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"></line><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"></line><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"></line><polygon points=\"12 2 20 7 4 7\"></polygon>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path>","train-front":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"></path><path d=\"m9 15-1-1\"></path><path d=\"m15 15 1-1\"></path><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"></path><path d=\"m8 19-2 3\"></path><path d=\"m16 19 2 3\"></path>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"></path><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"></path><path d=\"M4 22h16\"></path><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"></path><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"></path><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"></path>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path>","list-checks":"<path d=\"m3 17 2 2 4-4\"></path><path d=\"m3 7 2 2 4-4\"></path><path d=\"M13 6h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 18h8\"></path>","check":"<path d=\"M20 6 9 17l-5-5\"></path>","sparkle":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path>","vote":"<path d=\"m9 12 2 2 4-4\"></path><path d=\"M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z\"></path><path d=\"M22 19H2\"></path>","git-commit-vertical":"<path d=\"M12 3v6\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 15v6\"></path>","chevron-down":"<path d=\"m6 9 6 6 6-6\"></path>","shopping-bag":"<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"></path><path d=\"M3 6h18\"></path><path d=\"M16 10a4 4 0 0 1-8 0\"></path>","bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"></circle><circle cx=\"15\" cy=\"5\" r=\"1\"></circle><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"></path>","umbrella":"<path d=\"M22 12a10.06 10.06 1 0 0-20 0Z\"></path><path d=\"M12 12v8a2 2 0 0 0 4 0\"></path><path d=\"M12 2v1\"></path>","pi":"<line x1=\"9\" x2=\"9\" y1=\"4\" y2=\"20\"></line><path d=\"M4 7c0-1.7 1.3-3 3-3h13\"></path><path d=\"M18 20c-1.7 0-3-1.3-3-3V4\"></path>","plus":"<path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path>","scroll":"<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"></path><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"></path>","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path>"};
 const icons = () => document.querySelectorAll('i[data-lucide]').forEach(el => {
   const n = el.getAttribute('data-lucide'), body = ICONS[n]; if (!body) return;
   el.outerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-${n}" aria-hidden="true">${body}</svg>`;
@@ -686,14 +818,6 @@ const srcList = list => `<div class="lab"><i data-lucide="library"></i>Sources</
 const cite = n => `<span class="n">${n}</span>`;
 const qBtns = (list, sel) => `<div class="qs">${list.map((q, i) => `<button class="q" type="button" data-i="${i}"${sel === undefined ? '' : ` aria-pressed="${i === sel}"`}>${q}<i data-lucide="arrow-right"></i></button>`).join('')}</div>`;
 
-/* publishers on the Neuwo platform: their own logos, from their sites (NTV Spor from Wikimedia Commons, CC BY-SA 4.0) */
-const LOGOS = [
-  ['Diario Libre', 'img/pubs/diariolibre.svg'], ['Clarín', 'img/pubs/clarin.svg', 's'], ['Publimetro', 'img/pubs/publimetro.png'], ['AsiaOne', 'img/pubs/asiaone.svg', 's'],
-  ['NTV Spor', 'img/pubs/ntvspor.png'], ['TyC Sports', 'img/pubs/tycsports.svg', 'l raw'], ['Betisweb', 'img/pubs/betisweb.png', 'l'], ['Nueva Mujer', 'img/pubs/nuevamujer.svg', 's']
-];
-const LOGO_WH = { 'Diario Libre': [1280, 250], 'Clarín': [86, 19], Publimetro: [447, 96], AsiaOne: [180, 28], 'NTV Spor': [136, 32], 'TyC Sports': [220, 53], Betisweb: [326, 120], 'Nueva Mujer': [181, 27] };
-const logoEl = (l, hide) => `<div class="logo${l[2] ? ' ' + l[2] : ''}"${hide ? ' aria-hidden="true"' : ''}>${l[1] ? `<img src="${l[1]}" width="${LOGO_WH[l[0]][0]}" height="${LOGO_WH[l[0]][1]}" alt="${hide ? '' : l[0]}">` : `<b>${l[0]}</b>`}</div>`;
-$('#mq1').innerHTML = LOGOS.map(l => logoEl(l)).join('') + LOGOS.map(l => logoEl(l, true)).join('');
 
 /* the live demo in the hero */
 const S_THIS = { img: 'img/lead-waving-at-tram.webp', t: 'Tram Line 4 reopens early and under budget', m: 'This story · 15 Dec' };
@@ -782,11 +906,6 @@ demo.addEventListener('click', e => {
   if (playing) { run++; playOne(pick); } else drawStatic();
 });
 if (playing) startLoop(); else { $('#play').innerHTML = '<i data-lucide="play"></i><span>Play demo</span>'; drawStatic(); }
-$('#railBtn').addEventListener('click', e => {
-  const b = e.currentTarget, on = $('.pubs').classList.toggle('paused');
-  b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Play the logos' : 'Pause the logos');
-  b.innerHTML = `<i data-lucide="${on ? 'play' : 'pause'}"></i>`; icons();
-});
 
 /* the journey: auto-advancing steps */
 const STEPS = [
@@ -901,7 +1020,7 @@ $('#bento').addEventListener('pointermove', e => {
   t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px');
 });
 const LANGS = [['EN', 'Ask about this story'], ['DE', 'Fragen zu diesem Artikel'], ['TR', 'Bu haber hakkında sorun'], ['JA', 'この記事について質問する'], ['PL', 'Zapytaj o ten artykuł'], ['ES', 'Pregunta sobre esta noticia'], ['FI', 'Kysy tästä jutusta'], ['FR', 'Une question sur cet article ?'], ['IT', 'Chiedi di questo articolo'], ['PT', 'Pergunte sobre esta notícia']];
-$('#langs').innerHTML = LANGS.map((l, i) => `<span${i ? '' : ' class="on"'}>${l[0]}</span>`).join('') + '<span class="more">+ every other</span>';
+$('#langs').innerHTML = LANGS.map((l, i) => `<span${i ? '' : ' class="on"'}>${l[0]}</span>`).join('') + '<span class="more">+ all others</span>';
 let li = 0;
 if (!RM) setInterval(() => {
   if ($('#langs').closest('.idle')) return;
@@ -936,13 +1055,15 @@ const FAQ = [
   ['Does it slow the article down?', 'The card is drawn by the Neuwo SDK, which loads after your page, and its questions go to Neuwo\'s answer service, not to your servers. Nothing is added to your page\'s own code.'],
   ['What do advertisers learn?', 'The topic of the page (IAB content ids) and where the slot sits. Questions, answers and anything about the reader stay out of the bid request.'],
   ['What about our archive and paywall?', 'You decide which stories the site index covers and for how long, and that is written into the agreement. Answers only link to your own domains.'],
+  ['What does it cost?', 'Nothing to add. You earn a revenue share on the ads on the answer pages, reported per placement in your dashboard.'],
+  ['Where is the data kept?', 'In the EU. The Companion is GDPR by design and keeps no reader profile.'],
   ['Which languages does it speak?', 'All of them. The Companion is AI-powered: it reads the language of the page and answers in it, whichever language that is.'],
   ['How do we start?', 'Book a demo. We set the card up on one of your article templates, you try it on your own stories, and turn on more parts when you are ready.']
 ];
 $('#faqList').innerHTML = FAQ.map(f => `<details><summary>${f[0]}<i data-lucide="plus"></i></summary><p>${f[1]}</p></details>`).join('');
 
 /* nav: the section in view */
-const navLinks = [...document.querySelectorAll('#nav a')];
+const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
 const navObs = new IntersectionObserver(es => es.forEach(x => {
   if (x.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
@@ -993,6 +1114,20 @@ function showWild(i) {
 $('#wildTabs').innerHTML = WILD.map((w, i) => `<button role="tab" id="wt${i}" aria-controls="wildShot"><mark class="tbc">${w[0]}</mark></button>`).join('');
 [...$('#wildTabs').children].forEach((b, i) => b.addEventListener('click', () => showWild(i)));
 showWild(0);
+
+/* look and feel: the same card in three made-up sites' brands */
+const SKINS = [
+  { acc: '#0a7ea4', bg: '#ffffff', tx: '#232a36', hf: "'Outfit',system-ui,sans-serif", sf: "'Noto Sans',system-ui,sans-serif", m: 'MB', n: 'Ask the Courier' },
+  { acc: '#b3261e', bg: '#fffdf8', tx: '#1d1b19', hf: "Georgia,'Times New Roman',serif", sf: "Georgia,'Times New Roman',serif", m: 'DR', n: 'Ask the Daily' },
+  { acc: '#1d6b4f', bg: '#f6faf7', tx: '#16261f', hf: "'Trebuchet MS',system-ui,sans-serif", sf: "'Trebuchet MS',system-ui,sans-serif", m: 'GW', n: 'Green Weekly answers' },
+];
+document.querySelectorAll('.skins button').forEach(b => b.addEventListener('click', () => {
+  const k = SKINS[+b.dataset.skin], el = $('#skin');
+  document.querySelectorAll('.skins button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  el.style.setProperty('--acc', k.acc); el.style.setProperty('--bg', k.bg); el.style.setProperty('--tx', k.tx);
+  el.style.setProperty('--hf', k.hf); el.style.setProperty('--sf', k.sf);
+  el.querySelector('.sk-m').textContent = k.m; el.querySelector('.sk-n').textContent = k.n;
+}));
 
 /* Pause looping animations in any part of the page that is off screen. */
 const idleIO = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('idle', !x.isIntersecting)), { rootMargin: '100px 0px' });

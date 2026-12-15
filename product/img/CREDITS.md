@@ -12,12 +12,6 @@ All photos: Fons Heijnsbroek, released under CC0 1.0 (public domain dedication),
 - `th-green-track.jpg`: https://commons.wikimedia.org/wiki/File:Street_view_of_Sarphatistraat_with_green_tram_track;_free_photo_Amsterdam,_Fons_Heijnsbroek_10-2021.jpg (CC0)
 - `th-tram-street.jpg`: https://commons.wikimedia.org/wiki/File:The_tram_is_coming,_at_the_streetcorner_of_the_Overtoom_%26_1e_Constantijn_Huygensstraat_in_Amsterdam_city._Free_photo_by_Fons_Heijnsbroek,_Summer_2022.tif (CC0)
 
-## Publisher logos (img/pubs/)
-
-Logos belong to their owners and are shown to name publishers on the Neuwo platform.
-Diario Libre, Clarín, Publimetro, AsiaOne, TyC Sports and Nueva Mujer: taken from each publisher's own website (15 Dec 2026).
-Betisweb: logo file supplied by Neuwo (15 Dec 2026), background made transparent.
-NTV Spor: "NTV Spor logo (2018-present).png", Wikimedia Commons, CC BY-SA 4.0.
 
 ## Stylesheet and fonts (css/)
 
