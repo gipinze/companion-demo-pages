@@ -213,7 +213,15 @@ function answerFor(q) {
 const ui = { open: false, full: false, via: "card", thread: [], menu: false, edit: false, pageTile: false, w: { poll: -1, quiz: { i: 0, pick: -1, score: 0 } } };
 const W = ui.w;
 let toastT = 0;
-function toast(t) { const n = $("toast"); n.textContent = t; n.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (n.hidden = true), 3200); }
+function toast(t, act) {
+    const n = $("toast"); n.textContent = t; n.hidden = false; clearTimeout(toastT);
+    if (act) n.append(el("button", { type: "button", class: "toast-b", onclick: () => { n.hidden = true; act[1](); }, text: act[0] }));
+    toastT = setTimeout(() => (n.hidden = true), act ? 5200 : 3200);
+}
+// the demo frame is (mostly) on screen
+const frameSeen = () => { const r = $("frame").getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; };
+// back to the demo, with the card in view
+function toCard() { $("demo").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); setTimeout(() => { const b = cardBox(); viewTo(b.top - 24); }, reduced() ? 0 : 500); }
 
 /* ---------------- the card's parts ---------------- */
 const titleText = () => S.title.trim() || "AI assistant";
@@ -418,6 +426,7 @@ function cv({ home, kind }) {
 /* ---------------- actions ---------------- */
 let scrollToMsg = -1, opener = null;
 function ask(q, via) {
+    ui.seen = true;
     q = String(q || "").replace(/\s+/g, " ").trim();
     if (!q) return;
     if (!ui.open) opener = document.activeElement;
@@ -759,14 +768,23 @@ function buildSite() {
             el("button", { type: "button", class: "lnk", onclick: () => { $("demo").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); setTimeout(() => showMode(v), reduced() ? 0 : 600); }, text: "Try It in the Demo" }));
         c.firstChild.insertAdjacentHTML("afterbegin", miniMode(v));
         return c;
-    }));
+    }), (() => {
+        const c = el("article", { class: "mg mg-page" }, el("div", { class: "mg-pic" }), el("h3", { text: "Full page" }), el("p", { text: "Not a mode: the page a question opens, with five more ad places around the conversation." }),
+            el("button", { type: "button", class: "lnk", onclick: () => showAdPage(), text: "See the Full Page" }));
+        c.firstChild.insertAdjacentHTML("afterbegin", miniMode("page"));
+        return c;
+    })());
     $("widget-grid").replaceChildren(...SEC.map(([id, name, sub]) => el("article", { class: "wg", "data-id": id },
         el("span", { class: "wg-i", "aria-hidden": "true", text: SEC_ICON[id] }), el("h3", { text: name }), el("p", { text: sub }),
         id === "ask" ? el("span", { class: "wg-fix", text: "Always on, always last" })
-            : sw("In the demo", S.on.includes(id), v => { set({ on: v ? S.on.concat(id) : S.on.filter(x => x !== id) }); }, "wg-" + id))));
+            : sw("In the demo", S.on.includes(id), v => {
+                set({ on: v ? S.on.concat(id) : S.on.filter(x => x !== id) });
+                if (!frameSeen()) toast(`${name}: ${v ? "added to" : "removed from"} the card in the demo.`, ["See It", () => { ui.seen = true; syncSite(); toCard(); }]);
+            }, "wg-" + id))));
     $("dev-seg").replaceChildren(seg("Demo width", WIDTHS.map(w => [w[0], w[1]]), S.width, v => set({ width: v })));
 }
 function syncSite() {
+    $("here").hidden = ui.seen || ui.open || ui.pageTile || ["floating", "sidebar"].includes(S.mode);
     $("mode-tabs").querySelectorAll(".mt").forEach(b => b.setAttribute("aria-checked", String(ui.pageTile ? b.dataset.mode === "page" : b.dataset.mode === S.mode)));
     $("mode-now").textContent = ui.pageTile ? PAGE_TEXT : MODE_TEXT[S.mode];
     $("edit-btn").setAttribute("aria-pressed", String(ui.edit));
@@ -812,6 +830,7 @@ async function typeIn(sel, text, live) {
 function stopTour() { tour++; $("frame").classList.remove("touring"); }
 async function showMode(m) {
     const id = ++tour, live = () => id === tour;
+    ui.seen = true;
     ui.thread = []; ui.open = false; ui.full = false; ui.menu = false;
     set({ mode: m });
     $("tour-cap").textContent = `${MODES.find(x => x[0] === m)[1]}: ${MODE_TEXT[m]}`;
@@ -848,6 +867,11 @@ async function showMode(m) {
 
 /* ---------------- start ---------------- */
 buildSite();
+requestAnimationFrame(() => { const b = cardBox(); if (!ui.open && !["floating", "sidebar"].includes(S.mode)) $("view").scrollTo({ top: Math.max(0, b.top - 130), behavior: "auto" }); });
+{   // the mode tiles scroll sideways on narrow screens: fade the edge that has more
+    const t = $("mode-tabs"), cue = () => { const more = t.scrollWidth - t.clientWidth > 4; t.classList.toggle("more-r", more && t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle("more-l", more && t.scrollLeft > 4); };
+    t.addEventListener("scroll", cue, { passive: true }); addEventListener("resize", cue); cue();
+}
 $("build-btn").addEventListener("click", () => openDrawer($("drawer").hidden));
 $("replay-btn").addEventListener("click", () => showMode(S.mode));
 $("dr-x").addEventListener("click", () => openDrawer(false));
@@ -888,5 +912,5 @@ async function showAdPage() {
     if (t === tour) $("frame").classList.remove("touring");
 }
 $("adpage-btn").addEventListener("click", showAdPage);
-$("edit-btn").addEventListener("click", () => { ui.edit = !ui.edit; stopTour(); syncSite(); render(); if (!$("drawer").hidden) renderDrawer(); toast(ui.edit ? "Edit Ads: change a size, remove an ad, or add one back, right in the demo." : "Edit Ads is off."); });
+$("edit-btn").addEventListener("click", () => { ui.edit = !ui.edit; stopTour(); syncSite(); render(); if (!$("drawer").hidden) renderDrawer(); toast(ui.edit ? "Edit Ad Places: change a size, remove an ad, or add one back, right in the demo." : "Edit Ad Places is off."); });
 window.__demo = { get state() { return S; }, set, CARD_AD, PLACE, showAdPage, encode, decode, mustOf, ask, ui, showMode, stopTour, get touring() { return $("frame").classList.contains("touring"); } };
