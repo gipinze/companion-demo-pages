@@ -130,7 +130,12 @@ img{max-width:100%;display:block}
 .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq .row{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite reverse}
 .mq.rev .row{animation-direction:reverse;animation-duration:56s}
-.mq:hover .row{animation-play-state:paused}
+.mq:hover .row,.pubs.paused .row{animation-play-state:paused}
+.pubs .h{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.rp{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--cp-line);background:transparent;color:var(--neuwo-color-text-muted);cursor:pointer;padding:0}
+.rp:hover{color:var(--neuwo-color-heading)}
+.rp:focus-visible{outline:2px solid var(--neuwo-color-blue-ink);outline-offset:2px}
+.rp svg{width:14px;height:14px}
 @keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
 .mq .row{gap:72px;align-items:center;padding-block:6px}
 .logo{flex:none;display:flex;align-items:center;height:40px;opacity:.72;transition:opacity var(--neuwo-transition-base)}
@@ -288,10 +293,7 @@ footer neuwo-logo{--neuwo-logo-height:22px}
 footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted);max-width:72ch}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .mq .row{flex-wrap:wrap;width:auto;justify-content:center}
-  .mq .row [aria-hidden=true]{display:none}
-  .mq{-webkit-mask-image:none;mask-image:none}
+  *:not(#mq1),*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -357,7 +359,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 </section>
 
 <section class="pubs" aria-label="Publishers on the Neuwo platform">
-  <p class="h">Publishers on the Neuwo platform</p>
+  <div class="h"><p class="small">Publishers on the Neuwo platform</p><button class="rp" type="button" id="railBtn" aria-label="Pause the logos" aria-pressed="false"><i data-lucide="pause"></i></button></div>
   <div class="mq"><div class="row" id="mq1"></div></div>
 </section>
 
@@ -631,7 +633,12 @@ demo.addEventListener('click', e => {
   pick = +b.dataset.i;
   if (playing) { run++; playOne(pick); } else drawStatic();
 });
-if (playing) startLoop(); else drawStatic();
+if (playing) startLoop(); else { $('#play').innerHTML = '<i data-lucide="play"></i><span>Play demo</span>'; drawStatic(); }
+$('#railBtn').addEventListener('click', e => {
+  const b = e.currentTarget, on = $('.pubs').classList.toggle('paused');
+  b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Play the logos' : 'Pause the logos');
+  b.innerHTML = `<i data-lucide="${on ? 'play' : 'pause'}"></i>`; icons();
+});
 
 /* the journey: auto-advancing steps */
 const STEPS = [
