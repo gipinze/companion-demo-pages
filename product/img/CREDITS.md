@@ -18,3 +18,9 @@ Logos belong to their owners and are shown to name publishers on the Neuwo platf
 Diario Libre, Clarín, Publimetro, AsiaOne, TyC Sports and Nueva Mujer: taken from each publisher's own website (15 Dec 2026).
 Betisweb: logo file supplied by Neuwo (15 Dec 2026), background made transparent.
 NTV Spor: "NTV Spor logo (2018-present).png", Wikimedia Commons, CC BY-SA 4.0.
+
+## Stylesheet and fonts (css/)
+
+css/neuwo.css: @neuwo/web-ui-library--demo 0.7.0 (MIT), copied from the npm package with its comments removed.
+js/neuwo.js: the same package's components script, unchanged.
+css/fonts/: Outfit, Noto Sans and JetBrains Mono variable fonts, as shipped in that package (SIL Open Font Licence 1.1).
