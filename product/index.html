@@ -52,7 +52,9 @@ img{max-width:100%;display:block}
 .top nav{display:flex;gap:4px;margin-left:auto}
 .top nav a{color:var(--neuwo-color-text);text-decoration:none;font-size:var(--neuwo-font-size-sm);font-weight:500;padding:8px 12px;border-radius:var(--neuwo-radius-full);transition:background var(--neuwo-transition-fast),color var(--neuwo-transition-fast)}
 .top nav a:hover,.top nav a.on{color:var(--neuwo-color-heading);background:var(--cp-soft)}
-@media (max-width:860px){.top nav{display:none}.top neuwo-button{margin-left:auto}}
+/* The menu is hidden on small screens, so the live demo link sits beside the main button there. */
+.mdemo{display:none;align-items:center;gap:4px;min-height:44px;padding:0 12px;color:var(--neuwo-color-text);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.top nav{display:none}.top neuwo-button{margin-left:auto}.mdemo{display:inline-flex}.hero .btns{align-items:center}}
 
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 78% 12%,color-mix(in srgb,var(--neuwo-color-blue) 26%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--neuwo-color-green) 12%,transparent),transparent 70%),var(--cp-deep)}
 .aur{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;background:radial-gradient(circle,var(--neuwo-color-blue),transparent 65%);right:-120px;top:-200px}
@@ -440,6 +442,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <p class="lede">Readers ask. The Companion answers from your own journalism, with every source numbered and one tap away. They stay longer, read more, and the answer page carries your ads.</p>
       <div class="btns">
         <neuwo-button variant="solid" size="lg" href="#contact">Book a demo</neuwo-button>
+        <a class="mdemo" href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
       </div>
       <div class="trust">
         <span><i data-lucide="badge-check"></i>Grounded in your text</span>
