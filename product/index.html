@@ -63,6 +63,10 @@ img{max-width:100%;display:block}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cp-line);background:var(--cp-glass);border-radius:var(--neuwo-radius-full);padding:5px 14px 5px 6px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text);width:max-content;max-width:100%}
 .pill neuwo-badge{flex:none}
 .btns{display:flex;flex-wrap:wrap;gap:var(--neuwo-space-3)}
+/* Before the Neuwo components script runs, draw the buttons and badge at their final size, so nothing moves when it does. */
+neuwo-button[size=lg]:not(:defined){display:flex;align-items:center;box-sizing:border-box;padding:16px 32px;border:1px solid var(--neuwo-color-blue);border-radius:var(--neuwo-radius-full);font:600 18px/28.8px var(--neuwo-font-text);color:var(--neuwo-color-blue-ink);white-space:nowrap}
+neuwo-button[size=lg][variant=solid]:not(:defined){background:var(--neuwo-color-blue);color:var(--neuwo-color-on-brand)}
+neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;padding:4px 12px;border:1px solid transparent;font:600 10px/16px var(--neuwo-font-heading);letter-spacing:.04em}
 .trust{display:flex;flex-wrap:wrap;gap:var(--neuwo-space-5);font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
 .trust span{display:inline-flex;align-items:center;gap:6px}
 .trust svg{width:16px;height:16px;color:var(--neuwo-color-green-ink)}
