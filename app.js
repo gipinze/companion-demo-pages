@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js";
+import { mustRows } from "./must.js?v=20261215b";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -784,7 +784,7 @@ function buildSite() {
     $("dev-seg").replaceChildren(seg("Demo width", WIDTHS.map(w => [w[0], w[1]]), S.width, v => set({ width: v })));
 }
 function syncSite() {
-    $("here").hidden = ui.seen || ui.open || ui.pageTile || ["floating", "sidebar"].includes(S.mode);
+    const here = $("here"); if (here) here.hidden = ui.seen || ui.open || ui.pageTile || ["floating", "sidebar"].includes(S.mode);
     $("mode-tabs").querySelectorAll(".mt").forEach(b => b.setAttribute("aria-checked", String(ui.pageTile ? b.dataset.mode === "page" : b.dataset.mode === S.mode)));
     $("mode-now").textContent = ui.pageTile ? PAGE_TEXT : MODE_TEXT[S.mode];
     $("edit-btn").setAttribute("aria-pressed", String(ui.edit));
@@ -828,8 +828,14 @@ async function typeIn(sel, text, live) {
     return live();
 }
 function stopTour() { tour++; $("frame").classList.remove("touring"); }
+// when most of the demo frame is off screen, scroll the page so the frame sits under the top bar
+function frameIntoView() {
+    const r = $("frame").getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 64);
+    if (seen < Math.min(r.height, innerHeight - 64) * 0.75) scrollBy({ top: r.top - 72, behavior: reduced() ? "auto" : "smooth" });
+}
 async function showMode(m) {
     const id = ++tour, live = () => id === tour;
+    frameIntoView();
     ui.seen = true;
     ui.thread = []; ui.open = false; ui.full = false; ui.menu = false;
     set({ mode: m });
