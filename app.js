@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215k";
+import { mustRows } from "./must.js?v=20261215l";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -158,11 +158,15 @@ function decode(code) {
     return { mode: pick(MODES, d[0], MODES[0])[0], ad: d[1] === 1, adPos: pick(PLACES, d[2], PLACES[1])[0], theme: THEMES[d[3]] || "light", width: pick(WIDTHS, d[4], WIDTHS[2])[0], helpful: d[5] !== 0, adPage: d[6] !== 0, order, on, accent: "#" + m[3], title, ...decodeZ(m[4]) };
 }
 const hashCode = () => decodeURIComponent(location.hash.slice(1));
-function writeHash() {
-    const code = encode(S);
-    if (hashCode() === code) return;
-    try { history.replaceState(null, "", "#" + code); } catch (e) { location.hash = code; }
+// the address stays clean (no setup code while the visitor plays): a shared link's code is read on arrival, then
+// taken off the address; "Get The Settings" gives the link to the current setup when someone wants to share it
+function cleanAddress() {
+    if (!location.hash) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* keep it */ }
 }
+// on the published page this frame's own address is not the page's link (the claude.ai viewer), so give the code there
+const framed = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+const shareLink = () => (framed ? "" : location.origin + location.pathname) + "#" + encode(S);
 
 /* ---------------- colours (the same rules as public/lib/card-preview.js: patch 188) ---------------- */
 const CT = {
@@ -544,7 +548,6 @@ function layout() {} // the overlays sit inside the demo frame (CSS), nothing to
 /* ---------------- the builder drawer ---------------- */
 function set(patch, { drawer = true } = {}) {
     Object.assign(S, patch);
-    writeHash();
     $("frame").dataset.width = S.width;
     syncSite();
     if (patch.mode) { ui.open = false; ui.full = false; ui.pageTile = false; syncSite(); }
@@ -710,11 +713,10 @@ function openModal() {
     const L = ["Site", "Node", "Property", "Device", "Current", "New"];
     const tr = ([k, v, dev]) => el("tr", {}, el("td", { class: "mut", "data-l": L[0], text: "<site>" }), el("td", { "data-l": L[1], text: NODE }), el("td", { "data-l": L[2] }, el("code", { text: k })), el("td", { "data-l": L[3], text: dev || "Any" }),
         el("td", { class: "mut", "data-l": L[4], text: "Check in MUST" }), el("td", { "data-l": L[5] }, el("code", { class: "v", text: v })));
-    // on the published page this frame's own address is not the page's link: the browser's address bar (and Share's Copy link) carry the same code
-    const link = "#" + encode(S);
+    const link = shareLink();
     $("md-body").replaceChildren(
-        el("section", {}, el("h3", { text: "Share this setup" }), el("p", { class: "hint", text: "The whole setup is in the page address: this code is already at the end of it in your address bar, so copying the address (or the page's own Copy link) shares this exact card. Or copy the code and add it to the page link." }),
-            el("div", { class: "cp" }, el("input", { class: "txt", readonly: true, value: link, "aria-label": "Setup code", onfocus: e => e.target.select() }), el("button", { type: "button", class: "btn", onclick: () => copy(link, "Setup code"), text: "Copy Code" }))),
+        el("section", {}, el("h3", { text: "Share this setup" }), el("p", { class: "hint", text: framed ? "This code holds the whole setup: add it to the end of the demo's link, and the demo opens with this exact card." : "This link opens the demo with this exact card: the mode, the sections, the colour and the ad places." }),
+            el("div", { class: "cp" }, el("input", { class: "txt", readonly: true, value: link, "aria-label": "Setup code", onfocus: e => e.target.select() }), el("button", { type: "button", class: "btn", onclick: () => copy(link, framed ? "Setup code" : "Link"), text: framed ? "Copy Code" : "Copy Link" }))),
         el("section", {}, el("h3", { text: "MUST values" }),
             el("p", { class: "hint", text: "How: open the site's script in MUST, then the in-line node on the article's main image. Set each value in the Any column and save. If the node already has the property in a device column, set it there: a device column beats Any." }),
             el("div", { class: "tbl" }, el("table", {}, el("thead", {}, el("tr", {}, ["Site", "Node", "Property", "Device", "Current", "New"].map(h => el("th", { scope: "col", text: h })))),
@@ -932,10 +934,12 @@ new MutationObserver(() => S.theme === "auto" && render()).observe(document.docu
 function restore() {
     const s = decode(hashCode());
     if (s && encode(s) !== encode(S)) { S = s; ui.open = false; ui.full = false; set({}); }
+    cleanAddress();
 }
 addEventListener("hashchange", restore);
 S = decode(hashCode()) || S;
 set({});
+cleanAddress();
 // "See the Full Page": the anchored mode, three questions, so every place of the page shows
 async function showAdPage() {
     const t = ++tour;
