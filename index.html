@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261215n">
+<link rel="stylesheet" href="style.css?v=20261215p">
 </head>
 <body>
 <header class="nav" id="top">
   <a class="brand" href="#hero" aria-label="Neuwo Companion, to the top"><svg class="logo" viewBox="0 0 320 50" role="img" aria-label="Neuwo"><path fill="#fff" d="M0.0282218 0.0136719H35.5305C46.0147 0.0136719 51.3626 4.54132 51.3626 13.7929V45.5004C51.3626 48.43 49.7257 49.9439 46.3392 49.9439C42.9527 49.9439 41.2029 48.43 41.2029 45.5004V13.7929C41.2029 10.4987 39.2416 8.78861 35.5587 8.78861H10.1596V45.5004C10.1596 48.43 8.40992 49.9439 5.02337 49.9439C1.63683 49.9439 0 48.43 0 45.5004L0.0282218 0.0136719ZM109.921 0.0136959C111.163 -0.0526229 112.382 0.363942 113.319 1.17511C114.257 1.98627 114.84 3.12828 114.944 4.35911V23.8995C114.944 26.8151 113.308 28.2309 109.921 28.2309H73.7697V33.7117C73.7697 38.6178 77.2551 41.169 84.3668 41.169H109.921C113.308 41.169 114.944 42.5708 114.944 45.5004C114.944 48.4301 113.308 50 109.921 50H81.3754C69.5789 50 63.6807 44.8977 63.6807 34.5808V4.35911C63.7852 3.13338 64.3641 1.99566 65.2957 1.18525C66.2273 0.374834 67.4389 -0.0451238 68.6758 0.0136959H109.921ZM104.785 20.311V8.78864H73.7415V20.311H104.785ZM177.328 50H143.025C132.428 50 127.179 45.3742 127.179 36.1227V4.35909C127.179 1.42944 128.83 0.0136719 132.216 0.0136719C135.603 0.0136719 137.338 1.41542 137.338 4.35909V36.0666C137.338 39.4729 139.314 41.169 142.983 41.169H167.168V4.35909C167.168 1.42944 168.805 0.0136719 172.192 0.0136719C175.578 0.0136719 177.328 1.41542 177.328 4.35909V50Z"/><path fill="#0b1120" d="M199.721 4.35909V41.169H217.529V4.35909C217.529 1.42944 219.166 0.0136719 222.665 0.0136719C226.164 0.0136719 227.688 1.41542 227.688 4.35909V41.169H242.335C244.409 41.169 245.496 40.3139 245.496 38.6178V4.35909C245.496 1.42944 247.246 0.0136719 250.632 0.0136719C254.019 0.0136719 255.768 1.41542 255.768 4.35909V37.5805C255.768 45.8789 250.957 49.9439 241.46 49.9439H189.562V4.35909C189.562 1.42944 191.198 0.0136719 194.599 0.0136719C198 0.0136719 199.721 1.42944 199.721 4.35909ZM300.555 0.0140178C313.565 0.0140178 320 5.62101 320 16.835V33.8943C320 44.5616 313.565 49.9443 300.555 49.9443H287.235C274.239 49.9443 267.903 44.5616 267.903 33.8943V16.821C267.903 5.60699 274.239 0 287.235 0L300.555 0.0140178ZM301.755 41.1693C307.117 41.1693 309.84 39.0947 309.84 34.9316V15.7837C309.84 11.0598 307.117 8.77494 301.755 8.77494H285.979C280.617 8.77494 278.007 11.0458 278.007 15.7837V34.9316C278.007 39.1368 280.617 41.1693 285.979 41.1693H301.755Z"/></svg><span class="brand-t">Companion</span></a>
-  <nav class="nav-l scroll" aria-label="Sections"><a href="#demo">Live demo</a><a href="#modes">Display modes</a><a href="#widgets">Widgets</a><a href="#ads">The ad</a><a href="#analytics">Analytics</a><a href="#why-neuwo">Why Neuwo</a><a href="product/">Product</a></nav>
+  <nav class="nav-l scroll" aria-label="Sections"><a href="#demo">Live demo</a><a href="#why">Why Neuwo</a><a href="#modes">Display modes</a><a href="#widgets">Widgets</a><a href="#ads">The ad</a><a href="#analytics">Analytics</a><a href="product/">Product</a></nav>
   <a class="btn btn-sm" href="https://neuwo.ai/contact" target="_blank" rel="noopener">Book a demo</a>
 </header>
 
@@ -24,17 +24,22 @@
     <h1>Every article answers back.</h1>
     <p class="lede">Neuwo Companion sits inside the article. It sums the story up, answers readers' questions from the article's own words, and carries an ad that stays on screen through the whole conversation.</p>
     <div class="cta"><a class="btn btn-lg" href="https://neuwo.ai/contact" target="_blank" rel="noopener">Book a demo</a><a class="tlink" href="#demo">Try it below <span aria-hidden="true">↓</span></a></div>
-    <figure class="hero-shot" aria-label="What a reader sees: the Companion card under an article's main photo">
+    <figure class="hero-shot" id="hero-play" aria-label="What a reader sees: the Companion card beside an article. A reader asks whether the new track is quieter; the card answers from the article, in the reader's language, with an ad beside the answer.">
       <div class="hs-art"><img src="img/lead-waving-at-tram.jpg" width="960" height="720" alt=""><span class="hs-k">Transport</span><b>Tram Line 4 reopens early and under budget after eleven months</b></div>
-      <div class="hs-card">
-        <p class="hs-hd"><span class="hs-sp" aria-hidden="true">✦</span>AI assistant</p>
-        <p class="hs-sum">Tram Line 4 reopened on Monday after an eleven-month closure, three weeks early and 2.1 million marks under budget.</p>
-        <p class="hs-qs"><span>When did Line 4 reopen?</span><span>How much did it cost?</span><span>Is the new track quieter?</span></p>
-        <p class="hs-ask">Ask me anything<span aria-hidden="true">›</span></p>
-        <div class="hs-ad"><i>Demo ad</i>300 × 250 · premium ad place</div>
+      <div class="hs-card" aria-hidden="true">
+        <p class="hs-hd"><span><span class="hs-sp">✦</span>AI assistant</span><span class="hp-lang">English</span></p>
+        <div class="hp-talk">
+          <p class="hp-me in">Is the new track quieter?</p>
+          <p class="hp-dots"><i></i><i></i><i></i></p>
+          <p class="hp-a in"><span>Yes, engineers measured a drop of about a third in noise at the kerb during test runs.</span></p>
+          <p class="hp-src in">From this article</p>
+        </div>
+        <div class="hs-ad in"><i>Demo ad</i>300 × 250 · premium ad place</div>
+        <p class="hs-ask hp-ask"><span class="hp-type">Ask me anything</span><b>›</b></p>
       </div>
-      <figcaption>The card sits in the article. Questions are answered from the article's own words; the ad stays beside the answers.</figcaption>
+      <figcaption>Answers come from the article's own words, in the reader's language. The ad stays beside them.</figcaption>
     </figure>
+    <p class="mo-bar"><button class="mo-pause" type="button" hidden>Pause the animation</button></p>
     <div class="lift">
       <b>+200%</b>
       <div><p class="lift-h">longer visits</p><p class="lift-t">Up to 3× the time on site for readers who ask.</p><p class="lift-s">Industry figure: published results of an on-site AI answer engine on a US magazine site, 2026. Not yet a Neuwo measurement.</p></div>
@@ -150,13 +155,15 @@
 
 <section class="band why" id="why" aria-labelledby="why-h">
   <div class="wrap">
-    <h2 id="why-h">Why publishers use it</h2>
+    <h2 id="why-h">Why Neuwo</h2>
     <p class="sec-lede">A reader with a question usually leaves to search for the answer. The Companion answers it on the article, and the site keeps the visit and the ad view.</p>
-    <div class="why-grid">
+    <div class="why-grid g3">
       <article><span class="why-i" aria-hidden="true">↺</span><h3>Readers stay on the article</h3><p>Summary, key facts and answers keep the reader on the page instead of sending them back to a search engine.</p></article>
-      <article><span class="why-i" aria-hidden="true">▣</span><h3>An ad that stays seen</h3><p>The card's ad moves into the conversation with the reader. It is not reloaded and not pushed off screen while they read the answers.</p></article>
-      <article><span class="why-i" aria-hidden="true">❝</span><h3>Answers you can check</h3><p>Every answer comes from the article, or from the site's own stories, and shows where it came from. If they don't say it, the card says so.</p></article>
-      <article><span class="why-i" aria-hidden="true">⚙</span><h3>Live with settings</h3><p>The Neuwo SDK is already on the page. Mode, sections, colours and ad sizes are settings, so a change goes live without a release.</p></article>
+      <article><span class="why-i" aria-hidden="true">▣</span><h3>An ad that stays seen</h3><p>The card's ad moves into the conversation with the reader. It is not reloaded and not pushed off screen while they read.</p></article>
+      <article><span class="why-i" aria-hidden="true">❝</span><h3>Only your content</h3><p>No outside library and no other publishers in your answers. Each one shows its source, and if your stories don't say it, the card says so.</p></article>
+      <article><span class="why-i" aria-hidden="true">文</span><h3>All languages</h3><p>Not a short list. From Latin America to Asia and Southern Europe, the card speaks the language of your page.</p></article>
+      <article><span class="why-i" aria-hidden="true"><small>EU</small></span><h3>EU data, GDPR by design</h3><p>Data stays in the EU. No reader profile, ever.</p></article>
+      <article><span class="why-i" aria-hidden="true">#</span><h3>Contextual intelligence in every bid</h3><p>Topic and brand safety signals in every bid raise the value of every answer placement.</p></article>
     </div>
   </div>
 </section>
@@ -192,7 +199,7 @@
   <div class="wrap">
     <h2 id="modes-h">One card, seven modes, and a page of its own</h2>
     <p class="sec-lede">Each site picks the mode that fits its layout with a single setting. The card, its answers and its ad stay the same. The full page is not a mode: it is where the conversation opens, with more ad places.</p>
-    <div class="mode-grid" id="mode-grid"></div>
+    <div class="mode-grid swipe" id="mode-grid" role="group" aria-label="Display modes"></div>
   </div>
 </section>
 
@@ -214,7 +221,7 @@
   <div class="wrap">
     <h2 id="widgets-h">Fifteen sections, in the order you choose</h2>
     <p class="sec-lede">Switch any of them on here and the demo above changes with it. Every widget reads the article itself, so each one fits the story it sits in.</p>
-    <div class="widget-grid" id="widget-grid"></div>
+    <div class="widget-grid swipe" id="widget-grid" role="group" aria-label="Card sections"></div>
   </div>
 </section>
 
@@ -260,6 +267,16 @@
   <div class="wrap">
     <h2 id="context-h">The Neuwo difference in every bid</h2>
     <p class="sec-lede">Our own AI tags every article, every paragraph and every question. Buyers know what they are bidding on, so every answer placement is worth more.</p>
+    <figure class="bid" id="bid-play" data-step="4" aria-label="An example bid. A reader's question gets its topic, section and brand safety signal from Neuwo's AI. Only those and the ad place go to the buyers. The reader's words and who they are stay on the site.">
+      <div class="bp" aria-hidden="true">
+        <div class="bp-box bp-site"><p class="bp-k">On your site</p><p class="bp-q">Is the new track quieter?</p><p class="bp-stay"><b>Stays here</b>The question's words, the answer, who asked</p></div>
+        <div class="bp-line"><i></i></div>
+        <div class="bp-box bp-ai"><p class="bp-k">Neuwo's AI</p><dl><div><dt>Topic</dt><dd class="bp-topic">Public transport</dd></div><div><dt>Section</dt><dd class="bp-sec">City news</dd></div><div><dt>Brand safety</dt><dd>✓ Suitable</dd></div><div><dt>Ad place</dt><dd>Between answers</dd></div></dl></div>
+        <div class="bp-line"><i></i></div>
+        <div class="bp-box bp-buy"><p class="bp-k">Buyers</p><p class="bp-b bid">Buyer A</p><p class="bp-b bid won">Buyer B</p><p class="bp-b bid">Buyer C</p></div>
+      </div>
+      <figcaption>Example. Buyers get the topic, never the reader. <button class="mo-pause" type="button" hidden>Pause the animation</button></figcaption>
+    </figure>
     <div class="why-grid g3">
       <article><span class="why-i" aria-hidden="true">#</span><h3>10,000+ IAB-aligned topics</h3><p>Tagged by Neuwo's own AI, down to the paragraph and the reader's question.</p></article>
       <article><span class="why-i" aria-hidden="true">✓</span><h3>Brand safety signals</h3><p>Every page carries brand safety signals, so buyers bid with confidence.</p></article>
@@ -284,28 +301,21 @@
   <div class="wrap">
     <h2 id="analytics-h">Real-time reader intent, in an extended dashboard</h2>
     <p class="sec-lede">See what readers ask as they ask it: the top and rising questions, so editors can plan the stories readers want next.</p>
-    <div class="why-grid g3">
-      <article><span class="why-i" aria-hidden="true">?</span><h3>Engagement</h3><ul class="dots-l"><li>Questions asked</li><li>Readers who interact</li><li>Time on site</li><li>Click-throughs to other articles</li><li>Answer feedback: helpful or not</li></ul></article>
-      <article><span class="why-i" aria-hidden="true">€</span><h3>Revenue</h3><ul class="dots-l"><li>Impressions</li><li>CPM</li><li>Revenue</li><li>For each answer-page placement: bands, rails, in-thread</li></ul></article>
-      <article><span class="why-i" aria-hidden="true">↗</span><h3>Reader intent</h3><ul class="dots-l"><li>Top questions</li><li>Rising questions</li><li>Most-asked topics by section</li></ul></article>
-    </div>
+    <figure class="dash" id="dash" aria-label="Sample dashboard with made-up numbers">
+      <div class="da-hd"><b>Companion dashboard</b><span class="da-live"><i aria-hidden="true"></i>Live</span><span class="da-s">Sample data</span></div>
+      <dl class="da-k"><div><dt>Questions asked</dt><dd data-kpi="asked" data-v="4180">4,180</dd></div><div><dt>Readers who interact</dt><dd>6%</dd></div><div><dt>Time on site</dt><dd>3:40</dd></div><div><dt>Clicks to other articles</dt><dd data-kpi="clicks" data-v="926">926</dd></div><div><dt>Found it helpful</dt><dd>84%</dd></div></dl>
+      <div class="da-g">
+        <section class="da-c"><h3>Rising questions</h3><ol class="da-rise"><li data-v="412"><b>Is the Line 2 extension approved?</b><em>412</em><span class="da-bar"><i style="transform:scaleX(1.000)"></i></span></li><li data-v="388"><b>What does the new budget change for renters?</b><em>388</em><span class="da-bar"><i style="transform:scaleX(0.942)"></i></span></li><li data-v="351"><b>When does the ferry timetable change?</b><em>351</em><span class="da-bar"><i style="transform:scaleX(0.852)"></i></span></li><li data-v="326"><b>Will the pool reopen this month?</b><em>326</em><span class="da-bar"><i style="transform:scaleX(0.791)"></i></span></li><li data-v="291"><b>Who is playing at the winter concert?</b><em>291</em><span class="da-bar"><i style="transform:scaleX(0.706)"></i></span></li></ol></section>
+        <section class="da-c"><h3>Just asked</h3><ul class="da-feed"><li><b>How do I get a Bay Card?</b><span>Transport</span></li><li><b>What is the snow forecast for Friday?</b><span>Weather</span></li><li><b>Which shops stay open on Sunday?</b><span>City</span></li><li><b>Is the new track quieter?</b><span>Transport</span></li></ul></section>
+        <section class="da-c"><h3>Revenue by ad place</h3><table><thead><tr><th scope="col">Ad place</th><th scope="col">Impressions</th><th scope="col">CPM</th><th scope="col">Revenue</th></tr></thead><tbody><tr data-imp="8200" data-cpm="2"><th scope="row">Top and bottom bands</th><td>8,200</td><td>€2.00</td><td>€16.40</td></tr><tr data-imp="5400" data-cpm="2.5"><th scope="row">Side rails</th><td>5,400</td><td>€2.50</td><td>€13.50</td></tr><tr data-imp="6100" data-cpm="4"><th scope="row">Between answers</th><td>6,100</td><td>€4.00</td><td>€24.40</td></tr><tr data-imp="3900" data-cpm="2"><th scope="row">Under the articles</th><td>3,900</td><td>€2.00</td><td>€7.80</td></tr></tbody></table></section>
+        <section class="da-c"><h3>Most-asked topics by section</h3><ul class="da-top"><li><b>Transport</b><em>38%</em><span class="da-bar"><i style="transform:scaleX(1.000)"></i></span></li><li><b>City</b><em>24%</em><span class="da-bar"><i style="transform:scaleX(0.632)"></i></span></li><li><b>Money</b><em>17%</em><span class="da-bar"><i style="transform:scaleX(0.447)"></i></span></li><li><b>Culture</b><em>12%</em><span class="da-bar"><i style="transform:scaleX(0.316)"></i></span></li><li><b>Sport</b><em>9%</em><span class="da-bar"><i style="transform:scaleX(0.237)"></i></span></li></ul></section>
+      </div>
+      <figcaption>Made-up numbers, to show what the dashboard holds. Not results. <button class="mo-pause" type="button" hidden>Pause the animation</button></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="band band-alt" id="why-neuwo" aria-labelledby="why-neuwo-h">
-  <div class="wrap">
-    <h2 id="why-neuwo-h">Why Neuwo</h2>
-    <p class="sec-lede">Four things that set the Companion apart.</p>
-    <div class="why-grid">
-      <article><span class="why-i" aria-hidden="true">❝</span><h3>Only your content</h3><p>No outside library and no other publishers in your answers. Every source is one of your own stories.</p></article>
-      <article><span class="why-i" aria-hidden="true">文</span><h3>All languages</h3><p>Not a short list. From Latin America to Asia and Southern Europe, the card speaks the language of your page.</p></article>
-      <article><span class="why-i" aria-hidden="true">⛨</span><h3>EU data, GDPR by design</h3><p>Data stays in the EU. No reader profile, ever.</p></article>
-      <article><span class="why-i" aria-hidden="true">#</span><h3>Contextual intelligence in every bid</h3><p>Topic and brand safety signals in every bid raise the value of every answer placement.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="launch" aria-labelledby="launch-h">
+<section class="band band-alt" id="launch" aria-labelledby="launch-h">
   <div class="wrap">
     <h2 id="launch-h">Live in minutes</h2>
     <p class="sec-lede">The Neuwo SDK is already on the publisher's pages, so going live is a matter of settings.</p>
@@ -333,6 +343,7 @@
   <div class="md-body" id="md-body"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script type="module" src="app.js?v=20261215n"></script>
+<script type="module" src="app.js?v=20261215p"></script>
+<script type="module" src="motion.js?v=20261215p"></script>
 </body>
 </html>
