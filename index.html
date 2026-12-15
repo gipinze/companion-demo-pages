@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuwo Companion live demo</title>
+<meta name="claude:search" content="The Neuwo Companion website with a live demo: an AI assistant card that sits inside a news article, answers readers' questions from the article and carries a 300x250 ad. Try its seven display modes in a browser frame, switch widgets on and off, then copy the MUST settings. Dark, modern product site in Neuwo blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="brand" href="#hero" aria-label="Neuwo Companion, to the top"><svg class="logo" viewBox="0 0 320 50" role="img" aria-label="Neuwo"><path fill="#fff" d="M0.0282218 0.0136719H35.5305C46.0147 0.0136719 51.3626 4.54132 51.3626 13.7929V45.5004C51.3626 48.43 49.7257 49.9439 46.3392 49.9439C42.9527 49.9439 41.2029 48.43 41.2029 45.5004V13.7929C41.2029 10.4987 39.2416 8.78861 35.5587 8.78861H10.1596V45.5004C10.1596 48.43 8.40992 49.9439 5.02337 49.9439C1.63683 49.9439 0 48.43 0 45.5004L0.0282218 0.0136719ZM109.921 0.0136959C111.163 -0.0526229 112.382 0.363942 113.319 1.17511C114.257 1.98627 114.84 3.12828 114.944 4.35911V23.8995C114.944 26.8151 113.308 28.2309 109.921 28.2309H73.7697V33.7117C73.7697 38.6178 77.2551 41.169 84.3668 41.169H109.921C113.308 41.169 114.944 42.5708 114.944 45.5004C114.944 48.4301 113.308 50 109.921 50H81.3754C69.5789 50 63.6807 44.8977 63.6807 34.5808V4.35911C63.7852 3.13338 64.3641 1.99566 65.2957 1.18525C66.2273 0.374834 67.4389 -0.0451238 68.6758 0.0136959H109.921ZM104.785 20.311V8.78864H73.7415V20.311H104.785ZM177.328 50H143.025C132.428 50 127.179 45.3742 127.179 36.1227V4.35909C127.179 1.42944 128.83 0.0136719 132.216 0.0136719C135.603 0.0136719 137.338 1.41542 137.338 4.35909V36.0666C137.338 39.4729 139.314 41.169 142.983 41.169H167.168V4.35909C167.168 1.42944 168.805 0.0136719 172.192 0.0136719C175.578 0.0136719 177.328 1.41542 177.328 4.35909V50Z"/><path fill="#0b1120" d="M199.721 4.35909V41.169H217.529V4.35909C217.529 1.42944 219.166 0.0136719 222.665 0.0136719C226.164 0.0136719 227.688 1.41542 227.688 4.35909V41.169H242.335C244.409 41.169 245.496 40.3139 245.496 38.6178V4.35909C245.496 1.42944 247.246 0.0136719 250.632 0.0136719C254.019 0.0136719 255.768 1.41542 255.768 4.35909V37.5805C255.768 45.8789 250.957 49.9439 241.46 49.9439H189.562V4.35909C189.562 1.42944 191.198 0.0136719 194.599 0.0136719C198 0.0136719 199.721 1.42944 199.721 4.35909ZM300.555 0.0140178C313.565 0.0140178 320 5.62101 320 16.835V33.8943C320 44.5616 313.565 49.9443 300.555 49.9443H287.235C274.239 49.9443 267.903 44.5616 267.903 33.8943V16.821C267.903 5.60699 274.239 0 287.235 0L300.555 0.0140178ZM301.755 41.1693C307.117 41.1693 309.84 39.0947 309.84 34.9316V15.7837C309.84 11.0598 307.117 8.77494 301.755 8.77494H285.979C280.617 8.77494 278.007 11.0458 278.007 15.7837V34.9316C278.007 39.1368 280.617 41.1693 285.979 41.1693H301.755Z"/></svg><span class="brand-t">Companion</span></a>
+  <nav class="nav-l scroll" aria-label="Sections"><a href="#demo">Live demo</a><a href="#modes">Display modes</a><a href="#widgets">Widgets</a><a href="#ads">The ad</a><a href="#launch">Go live</a></nav>
+  <button class="btn btn-sm" type="button" id="get-btn">Get The Settings</button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="tagline"><span class="dot" aria-hidden="true"></span>The AI assistant for news sites</p>
+    <h1>Every article answers back.</h1>
+    <p class="lede">Neuwo Companion sits inside the article. It sums the story up, answers readers' questions from the article's own words, and carries an ad that stays on screen through the whole conversation.</p>
+    <div class="cta"><a class="btn btn-lg" href="#demo">Try It Live</a><a class="btn btn-lg btn-ghost" href="#modes">See the Seven Modes</a></div>
+    <dl class="stats">
+      <div><dt>Display modes</dt><dd>7</dd></div>
+      <div><dt>Card sections</dt><dd>15</dd></div>
+      <div><dt>Ad inside the card</dt><dd>Any size</dd><span>300 × 250, 336 × 280, 728 × 90, 300 × 600 …</span></div>
+      <div><dt>Ad places on the full page</dt><dd>5</dd><span>top, bottom, 2 rails, between answers, under articles</span></div>
+      <div><dt>Code on the page</dt><dd>None</dd><span>switched on with settings</span></div>
+    </dl>
+  </div>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="demo-hd">
+      <div><h2 id="demo-h">Live demo</h2><p class="mode-now" id="mode-now" aria-live="polite"></p></div>
+      <div class="demo-tools"><div id="dev-seg"></div><button class="btn btn-sm btn-ghost" type="button" id="edit-btn" aria-pressed="false">Edit Ads</button><button class="btn btn-sm btn-ghost" type="button" id="replay-btn">Show Me Again</button><button class="btn btn-sm btn-ghost" type="button" id="build-btn" aria-expanded="false" aria-controls="drawer">Build Your Own</button></div>
+    </div>
+    <div class="mode-tabs" id="mode-tabs" role="radiogroup" aria-label="Display mode"></div>
+    <div class="stage">
+      <div class="frame" id="frame" data-width="desktop">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">demo-news.example/city/tram-line-4-reopens</span></div>
+        <div class="screen">
+          <p class="tour-cap" id="tour-cap" aria-hidden="true"></p>
+          <div class="view" id="view" tabindex="0" aria-label="Demo news article">
+            <div class="mast"><span class="mast-l">Neuwo Demo News</span><span class="mast-n">City · Transport · Business · Culture</span></div>
+            <article class="paper" id="paper">
+<p class="kicker">City · Neuwo Demo News</p>
+    <h1>Tram Line 4 reopens early and under budget after eleven months</h1>
+    <p class="standfirst">The Eastgate to Harbour Quarter line is back in service three weeks ahead of schedule, with new track, level platforms and a lower bill than planned.</p>
+    <p class="byline"><span class="av" aria-hidden="true">ME</span><span><b>Mara Ellingsen</b> 7 December 2026 · 5 min read</span></p>
+    <figure class="lead">
+      <svg viewBox="0 0 1092 560" role="img" aria-label="Illustration: a blue tram passes city buildings">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3ea"/><stop offset="1" stop-color="#eaf2f9"/></linearGradient>
+          <pattern id="win" width="22" height="26" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="9" height="11" fill="#f2f6f9" opacity=".6"/></pattern>
+          <pattern id="win2" width="18" height="22" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="7" height="9" fill="#f7fafc" opacity=".45"/></pattern>
+        </defs>
+        <rect width="1092" height="560" fill="url(#sky)"/>
+        <circle cx="880" cy="130" r="54" fill="#fff" opacity=".65"/>
+        <g fill="#8f8170"><rect x="40" y="150" width="70" height="250"/><rect x="250" y="120" width="60" height="280"/><rect x="560" y="170" width="90" height="230"/><rect x="760" y="140" width="64" height="260"/><rect x="960" y="110" width="80" height="290"/></g>
+        <g fill="url(#win2)"><rect x="40" y="150" width="70" height="250"/><rect x="250" y="120" width="60" height="280"/><rect x="560" y="170" width="90" height="230"/><rect x="760" y="140" width="64" height="260"/><rect x="960" y="110" width="80" height="290"/></g>
+        <g fill="#ab9e8b"><rect x="-10" y="210" width="120" height="190"/><rect x="130" y="180" width="110" height="220"/><rect x="330" y="200" width="130" height="200"/><rect x="470" y="150" width="80" height="250"/><rect x="660" y="190" width="100" height="210"/><rect x="840" y="200" width="110" height="200"/><rect x="990" y="230" width="110" height="170"/></g>
+        <g fill="url(#win)"><rect x="-10" y="210" width="120" height="190"/><rect x="130" y="180" width="110" height="220"/><rect x="330" y="200" width="130" height="200"/><rect x="470" y="150" width="80" height="250"/><rect x="660" y="190" width="100" height="210"/><rect x="840" y="200" width="110" height="200"/><rect x="990" y="230" width="110" height="170"/></g>
+        <path d="M0 300h1092" stroke="#5d6670" stroke-width="2" opacity=".6"/>
+        <rect y="400" width="1092" height="160" fill="#9c8fa6"/>
+        <rect y="474" width="1092" height="6" fill="#5d6670"/>
+        <path d="M540 300l-24 72M600 300l24 72" stroke="#3a4450" stroke-width="3"/>
+        <rect x="360" y="372" width="420" height="104" rx="18" fill="#24569b"/>
+        <rect x="360" y="440" width="420" height="10" fill="#0aa5c3"/>
+        <g fill="#e4ecf5"><rect x="384" y="388" width="66" height="40" rx="5"/><rect x="462" y="388" width="66" height="40" rx="5"/><rect x="540" y="388" width="66" height="40" rx="5"/><rect x="618" y="388" width="66" height="40" rx="5"/><rect x="696" y="388" width="62" height="40" rx="5"/></g>
+        <rect x="390" y="452" width="40" height="18" rx="4" fill="#fff" opacity=".9"/><text x="410" y="466" font-family="Outfit, sans-serif" font-size="14" font-weight="700" fill="#24569b" text-anchor="middle">4</text>
+      </svg>
+      <figcaption>The first tram of the day leaves the Eastgate terminus on Line 4. (illustration)</figcaption>
+    </figure>
+    <div id="card-mount"></div>
+    <div class="body" id="body">
+      <p>Tram Line 4 reopened on Monday, three weeks ahead of the schedule set by Marlowe Bay Transit. The line links Eastgate with the Harbour Quarter and was closed in January so that crews could replace worn track, rebuild two junctions and install new level boarding at every stop. Around 400 people rode the first services before nine o'clock, many of them filming the journey on their phones.</p>
+      <p>The final bill came to 38.2 million marks, which is 2.1 million under the approved budget. Transit director Ines Vaarma said the saving came mostly from reusing the original granite kerbs and from buying rails in a single large order last winter. She told reporters at the Eastgate terminus that nobody expected to hand money back, but that the crews found a rhythm early and never lost it.</p>
+      <h2>What changed on the line</h2>
+      <p>Riders will notice the difference before they notice anything else. The new track is laid on rubber-cushioned sleepers, which cuts the rattle that residents along Mill Street complained about for years. Engineers measured a drop of about a third in noise at the kerb during test runs. The trams now glide through the old Saltmarsh curve without the familiar squeal.</p>
+      <p>Every stop now has a raised platform that sits level with the tram floor. Wheelchair users, parents with prams and people carrying heavy shopping can roll straight on without a ramp. The stops at Eastgate Market and Customs Square also gained covered waiting areas and screens that show the next three arrivals, updated every ten seconds.</p>
+      <p>The two rebuilt junctions were the hardest part of the project. At Customs Square the crews worked only between midnight and five in the morning so that buses could keep running during the day. Site manager Tomas Rhee said the team practised each night's work on a mock-up in the depot first, which saved hours of fitting on the street.</p>
+      <blockquote class="pull">We practised every night's job in the depot first, so the street only saw the final fit.</blockquote>
+      <h2>Life along the route</h2>
+      <p>Shop owners on Mill Street spent the closure watching foot traffic thin out. Baker Lena Oksa said her morning trade fell by almost a quarter once the trams stopped. On Monday she opened early and had a queue by seven. The city ran a small relief fund during the closure, and 41 businesses along the route received a monthly payment toward rent.</p>
+      <p>Transit planners are expecting ridership to climb quickly. Before the closure Line 4 carried about 14,000 passengers on an average weekday. The new timetable adds a tram every six minutes at peak times instead of every eight. Services run from 5.30 in the morning until just after midnight, and a late tram on Friday and Saturday nights will run until two.</p>
+      <p>Fares have not changed. A single ticket still costs 2.40 marks and the day pass stays at 6 marks, and holders of the Bay Card can tap on at the new gates without registering again. The old paper tickets will be accepted until the end of January, after which ticket machines will only sell card top-ups and mobile tickets.</p>
+      <p>Not everyone is celebrating. A few residents near the Saltmarsh curve say the new overhead wires look heavier than the old ones, and a local group has asked the council to review the colour of the poles. Transit officials said the poles follow a standard grey finish but agreed to meet the group in January to hear its suggestions.</p>
+      <p>The reopening also marks a shift in how the city delivers big projects. Marlowe Bay Transit published weekly progress notes during the closure. Riders were also invited to tour the depot in September. Councillor Piet Halloran said the openness helped keep patience high, and he wants the same approach for the planned extension of Line 2 to University Hill.</p>
+      <p>For now, the focus is on keeping the line reliable through the winter. A spare tram will wait at the Harbour Quarter depot every morning, and inspectors will walk the full route each week until spring. The next milestone is the first full month of passenger numbers, which Transit expects to publish early in January.</p>
+      <p>Drivers have had their own adjustments to make. Forty-two of them completed a refresher course in October on the new signals and the sharper timetable, and several veterans said the quieter cabs make the long shifts easier. Some of the first passengers were retired drivers who came to see the line they once worked on, and they were given a short tour of the control room by the depot staff.</p>
+    </div>
+    <p class="foot">Neuwo Demo News is a fictional site. Marlowe Bay, its people and its numbers are made up for this demo.</p>
+              </article>
+          </div>
+          <div class="vp" id="vp"></div>
+        </div>
+      </div>
+      <div class="scrim" id="scrim" hidden></div>
+      <aside class="drawer" id="drawer" aria-labelledby="dr-h" hidden>
+        <div class="dr-hd"><div><h2 id="dr-h">Build Your Own</h2><p class="dr-sub"><b id="count-on">4</b> sections on. Every change shows in the demo at once.</p></div><button class="x" type="button" id="dr-x" aria-label="Close the builder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="dr-body" id="dr-body"></div>
+        <div class="dr-ft"><button class="btn btn-ghost-d" type="button" id="reset-btn">Reset</button><button class="btn" type="button" id="dr-get">Get The Settings</button></div>
+      </aside>
+    </div>
+    <p class="fine">Demo article, demo products and a demo ad. The card in this frame is drawn by this page to show the Neuwo Companion; on a publisher's site the Neuwo SDK draws it.</p>
+  </div>
+</section>
+
+<section class="band" id="modes" aria-labelledby="modes-h">
+  <div class="wrap">
+    <h2 id="modes-h">One card, seven ways to sit on the page</h2>
+    <p class="sec-lede">Each site picks the mode that fits its layout with a single setting. The card, its answers and its ad stay the same.</p>
+    <div class="mode-grid" id="mode-grid"></div>
+  </div>
+</section>
+
+<section class="band band-alt" id="widgets" aria-labelledby="widgets-h">
+  <div class="wrap">
+    <h2 id="widgets-h">Fifteen sections, in the order you choose</h2>
+    <p class="sec-lede">Switch any of them on here and the demo above changes with it. Every widget reads the article itself, so each one fits the story it sits in.</p>
+    <div class="widget-grid" id="widget-grid"></div>
+  </div>
+</section>
+
+<section class="band" id="ads" aria-labelledby="ads-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="ads-h">The ad travels with the conversation</h2>
+      <p class="sec-lede">The card carries one ad sold through the site's own ad stack, in the size the site picks: 300 × 250, 336 × 280, 728 × 90, 300 × 600 or 320 × 100 on phones. When a reader asks a question, the same ad moves into the conversation with them: it is never reloaded and never pushed off screen.</p>
+      <ul class="ticks">
+        <li><b>Seen for longer.</b> The ad sits next to the answers the reader is reading.</li>
+        <li><b>Placed where you want.</b> After the summary, after the answers, or at the end of the card.</li>
+        <li><b>Inside every mode.</b> In the card, the window, the side panel and the corner panel.</li>
+        <li><b>The full page is a page of its own.</b> Once a reader asks, the full-page view carries more places and sizes: a sticky banner at the top and the bottom, skyscraper rails left and right on desktop, ads between answers (336 × 280, 300 × 600) and one under the reader's next articles. Phones get the phone sizes. Each place has its own template, so its own sizes and auction; a place that does not fill simply goes.</li>
+      </ul>
+      <div class="cta cta-l"><button class="btn" type="button" id="adpage-btn">See the Full Page</button></div>
+    </div>
+    <div class="ad-show" aria-hidden="true">
+      <div class="as-card"><p class="as-me">Is the new track quieter?</p><p class="as-a">Yes, engineers measured a drop of about a third in noise at the kerb during test runs.</p><p class="as-l">Advertisement</p>
+        <div class="as-ad"><span>Demo ad</span><b>Your campaign here</b><small>A 300 × 250 slot, sold through the site's own waterfall.</small><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="launch" aria-labelledby="launch-h">
+  <div class="wrap">
+    <h2 id="launch-h">From this page to a live site</h2>
+    <p class="sec-lede">The Neuwo SDK is already on the publisher's pages, so going live is a matter of settings.</p>
+    <ol class="steps">
+      <li><h3>Build</h3><p>Pick the mode and the sections in the demo above, set the colours and the title.</p></li>
+      <li><h3>Get the settings</h3><p>Copy the MUST values for that exact card, ready for the site's main-image node.</p></li>
+      <li><h3>Switch it on</h3><p>Paste them into MUST and save. The card shows on the next page view, no code to deploy.</p></li>
+    </ol>
+    <p class="sec-lede">Optional: tag the card's links with <code>ui.aianswer.linkTags</code> true. "You might also like" and the timeline then carry <code>utm_source=neuwo</code>, <code>utm_medium=companion</code>, <code>utm_campaign=companion</code> and the part of the card in <code>utm_content</code>, so the site's own analytics show the traffic the card sends. Off by default: tags on internal links start a new analytics session, so each site decides. Ads, sponsors, legal pages and links that already carry tags are never touched.</p>
+    <div class="cta"><button class="btn btn-lg" type="button" id="get-btn2">Get The Settings</button><a class="btn btn-lg btn-ghost" href="#demo">Back to the Demo</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot-site"><div class="wrap"><svg class="logo" viewBox="0 0 320 50" role="img" aria-label="Neuwo"><path fill="#fff" d="M0.0282218 0.0136719H35.5305C46.0147 0.0136719 51.3626 4.54132 51.3626 13.7929V45.5004C51.3626 48.43 49.7257 49.9439 46.3392 49.9439C42.9527 49.9439 41.2029 48.43 41.2029 45.5004V13.7929C41.2029 10.4987 39.2416 8.78861 35.5587 8.78861H10.1596V45.5004C10.1596 48.43 8.40992 49.9439 5.02337 49.9439C1.63683 49.9439 0 48.43 0 45.5004L0.0282218 0.0136719ZM109.921 0.0136959C111.163 -0.0526229 112.382 0.363942 113.319 1.17511C114.257 1.98627 114.84 3.12828 114.944 4.35911V23.8995C114.944 26.8151 113.308 28.2309 109.921 28.2309H73.7697V33.7117C73.7697 38.6178 77.2551 41.169 84.3668 41.169H109.921C113.308 41.169 114.944 42.5708 114.944 45.5004C114.944 48.4301 113.308 50 109.921 50H81.3754C69.5789 50 63.6807 44.8977 63.6807 34.5808V4.35911C63.7852 3.13338 64.3641 1.99566 65.2957 1.18525C66.2273 0.374834 67.4389 -0.0451238 68.6758 0.0136959H109.921ZM104.785 20.311V8.78864H73.7415V20.311H104.785ZM177.328 50H143.025C132.428 50 127.179 45.3742 127.179 36.1227V4.35909C127.179 1.42944 128.83 0.0136719 132.216 0.0136719C135.603 0.0136719 137.338 1.41542 137.338 4.35909V36.0666C137.338 39.4729 139.314 41.169 142.983 41.169H167.168V4.35909C167.168 1.42944 168.805 0.0136719 172.192 0.0136719C175.578 0.0136719 177.328 1.41542 177.328 4.35909V50Z"/><path fill="#0b1120" d="M199.721 4.35909V41.169H217.529V4.35909C217.529 1.42944 219.166 0.0136719 222.665 0.0136719C226.164 0.0136719 227.688 1.41542 227.688 4.35909V41.169H242.335C244.409 41.169 245.496 40.3139 245.496 38.6178V4.35909C245.496 1.42944 247.246 0.0136719 250.632 0.0136719C254.019 0.0136719 255.768 1.41542 255.768 4.35909V37.5805C255.768 45.8789 250.957 49.9439 241.46 49.9439H189.562V4.35909C189.562 1.42944 191.198 0.0136719 194.599 0.0136719C198 0.0136719 199.721 1.42944 199.721 4.35909ZM300.555 0.0140178C313.565 0.0140178 320 5.62101 320 16.835V33.8943C320 44.5616 313.565 49.9443 300.555 49.9443H287.235C274.239 49.9443 267.903 44.5616 267.903 33.8943V16.821C267.903 5.60699 274.239 0 287.235 0L300.555 0.0140178ZM301.755 41.1693C307.117 41.1693 309.84 39.0947 309.84 34.9316V15.7837C309.84 11.0598 307.117 8.77494 301.755 8.77494H285.979C280.617 8.77494 278.007 11.0458 278.007 15.7837V34.9316C278.007 39.1368 280.617 41.1693 285.979 41.1693H301.755Z"/></svg><p>Neuwo Companion live demo. Neuwo Demo News, Marlowe Bay and everything in the demo article are made up for this page.</p></div></footer>
+
+<dialog class="modal" id="modal" aria-labelledby="md-h">
+  <div class="md-hd"><h2 id="md-h">Get The Settings</h2><button class="x" type="button" id="md-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="md-body" id="md-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
