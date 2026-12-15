@@ -87,9 +87,10 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 @media (max-width:640px){.page{grid-template-columns:minmax(0,1fr)}.art .t{display:none}}
 .sample{margin-top:12px;font-size:var(--neuwo-font-size-xs);color:var(--neuwo-color-text-muted)}
 
-@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
-.beam{position:relative;border-radius:var(--neuwo-radius-lg);padding:1px;background:conic-gradient(from var(--a),transparent 0 70%,var(--neuwo-color-blue-light) 82%,var(--neuwo-color-green) 90%,transparent 100%),color-mix(in srgb,var(--neuwo-color-blue) 28%,transparent);animation:spin 5s linear infinite}
-@keyframes spin{to{--a:360deg}}
+.beam{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--neuwo-radius-lg);padding:1px;background:color-mix(in srgb,var(--neuwo-color-blue) 28%,transparent)}
+/* The light is a rotating square behind the card; only its rotation changes, so the browser never repaints the card for it. */
+.beam::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:200%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(transparent 0 70%,var(--neuwo-color-blue-light) 82%,var(--neuwo-color-green) 90%,transparent 100%);animation:spin 5s linear infinite}
+@keyframes spin{to{rotate:360deg}}
 .card{font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);color:var(--neuwo-color-text);border-radius:calc(var(--neuwo-radius-lg) - 1px);display:flex;flex-direction:column;height:520px;overflow:hidden}
 .cb{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 16px 4px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
 .ct{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--cp-line);font-family:var(--neuwo-font-heading);font-weight:600;color:var(--neuwo-color-heading);font-size:.95rem;flex:none}
@@ -141,7 +142,7 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .ctrl button:hover{color:var(--neuwo-color-heading)}
 .ctrl svg{width:14px;height:14px}
 .prog{flex:1;height:2px;background:var(--cp-line);border-radius:2px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
+.prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
 
 .pubs{border-block:1px solid var(--cp-line);background:var(--neuwo-color-body-bg);padding-block:clamp(28px,4vw,44px);display:grid;gap:18px}
 .pubs p.h{text-align:center;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
@@ -232,7 +233,7 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .js p{color:var(--neuwo-color-text-muted);display:none}
 .js[aria-selected=true]{background:var(--neuwo-color-surface-solid);border-color:var(--cp-line)}
 .js[aria-selected=true] p{display:block}
-.js .bar2{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
+.js .bar2{position:absolute;left:0;bottom:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
 .js:focus-visible,.q:focus-visible,summary:focus-visible,.ctrl button:focus-visible{outline:2px solid var(--neuwo-color-blue-ink);outline-offset:2px}
 .stage{position:relative;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:clamp(16px,3vw,36px);display:grid;justify-items:center;background:radial-gradient(600px 320px at 50% 0%,color-mix(in srgb,var(--neuwo-color-blue) 18%,transparent),transparent 70%),var(--neuwo-color-body-bg);overflow:hidden}
 .stage .beam{width:min(100%,440px)}
@@ -254,8 +255,10 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .langs span.on{background:var(--neuwo-color-blue);border-color:var(--neuwo-color-blue);color:var(--neuwo-color-on-brand)}
 .hi{font:600 1.3rem/1.2 var(--neuwo-font-heading);color:var(--neuwo-color-heading);min-height:2.4em}
 .wave{display:flex;align-items:center;gap:4px;height:44px}
-.wave i{flex:1;max-width:6px;border-radius:3px;background:linear-gradient(var(--neuwo-color-blue-light),var(--neuwo-color-green));height:30%;animation:wv 1.1s ease-in-out infinite}
-@keyframes wv{50%{height:100%}}
+.wave i{flex:1;max-width:6px;border-radius:3px;background:linear-gradient(var(--neuwo-color-blue-light),var(--neuwo-color-green));height:100%;transform:scaleY(var(--h,.3));animation:wv 1.1s ease-in-out infinite}
+/* Off-screen parts of the page stop their looping animations (see the observer in the script). */
+.idle,.idle *,.idle *::before,.idle *::after{animation-play-state:paused!important}
+@keyframes wv{50%{transform:scaleY(1)}}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .modes div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-lg);padding:8px;display:grid;gap:5px;aspect-ratio:4/3.4;align-content:start;position:relative;font-size:.72rem;color:var(--neuwo-color-text-muted)}
 .modes i{display:block;height:5px;border-radius:3px;background:var(--cp-line)}
@@ -626,8 +629,10 @@ async function playOne(i) {
   demo.querySelector('.srcs').insertAdjacentHTML('afterend', nextQs(x, 1));
   icons();
 }
+let heroSeen = true;
+new IntersectionObserver(es => { heroSeen = es.some(x => x.isIntersecting); }).observe($('.hero'));
 (function tick() {
-  $('#progBar').style.width = playing ? Math.min(100, ((performance.now() - cycleT0) / CYCLE) * 100) + '%' : '0';
+  if (heroSeen) $('#progBar').style.transform = `scaleX(${playing ? Math.min(1, (performance.now() - cycleT0) / CYCLE) : 0})`;
   requestAnimationFrame(tick);
 })();
 let loopRunning = false;
@@ -681,7 +686,7 @@ let cur = 0, auto = !RM, stepT0 = performance.now(), tourSeen = false;
 const STEP_MS = 6000;
 function showStep(i) {
   cur = i; stepT0 = performance.now();
-  sBtns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; b.querySelector('.bar2').style.width = '0'; });
+  sBtns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; b.querySelector('.bar2').style.transform = 'scaleX(0)'; });
   stepCard.setAttribute('aria-labelledby', 'st-' + i);
   stepCard.innerHTML = STEPS[i].mock();
   icons();
@@ -695,7 +700,7 @@ new IntersectionObserver(es => { tourSeen = es.some(x => x.isIntersecting); if (
 (function stepTick() {
   if (auto && tourSeen) {
     const f = (performance.now() - stepT0) / STEP_MS;
-    sBtns[cur].querySelector('.bar2').style.width = Math.min(100, f * 100) + '%';
+    sBtns[cur].querySelector('.bar2').style.transform = `scaleX(${Math.min(1, f)})`;
     if (f >= 1) showStep((cur + 1) % STEPS.length);
   }
   requestAnimationFrame(stepTick);
@@ -779,11 +784,12 @@ const LANGS = [['EN', 'Ask about this story'], ['ES', 'Pregunta sobre esta notic
 $('#langs').innerHTML = LANGS.map((l, i) => `<span${i ? '' : ' class="on"'}>${l[0]}</span>`).join('');
 let li = 0;
 if (!RM) setInterval(() => {
+  if ($('#langs').closest('.idle')) return;
   li = (li + 1) % LANGS.length;
   [...$('#langs').children].forEach((s, k) => s.classList.toggle('on', k === li));
   $('#hello').textContent = LANGS[li][1];
 }, 1800);
-$('#wave').innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="animation-delay:${((i * 0.07) % 1.1).toFixed(2)}s;height:${30 + ((i * 37) % 60)}%"></i>`).join('');
+$('#wave').innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="animation-delay:${((i * 0.07) % 1.1).toFixed(2)}s;--h:${((30 + ((i * 37) % 60)) / 100).toFixed(2)}"></i>`).join('');
 
 /* ad page: slots go to auction and fill, one by one, then start again */
 const slots = [...document.querySelectorAll('.page2 .slot')];
@@ -830,7 +836,7 @@ const words = [...st.querySelectorAll('.w')];
 /* motion: GSAP + ScrollTrigger + Lenis, all optional */
 if (!RM && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis) {
+  if (window.Lenis && matchMedia('(pointer: fine)').matches) {
     const lenis = new Lenis({ lerp: 0.12 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -856,6 +862,9 @@ if (!RM && window.gsap && window.ScrollTrigger) {
 } else {
   words.forEach(w => w.classList.add('lit'));
 }
+/* Pause looping animations in any part of the page that is off screen. */
+const idleIO = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('idle', !x.isIntersecting)), { rootMargin: '100px 0px' });
+document.querySelectorAll('main > section, body > footer').forEach(el => idleIO.observe(el));
 icons();
 });
 </script>
