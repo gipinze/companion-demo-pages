@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261215l">
+<link rel="stylesheet" href="style.css?v=20261215n">
 </head>
 <body>
 <header class="nav" id="top">
@@ -152,13 +152,40 @@
     <div class="why-grid">
       <article><span class="why-i" aria-hidden="true">↺</span><h3>Readers stay on the article</h3><p>Summary, key facts and answers keep the reader on the page instead of sending them back to a search engine.</p></article>
       <article><span class="why-i" aria-hidden="true">▣</span><h3>An ad that stays seen</h3><p>The card's ad moves into the conversation with the reader. It is not reloaded and not pushed off screen while they read the answers.</p></article>
-      <article><span class="why-i" aria-hidden="true">❝</span><h3>Answers from your own article</h3><p>Every answer comes from the article's text and can show the sentence it came from. If the article doesn't say it, the card says so.</p></article>
+      <article><span class="why-i" aria-hidden="true">❝</span><h3>Answers you can check</h3><p>Every answer comes from the article, or from the site's own stories, and shows where it came from. If they don't say it, the card says so.</p></article>
       <article><span class="why-i" aria-hidden="true">⚙</span><h3>Live with settings</h3><p>The Neuwo SDK is already on the page. Mode, sections, colours and ad sizes are settings, so a change goes live without a release.</p></article>
     </div>
   </div>
 </section>
 
-<section class="band band-alt" id="modes" aria-labelledby="modes-h">
+<section class="band band-alt" id="site" aria-labelledby="site-h">
+  <div class="wrap site-wrap">
+    <div class="site-copy">
+      <p class="eyebrow">New</p>
+      <h2 id="site-h">Answers from the whole site</h2>
+      <p class="sec-lede">A reader's question doesn't stop at one article. With one setting, the Companion answers from all of the site's stories: a short answer, each sentence numbered to the story it came from, and stories to read next.</p>
+      <ul class="site-pts">
+        <li><b>Several stories, one answer.</b> Stitched from the site's own stories, newest first, with every source shown.</li>
+        <li><b>Readers go on to the next story.</b> Source cards and "Read deeper" are links to the site's own articles, not to a search engine.</li>
+        <li><b>Honest when there is nothing.</b> If the site has not covered it, the card says so. It never answers from outside the site.</li>
+      </ul>
+      <p class="site-act"><button class="btn" type="button" id="site-try">Try It in the Demo</button><span class="site-note">Or pick <b>Answers from → Whole site</b> in Build Your Own.</span></p>
+    </div>
+    <figure class="site-fig" aria-hidden="true">
+      <div class="sf-q">What else is changing on the tram network?</div>
+      <div class="sf-from">◎ Answer from 5 stories</div>
+      <div class="sf-srcs">
+        <div class="sf-sc"><i>1</i><img src="img/tram-at-crossing.jpg" alt="" loading="lazy"><span>Council to vote on Line 2 extension</span></div>
+        <div class="sf-sc"><i>2</i><img src="img/th-green-track.jpg" alt="" loading="lazy"><span>Grass track planned for the Saltmarsh curve</span></div>
+        <div class="sf-sc"><i>3</i><img src="img/shops-along-route.jpg" alt="" loading="lazy"><span>Bay Card fares stay frozen through 2027</span></div>
+      </div>
+      <p class="sf-a">The council votes on 19 January on extending Line 2 <i>1</i> Grass will be laid on the Saltmarsh curve in April <i>2</i> Fares stay frozen through 2027 <i>3</i></p>
+      <div class="sf-deep"><b>Read deeper</b><span><em>Background</em> Level boarding: how the new tram platforms work</span></div>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="modes" aria-labelledby="modes-h">
   <div class="wrap">
     <h2 id="modes-h">One card, seven modes, and a page of its own</h2>
     <p class="sec-lede">Each site picks the mode that fits its layout with a single setting. The card, its answers and its ad stay the same. The full page is not a mode: it is where the conversation opens, with more ad places.</p>
@@ -166,7 +193,7 @@
   </div>
 </section>
 
-<section class="band" id="widgets" aria-labelledby="widgets-h">
+<section class="band band-alt" id="widgets" aria-labelledby="widgets-h">
   <div class="wrap">
     <h2 id="widgets-h">Fifteen sections, in the order you choose</h2>
     <p class="sec-lede">Switch any of them on here and the demo above changes with it. Every widget reads the article itself, so each one fits the story it sits in.</p>
@@ -174,7 +201,7 @@
   </div>
 </section>
 
-<section class="band band-alt" id="ads" aria-labelledby="ads-h">
+<section class="band" id="ads" aria-labelledby="ads-h">
   <div class="wrap split">
     <div>
       <h2 id="ads-h">The ad travels with the conversation</h2>
@@ -212,7 +239,7 @@
   </div>
 </section>
 
-<section class="band" id="launch" aria-labelledby="launch-h">
+<section class="band band-alt" id="launch" aria-labelledby="launch-h">
   <div class="wrap">
     <h2 id="launch-h">From this page to a live site</h2>
     <p class="sec-lede">The Neuwo SDK is already on the publisher's pages, so going live is a matter of settings.</p>
@@ -240,6 +267,6 @@
   <div class="md-body" id="md-body"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script type="module" src="app.js?v=20261215l"></script>
+<script type="module" src="app.js?v=20261215n"></script>
 </body>
 </html>

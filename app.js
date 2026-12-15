@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215l";
+import { mustRows } from "./must.js?v=20261215n";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -91,6 +91,83 @@ const DEMO = { articleFeed: "https://feeds.baycourier.example/articles.json", vi
     newsletterUrl: "https://news.baycourier.example/subscribe", newsletterPrivacy: "https://www.baycourier.example/privacy", newsletterText: "Get the Courier morning briefing", newsletterList: "morning-briefing",
     poll: { id: "line-4-ride", q: TRAM.poll.q, a: TRAM.poll.a } };
 
+/* ---------------- patch 224: answers from the whole site ---------------- */
+// A small fictional index of the Courier's stories: what /v1/explore answers from on a real site (the Neuwo site index).
+// Nothing is fetched; the links are the site's own pages and stay on this demo page.
+const HOST = "baycourier.example";
+const STORIES = [
+    { id: "this", here: true, title: "Tram Line 4 reopens early and under budget", section: "Transport", date: "7 Dec", img: "lead-waving-at-tram", path: "/city/transport/tram-line-4-reopens-early",
+        text: ["Tram Line 4 reopened on Monday, three weeks ahead of schedule.", "The final bill came to 38.2 million marks, 2.1 million under the approved budget.", "A single ticket still costs 2.40 marks and the day pass stays at 6 marks.",
+            "On Mill Street, shop owners saw foot traffic thin out during the closure.", "Councillor Piet Halloran wants the same approach for the planned extension of Line 2 to University Hill."] },
+    { id: "line2", title: "Council to vote on Line 2 extension to University Hill", section: "Politics", date: "12 Dec", img: "tram-at-crossing", path: "/city/politics/line-2-university-hill-vote",
+        text: ["The council votes on 19 January on extending Line 2 by 3.4 kilometres to University Hill.", "If approved, building would start in 2028 and take about two years.", "Councillor Piet Halloran wants the work done in night shifts, as on Line 4."] },
+    { id: "grass", title: "Grass track planned for the Saltmarsh curve after a residents' petition", section: "City", date: "11 Dec", img: "th-green-track", path: "/city/saltmarsh-grass-track",
+        text: ["Marlowe Bay Transit will lay grass between the rails on the Saltmarsh curve in April 2027.", "More than 900 residents signed the petition for a quieter, greener track.", "The work will close the Saltmarsh curve for two weekends."] },
+    { id: "mill", title: "Mill Street traders count the cost of eleven quiet months", section: "Business", date: "9 Dec", img: "th-tram-street", path: "/business/mill-street-traders-closure",
+        text: ["Mill Street shop owners said foot traffic fell by about a quarter while Line 4 was closed.", "The council paid 140 small businesses a one-off support grant of 1,500 marks.", "Traders expect their customers back now that trams stop outside again."] },
+    { id: "fares", title: "Bay Card fares stay frozen through 2027", section: "Transport", date: "3 Dec", img: "shops-along-route", path: "/city/transport/bay-card-fares-frozen-2027",
+        text: ["A single ticket stays at 2.40 marks and the day pass at 6 marks until the end of 2027.", "Marlowe Bay Transit said higher ridership pays for the freeze.", "Students and riders over 65 keep their half-price Bay Card."] },
+    { id: "early", title: "Line 4 to reopen three weeks early, Transit says", section: "Transport", date: "24 Nov", img: "th-blue-tram", path: "/city/transport/line-4-reopen-early",
+        text: ["Marlowe Bay Transit said Line 4 would reopen on 7 December, three weeks ahead of plan.", "Test runs with empty trams started on 1 December.", "Drivers trained on the new level platforms over two weekends."] },
+    { id: "junction", title: "Night crews race to finish the Customs Square junction", section: "Transport", date: "2 Nov", img: "th-roadworks", path: "/city/transport/customs-square-night-crews",
+        text: ["Crews at Customs Square worked only between midnight and five in the morning to keep daytime traffic moving.", "Each night's work was practised first on a mock-up in the depot, site manager Tomas Rhee said.", "The junction was the last part of Line 4 to get new rails."] },
+    { id: "platforms", title: "Level boarding: how the new tram platforms work", section: "Explainer", date: "14 Oct", img: "level-platform", path: "/explainers/level-boarding-tram-platforms",
+        text: ["Each new platform sits level with the tram floor, so wheelchairs and prams roll straight on.", "The platforms are 32 centimetres high and 45 metres long.", "Line 2 and Line 6 get the same platforms by 2029."] }
+];
+const story = id => STORIES.find(x => x.id === id);
+const SITE_TRY = "What else is changing on the tram network?";
+// the questions the demo answers from several stories (a real site: any question, answered by the service)
+const SITE_Q = [
+    { q: SITE_TRY, s: [["The council votes on 19 January on extending Line 2 to University Hill; building would start in 2028.", ["line2"]],
+            ["Grass will be laid between the rails on the Saltmarsh curve in April 2027, after a residents' petition.", ["grass"]],
+            ["Fares stay frozen through 2027: a single ticket is still 2.40 marks.", ["fares", "this"]],
+            ["Line 2 and Line 6 get the same level platforms as Line 4 by 2029.", ["platforms"]]],
+        deeper: [["line2", "Latest"], ["platforms", "Background"], ["mill", "Context"]], follow: ["When will Line 2 reach University Hill?", "How did Mill Street businesses cope with the closure?", "Will the Saltmarsh curve close?"] },
+    { q: "When will Line 2 reach University Hill?", s: [["The council votes on 19 January on the 3.4-kilometre extension to University Hill.", ["line2"]],
+            ["If it is approved, building would start in 2028 and take about two years.", ["line2"]],
+            ["Councillor Piet Halloran wants it built in night shifts, the way Line 4 was.", ["line2", "this"]]],
+        deeper: [["junction", "Background"], ["platforms", "Context"]], follow: ["What else is changing on the tram network?", "Will the Saltmarsh curve close?"] },
+    { q: "How did Mill Street businesses cope with the closure?", s: [["Foot traffic on Mill Street fell by about a quarter while Line 4 was closed.", ["mill", "this"]],
+            ["The council paid 140 small businesses a one-off grant of 1,500 marks.", ["mill"]],
+            ["Traders expect their customers back now that the trams stop outside again.", ["mill"]]],
+        deeper: [["fares", "Latest"], ["junction", "Background"]], follow: ["What else is changing on the tram network?", "When will Line 2 reach University Hill?"] },
+    { q: "Will the Saltmarsh curve close?", s: [["Yes, for two weekends in April 2027, while grass is laid between the rails.", ["grass"]],
+            ["More than 900 residents signed the petition for a quieter, greener track.", ["grass"]]],
+        deeper: [["platforms", "Context"], ["line2", "Latest"]], follow: ["What else is changing on the tram network?", "When will Line 2 reach University Hill?"] }
+];
+const GAP = "The Bay Courier has not covered that yet, so there is no answer from the site. Try one of the questions below.";
+// the answer object the view draws: sources numbered in the order they are first cited
+function siteAnswer(lines, deeper, follow, from) {
+    const order = [];
+    lines.forEach(([, ids]) => ids.forEach(id => { if (!order.includes(id)) order.push(id); }));
+    const num = id => order.indexOf(id) + 1;
+    return { site: true, from, sources: order.map((id, i) => ({ n: i + 1, ...story(id) })), lines: lines.map(([t, ids]) => ({ t, src: ids.map(num) })),
+        deeper: deeper.filter(([id]) => !order.includes(id)).slice(0, 4).map(([id, why]) => ({ why, ...story(id) })), follow: follow.slice(0, 3) };
+}
+// /v1/explore in the demo: the known questions first, then the best-matching sentences across all stories; nothing = an honest gap
+function explore(q, from) {
+    const known = SITE_Q.find(x => norm(x.q) === norm(q));
+    if (known) return siteAnswer(known.s, known.deeper, known.follow, from);
+    const qw = new Set(words(q));
+    const hits = STORIES.flatMap(st => st.text.map(t => ({ t, id: st.id, n: new Set(words(t).filter(w => qw.has(w))).size }))).filter(h => h.n >= 1).sort((a, b) => b.n - a.n);
+    if (!hits.length || hits[0].n < Math.min(2, qw.size)) return { site: true, from, gap: true, follow: SITE_Q.slice(0, 3).map(x => x.q) };
+    const best = hits.filter(h => h.n >= Math.max(1, hits[0].n - 1)).slice(0, 3);
+    const deeper = STORIES.filter(st => !best.some(h => h.id === st.id) && st.text.some(t => words(t).some(w => qw.has(w)))).map(st => [st.id, "Related"]);
+    return siteAnswer(best.map(h => [h.t, [h.id]]), deeper, SITE_Q.map(x => x.q), from);
+}
+// what the card answers with, by ui.aianswer.scope: article (today), auto (the article first, then the site), site
+function answerNow(q) {
+    if (S.scope === "article") return answerFor(q);
+    const a = answerFor(q), known = SITE_Q.some(x => norm(x.q) === norm(q));
+    if (S.scope === "auto") return a.quote && !known ? a : explore(q, "From the whole site");
+    if (a.quote && !a.loose && !known) { // site scope (a one-word match is not enough: the site search decides), answered by this article: it is the first source; other stories to read deeper
+        const qw = new Set(words(q));
+        const more = STORIES.filter(st => !st.here && st.text.some(t => words(t).some(w => qw.has(w)))).map(st => [st.id, "Related"]);
+        return Object.assign(siteAnswer([[a.a, ["this"]]], more.length ? more : [["early", "Background"], ["fares", "Latest"]], SITE_Q.map(x => x.q)), { quote: a.quote });
+    }
+    return explore(q);
+}
+
 /* ---------------- sections, modes, state ---------------- */
 const SEC = [
     ["listen", "Listen to this article", "A strip that reads the article aloud"], ["summary", "AI summary", "Two lines, then Full summary"], ["facts", "Key facts", "3-5 bullets from the article"],
@@ -120,7 +197,8 @@ const PIDS = PLACE.map(p => p[0]);
 const placeOf = id => PLACE.find(p => p[0] === id);
 const dims = t => t.split("x").map(Number);
 const DEF = { mode: "anchored", order: IDS.slice(), on: ["summary", "also", "questions", "ask"], helpful: true, ad: true, adPage: true, adPos: "aboveAsk", theme: "light", accent: ACCENT, title: "", width: "desktop",
-    cardAd: 0, pg: { top: 0, bottom: 0, rails: 0, feed: 0, also: 0 }, feedEvery: 2, feedMax: 2 }; // pg: size index per place, -1 = off
+    cardAd: 0, pg: { top: 0, bottom: 0, rails: 0, feed: 0, also: 0 }, feedEvery: 2, feedMax: 2, scope: "article" };
+const SCOPES = ["article", "auto", "site"]; // pg: size index per place, -1 = off
 const clone = s => JSON.parse(JSON.stringify(s));
 let S = clone(DEF);
 const sections = s => s.order.filter(id => s.on.includes(id)); // on, in order; ask is last in `order` always
@@ -129,7 +207,7 @@ const sections = s => s.order.filter(id => s.on.includes(id)); // on, in order; 
 const LET = "abcdefghijklmno";
 const toHex = t => Array.from(new TextEncoder().encode(t), b => b.toString(16).padStart(2, "0")).join("");
 function encode(s) {
-    const d = [MODES.findIndex(m => m[0] === s.mode), +s.ad, PLACES.findIndex(p => p[0] === s.adPos), THEMES.indexOf(s.theme), WIDTHS.findIndex(w => w[0] === s.width), +s.helpful, +s.adPage].join("");
+    const d = [MODES.findIndex(m => m[0] === s.mode), +s.ad, PLACES.findIndex(p => p[0] === s.adPos), THEMES.indexOf(s.theme), WIDTHS.findIndex(w => w[0] === s.width), +s.helpful, +s.adPage].join("") + (s.scope && s.scope !== "article" ? SCOPES.indexOf(s.scope) : ""); // 8th digit: patch 224, only when not the default
     const o = s.order.map(id => (s.on.includes(id) ? LET[IDS.indexOf(id)].toUpperCase() : LET[IDS.indexOf(id)])).join("");
     // -z<card ad size><size per place, x = off><feed every><feed max>: left out when all are the defaults (older links stay valid)
     const z = `${s.cardAd}${PIDS.map(p => (s.pg[p] < 0 ? "x" : s.pg[p])).join("")}${s.feedEvery}${s.feedMax}`;
@@ -144,7 +222,7 @@ function decodeZ(z) {
     return out;
 }
 function decode(code) {
-    const m = /^s-([0-9]{6,7})-([a-oA-O]{1,15})-([0-9a-f]{6})(?:-z([0-9][0-9x]{5}[1-5][0-4]))?(?:-((?:[0-9a-f]{2}){1,240}))?$/.exec(code || "");
+    const m = /^s-([0-9]{6,8})-([a-oA-O]{1,15})-([0-9a-f]{6})(?:-z([0-9][0-9x]{5}[1-5][0-4]))?(?:-((?:[0-9a-f]{2}){1,240}))?$/.exec(code || "");
     if (!m) return null;
     const d = m[1].split("").map(Number);
     const pick = (list, i, def) => (list[i] ? list[i] : def);
@@ -155,7 +233,7 @@ function decode(code) {
     order.push("ask");
     let title = "";
     try { if (m[5]) title = new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(m[5].match(/../g).map(h => parseInt(h, 16)))).slice(0, 60); } catch (e) { title = ""; }
-    return { mode: pick(MODES, d[0], MODES[0])[0], ad: d[1] === 1, adPos: pick(PLACES, d[2], PLACES[1])[0], theme: THEMES[d[3]] || "light", width: pick(WIDTHS, d[4], WIDTHS[2])[0], helpful: d[5] !== 0, adPage: d[6] !== 0, order, on, accent: "#" + m[3], title, ...decodeZ(m[4]) };
+    return { mode: pick(MODES, d[0], MODES[0])[0], ad: d[1] === 1, adPos: pick(PLACES, d[2], PLACES[1])[0], theme: THEMES[d[3]] || "light", width: pick(WIDTHS, d[4], WIDTHS[2])[0], helpful: d[5] !== 0, adPage: d[6] !== 0, order, on, accent: "#" + m[3], title, scope: SCOPES[d[7]] || "article", ...decodeZ(m[4]) };
 }
 const hashCode = () => decodeURIComponent(location.hash.slice(1));
 // the address stays clean (no setup code while the visitor plays): a shared link's code is read on arrival, then
@@ -208,9 +286,9 @@ function answerFor(q) {
     if (!hit) { const f = ART.faq.map(f => ({ f, n: f.k.filter(k => ql.includes(k)).length })).sort((a, b) => b.n - a.n)[0]; if (f.n) hit = f.f; }
     const qw = new Set(words(q));
     if (!hit) { const b = ART.questions.map(x => ({ x, n: words(x.q).filter(w => qw.has(w)).length })).sort((a, b) => b.n - a.n)[0]; if (b.n >= 2) hit = b.x; }
-    if (!hit) { const b = sentences().map(s => ({ s, n: new Set(words(s).filter(w => qw.has(w))).size })).sort((a, b) => b.n - a.n)[0]; if (b && b.n >= 1) hit = { a: b.s, quote: b.s }; }
+    if (!hit) { const b = sentences().map(s => ({ s, n: new Set(words(s).filter(w => qw.has(w))).size })).sort((a, b) => b.n - a.n)[0]; if (b && b.n >= 1) hit = { a: b.s, quote: b.s, loose: b.n < 2 }; }
     if (!hit) return { a: `The article doesn't say that, sorry. It covers this: ${ART.summary[0]} Try one of the questions below.`, quote: null };
-    return { a: hit.a, quote: hit.quote };
+    return { a: hit.a, quote: hit.quote, loose: !!hit.loose };
 }
 
 /* ---------------- ui state (not in the link) ---------------- */
@@ -350,7 +428,11 @@ function sec(id) {
         b.append(el("span", { text: t }));
         return b;
     })));
-    else if (id === "questions") box.append(...questionList(ART.questions.slice(0, 3).map(x => x.q), "plane"));
+    else if (id === "questions") {
+        const qs = questionList(S.scope === "article" ? ART.questions.slice(0, 3).map(x => x.q) : [...ART.questions.slice(0, 2).map(x => x.q), SITE_TRY], "plane");
+        qs.forEach(b => { if (b.textContent.trim() === SITE_TRY) { b.classList.add("c-q-site"); b.firstChild.after(el("span", { class: "c-q-tag", text: "Whole site" })); } });
+        box.append(...qs);
+    }
     else if (id === "ask") box.append(askForm("card"));
     return box;
 }
@@ -383,8 +465,9 @@ function thread(page) {
     ui.thread.forEach((m, i) => {
         box.append(el("p", { class: "cv-me", "data-msg": i, text: m.q }));
         if (!m.a) { box.append(el("p", { class: "cv-typing", "aria-label": "Answering" }, el("i"), el("i"), el("i"))); return; }
-        box.append(el("p", { class: "cv-a", text: m.a.a }));
-        if (m.a.quote) box.append(el("button", { type: "button", class: "cv-src", onclick: () => showSource(m.a.quote), "data-k": "src" + i, text: "Show the source" }));
+        if (m.a.site) box.append(...siteBlock(m.a, i));
+        else box.append(el("p", { class: "cv-a", text: m.a.a }));
+        if (m.a.quote && !m.a.site) box.append(el("button", { type: "button", class: "cv-src", onclick: () => showSource(m.a.quote), "data-k": "src" + i, text: "Show the source" }));
         if (S.helpful) box.append(m.fb ? el("p", { class: "cv-help", role: "status", text: m.fb === "yes" ? "Thanks for the feedback." : "Thanks. We use this to improve the answers." })
             : el("div", { class: "cv-help" }, el("span", { text: "Did this help?" }), ...["Yes", "No"].map(t => el("button", { type: "button", class: "cv-yn", onclick: () => { m.fb = t.toLowerCase(); render(); }, "data-k": `fb${i}${t}`, text: t }))));
         if (i === 0 && S.ad) box.append(el("hr", { class: "cv-hr" }), adRow());
@@ -395,12 +478,31 @@ function thread(page) {
     const last = ui.thread[ui.thread.length - 1];
     if (last && last.a) {
         const asked = ui.thread.map(m => norm(m.q));
-        const rel = ART.questions.filter(x => !asked.includes(norm(x.q))).slice(0, 3).map(x => x.q);
+        const rel = (last.a.site ? last.a.follow : ART.questions.map(x => x.q)).filter(q => !asked.includes(norm(q))).slice(0, 3);
         if (rel.length) box.append(el("h4", { class: "cv-rh", text: "Related questions" }), ...questionList(rel, "arrow"));
         // the page shows more of the tool: the reader's next articles, then their own ad place
         if (page) box.append(el("hr", { class: "cv-hr" }), sec("also"), slot("also"));
     }
     return box;
+}
+// a site-wide answer: the numbered source cards, the answer with its source numbers, "Read deeper" (patch 224)
+const storyUrl = st => `https://${HOST}${st.path}`;
+function openStory(e, st) {
+    e.preventDefault();
+    toast(st.here ? "That is this article: the reader is already on it." : `On the Courier's site this opens "${st.title}". The demo stays on one article.`);
+}
+function siteBlock(a, i) {
+    if (a.gap) return [a.from ? el("p", { class: "cv-from", text: a.from }) : null, el("p", { class: "cv-a", text: GAP })];
+    const n = a.sources.length;
+    return [
+        el("p", { class: "cv-from" }, el("span", { class: "cv-from-i", "aria-hidden": "true", text: "◎" }), `${a.from ? a.from + " · " : ""}Answer from ${n} ${n === 1 ? "story" : "stories"}`),
+        el("div", { class: "cv-srcs", role: "list", "aria-label": "Sources", "data-k": "srcs" + i }, a.sources.map(st => el("a", { class: "cv-sc", role: "listitem", href: storyUrl(st), onclick: e => openStory(e, st) },
+            el("span", { class: "cv-sc-n", text: st.n }), el("img", { src: `img/${st.img}.jpg`, alt: "", loading: "lazy" }),
+            el("span", { class: "cv-sc-t", text: st.title }), el("span", { class: "cv-sc-m", text: st.here ? `${st.section} · this article` : `${st.section} · ${st.date}` })))),
+        el("p", { class: "cv-a cv-sa" }, a.lines.flatMap(l => [l.t, el("span", { class: "cv-cites" }, l.src.map(k => el("a", { class: "cv-cite", href: storyUrl(a.sources[k - 1]), "aria-label": `Source ${k}: ${a.sources[k - 1].title}`, onclick: e => openStory(e, a.sources[k - 1]), text: k }))), " "])),
+        a.deeper.length ? el("div", { class: "cv-deep" }, el("h4", { class: "cv-rh", text: "Read deeper" }), a.deeper.map(st => el("a", { class: "cv-dp", href: storyUrl(st), onclick: e => openStory(e, st) },
+            el("span", { class: "cv-dp-w", text: st.why }), el("span", { class: "cv-dp-t", text: st.title }), el("span", { class: "cv-sc-m", text: `${st.section} · ${st.date}` })))) : null
+    ];
 }
 function cv({ home, kind }) {
     const expandable = ["inline", "compact", "lightbox", "floating", "sidebar"].includes(kind);
@@ -443,7 +545,7 @@ function ask(q, via) {
     scrollToMsg = ui.thread.length - 1;
     render();
     focusAsk();
-    setTimeout(() => { m.a = answerFor(q); scrollToMsg = ui.thread.indexOf(m); render(); }, reduced() ? 150 : 650);
+    setTimeout(() => { m.a = answerNow(q); scrollToMsg = ui.thread.indexOf(m); render(); }, reduced() ? 150 : 650);
 }
 function focusAsk() { const n = document.querySelector(".cv .c-in"); if (n) n.focus({ preventScroll: true }); }
 // anchored + floating (patch 189): the button brings the reader back to the card and its ask box; a question there opens the full-screen view
@@ -588,6 +690,9 @@ function renderDrawer() {
     if (S.mode === "compact") warn.push("Compact shows one summary line and the ask box; the widgets show once the reader asks.");
     b.replaceChildren(
         el("section", { class: "grp" }, el("h3", { text: "Card sections" }), el("p", { class: "hint", text: "Top to bottom, as the card shows them. Switch a section on; drag it by its handle (or use the arrows) to move it." }), el("ol", { class: "rows" }, rows, help)),
+        el("section", { class: "grp" }, el("h3", { text: "Answers from" }),
+            seg("Answers from", [["article", "This article"], ["auto", "Article, then site"], ["site", "Whole site"]], S.scope, v => { ui.thread = []; set({ scope: v }); }),
+            el("p", { class: "hint", text: S.scope === "article" ? "Answers come from this article only." : S.scope === "auto" ? "The article first; when it doesn't say, the answer comes from the site's other stories." : "Answers from all of the site's stories, each sentence with its numbered source, and stories to read deeper." })),
         adGroup(),
         el("section", { class: "grp" }, el("h3", { text: "Look" }),
             el("div", { class: "fld" }, el("span", { class: "lbl", text: "Card theme" }), seg("Card theme", [["light", "Light"], ["dark", "Dark"], ["auto", "Auto"]], S.theme, v => set({ theme: v }))),
@@ -678,6 +783,7 @@ function mustOf(s) {
     const rows = mustRows({ id: "<widget id>", settings: dashSettings(s) }, "<dashboard address>");
     const extra = [];
     if (!s.helpful) extra.push(["ui.aianswer.helpful", "false"]);
+    if (s.scope && s.scope !== "article") extra.push(["ui.aianswer.scope", s.scope]); // patch 224; needs the Neuwo index of the site's stories
     if (s.ad) extra.push(["ui.aianswer.adTrigger", "ready"]);
     if (s.on.includes("sponsor")) extra.push(["ui.aianswer.sponsorFeed", DEMO.sponsorFeed], ["ui.aianswer.sponsorFaq", "true"]);
     // the card's ad is the card node's own template: its sizes set the ad's size (phones: the Mobile column)
@@ -836,6 +942,24 @@ async function typeIn(sel, text, live) {
     for (let i = 1; i <= text.length; i++) { if (!live()) return false; n.value = text.slice(0, i); await wait(28); }
     return live();
 }
+// "Try It in the Demo" (Answers from the whole site): the card in Whole site scope asks the network question
+async function trySite() {
+    stopTour();
+    const id = ++tour, live = () => id === tour;
+    if (["floating", "sidebar", "compact"].includes(S.mode)) set({ mode: "anchored" });
+    ui.thread = []; ui.open = false; ui.full = false; ui.menu = false; ui.seen = true;
+    set({ scope: "site", on: S.on.includes("questions") ? S.on : [...S.on, "questions"] });
+    $("demo").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    $("tour-cap").textContent = "Whole site: the question is answered from several Courier stories, each sentence with its numbered source.";
+    $("frame").classList.remove("shown"); $("frame").classList.add("touring");
+    try {
+        await wait(700); if (!live()) return;
+        const b = mount.querySelector(".c-q-site"); if (!b) return;
+        const v = $("view"); viewTo(b.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - 220); await wait(1100); if (!live()) return;
+        if (!await tap(".card .c-q-site", live)) return;
+        ask(SITE_TRY, "card");
+    } finally { if (live()) { $("frame").classList.remove("touring"); $("frame").classList.add("shown"); } }
+}
 function stopTour() { tour++; $("frame").classList.remove("touring", "shown"); }
 // when most of the demo frame is off screen, scroll the page so the mode tiles sit under the top bar and the frame below them
 function frameIntoView() {
@@ -914,6 +1038,7 @@ requestAnimationFrame(() => { const b = cardBox(); if (!ui.open && !["floating",
 }
 $("build-btn").addEventListener("click", () => openDrawer($("drawer").hidden));
 $("replay-btn").addEventListener("click", () => showMode(S.mode));
+$("site-try").addEventListener("click", trySite);
 $("dr-x").addEventListener("click", () => openDrawer(false));
 $("scrim").addEventListener("click", () => openDrawer(false));
 $("reset-btn").addEventListener("click", () => { S = clone(DEF); set({}); });
