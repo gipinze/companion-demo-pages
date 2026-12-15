@@ -16,4 +16,5 @@ All photos: Fons Heijnsbroek, released under CC0 1.0 (public domain dedication),
 
 Logos belong to their owners and are shown to name publishers on the Neuwo platform.
 Diario Libre, Clarín, Publimetro, AsiaOne, TyC Sports and Nueva Mujer: taken from each publisher's own website (15 Dec 2026).
+Betisweb: logo file supplied by Neuwo (15 Dec 2026), background made transparent.
 NTV Spor: "NTV Spor logo (2018-present).png", Wikimedia Commons, CC BY-SA 4.0.

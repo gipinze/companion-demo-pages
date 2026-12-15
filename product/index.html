@@ -542,7 +542,7 @@ const qBtns = (list, sel) => `<div class="qs">${list.map((q, i) => `<button clas
 /* publishers on the Neuwo platform: their own logos, from their sites (NTV Spor from Wikimedia Commons, CC BY-SA 4.0) */
 const LOGOS = [
   ['Diario Libre', 'img/pubs/diariolibre.svg'], ['Clarín', 'img/pubs/clarin.svg', 's'], ['Publimetro', 'img/pubs/publimetro.png'], ['AsiaOne', 'img/pubs/asiaone.svg', 's'],
-  ['NTV Spor', 'img/pubs/ntvspor.png'], ['TyC Sports', 'img/pubs/tycsports.svg', 'l raw'], ['Betisweb', ''], ['Nueva Mujer', 'img/pubs/nuevamujer.svg', 's']
+  ['NTV Spor', 'img/pubs/ntvspor.png'], ['TyC Sports', 'img/pubs/tycsports.svg', 'l raw'], ['Betisweb', 'img/pubs/betisweb.png', 'l'], ['Nueva Mujer', 'img/pubs/nuevamujer.svg', 's']
 ];
 const logoEl = (l, hide) => `<div class="logo${l[2] ? ' ' + l[2] : ''}"${hide ? ' aria-hidden="true"' : ''}>${l[1] ? `<img src="${l[1]}" alt="${hide ? '' : l[0]}">` : `<b>${l[0]}</b>`}</div>`;
 $('#mq1').innerHTML = LOGOS.map(l => logoEl(l)).join('') + LOGOS.map(l => logoEl(l, true)).join('');
