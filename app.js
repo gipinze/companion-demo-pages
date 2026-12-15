@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215d";
+import { mustRows } from "./must.js?v=20261215e";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
