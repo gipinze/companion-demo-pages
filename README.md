@@ -7,7 +7,7 @@ eight display modes, the full-screen ad page, ad sizes and places you can edit, 
 - No SDK, no ad server, no AI service: the page draws the card and the ads itself (labelled dummy ads).
 - Every article, feed and answer is made up (`*.example` domains); the newspaper, The Marlowe Bay Courier, is fictional.
 - Photos: Fons Heijnsbroek, CC0, via Wikimedia Commons (sources in `img/CREDITS.md`).
-- Static files only: `index.html`, `app.js`, `must.js`, `motion.js` (the moving pictures), `style.css`, `img/`. Served by GitHub Pages from `main` (root).
+- Static files only: `index.html`, `app.js`, `must.js`, `motion.js` (the moving pictures), `style.css`, `img/`, `og.png` (link preview). Served by GitHub Pages from `main` (root).
 
 Run locally: `python3 -m http.server 8000`, then open http://localhost:8000/.
 

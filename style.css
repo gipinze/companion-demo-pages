@@ -364,7 +364,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .row{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border:1px solid var(--ln);border-radius:12px;background:#fff}
 .row.off{background:#f8fafc}
-.row.off .row-t{opacity:.6}
+.row.off .row-t b{color:#5b6779}.row.off .row-t small{color:#617087}
 .row-t{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .row-t b{font-size:14.5px}
 .row-t small{font-size:12.5px;color:var(--mut)}
@@ -861,3 +861,4 @@ svg.spark :is(.s1,.s2){stroke:none}
 .why-i small{font:700 15px/1 Outfit,sans-serif}
 @media (max-width:700px){.da-feed{height:124px}.da-hd{font-size:15.5px;gap:8px 10px;flex-wrap:nowrap}.da-hd>*{white-space:nowrap}.da-s{padding:4px 9px;font-size:12.5px}}
 @media (max-width:420px){.da-live{display:none}}
+.stats .s{order:0;font:400 12.5px/1.6 "Noto Sans",sans-serif;color:var(--blue-l)}

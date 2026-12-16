@@ -103,7 +103,7 @@ scene("dash", async nap => {
         if (i % 2) { clicks += 1; kpi("clicks").textContent = num(clicks); }
         await nap(500);
         // the rising questions grow and change places
-        const up = rows[(i * 3 + 2) % rows.length]; up.v += 34 + rand(30);
+        const up = rows[(i * 3 + 2) % rows.length]; up.v += 40 + rand(30);
         const was = new Map(rows.map(x => [x.n, x.n.offsetTop])), top = Math.max(...rows.map(x => x.v));
         rows.slice().sort((a, b) => b.v - a.v).forEach(x => { list.append(x.n); x.n.querySelector("i").style.transform = `scaleX(${x.v / top})`; x.n.querySelector("em").textContent = num(x.v); });
         rows.forEach(({ n }) => { const d = was.get(n) - n.offsetTop; if (d) n.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 600, easing: "cubic-bezier(.2,.7,.2,1)" }); });

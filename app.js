@@ -326,7 +326,7 @@ function toCard() { $("demo").scrollIntoView({ behavior: reduced() ? "auto" : "s
 
 /* ---------------- the card's parts ---------------- */
 const titleText = () => S.title.trim() || "AI assistant";
-const hd = (...extra) => el("div", { class: "c-hd" }, el("span", { class: "c-sp", icon: "spark" }), el("h3", { class: "c-ttl", text: titleText() }), el("span", { class: "c-hd-b" }, ...extra));
+const hd = (...extra) => el("div", { class: "c-hd" }, el("span", { class: "c-sp", icon: "spark" }), el("h3", { class: "c-ttl", "aria-level": "2", text: titleText() }), el("span", { class: "c-hd-b" }, ...extra));
 const iconBtn = (icon, label, onclick, k, cls = "") => el("button", { type: "button", class: `c-ib ${cls}`, "aria-label": label, title: label, onclick, "data-k": k, icon });
 // a demo creative of any size; it keeps its shape and scales down (never up) to the room it has, as the SDK pins a creative
 function pgBox([w, h], cls) {
@@ -447,7 +447,7 @@ function sec(id) {
             el("p", { class: "c-sub", text: "By subscribing you agree to get emails from baycourier.example. Privacy policy." }));
     } else if (id === "also") box.append(el("p", { class: "c-sh", text: "You might also like" }), el("div", { class: "c-row" }, TRAM.also.map(([t, h, img]) => {
         const b = el("button", { type: "button", class: "c-al", onclick: () => toast("Demo: the other articles are not part of this page.") });
-        if (img) b.append(el("img", { class: "c-al-img", src: `img/${img}.jpg`, alt: "", loading: "lazy" })); else b.insertAdjacentHTML("afterbegin", hills(h));
+        if (img) b.append(el("img", { class: "c-al-img", src: `img/${img}-480.webp`, alt: "", loading: "lazy" })); else b.insertAdjacentHTML("afterbegin", hills(h));
         b.append(el("span", { text: t }));
         return b;
     })));
@@ -520,7 +520,7 @@ function siteBlock(a, i) {
     return [
         el("p", { class: "cv-from" }, el("span", { class: "cv-from-i", "aria-hidden": "true", text: "◎" }), `${a.from ? a.from + " · " : ""}Answer from ${n} ${n === 1 ? "story" : "stories"}`),
         el("div", { class: "cv-srcs", role: "list", "aria-label": "Sources", "data-k": "srcs" + i }, a.sources.map(st => el("a", { class: "cv-sc", role: "listitem", href: storyUrl(st), onclick: e => openStory(e, st) },
-            el("span", { class: "cv-sc-n", text: st.n }), el("img", { src: `img/${st.img}.jpg`, alt: "", loading: "lazy" }),
+            el("span", { class: "cv-sc-n", text: st.n }), el("img", { src: `img/${st.img}-480.webp`, alt: "", loading: "lazy" }),
             el("span", { class: "cv-sc-t", text: st.title }), el("span", { class: "cv-sc-m", text: st.here ? `${st.section} · this article` : `${st.section} · ${st.date}` })))),
         el("p", { class: "cv-a cv-sa" }, a.lines.flatMap(l => [l.t, el("span", { class: "cv-cites" }, l.src.map(k => el("a", { class: "cv-cite", href: storyUrl(a.sources[k - 1]), "aria-label": `Source ${k}: ${a.sources[k - 1].title}`, onclick: e => openStory(e, a.sources[k - 1]), text: k }))), " "])),
         a.deeper.length ? el("div", { class: "cv-deep" }, el("h4", { class: "cv-rh", text: "Read deeper" }), a.deeper.map(st => el("a", { class: "cv-dp", href: storyUrl(st), onclick: e => openStory(e, st) },
@@ -1054,7 +1054,15 @@ $("frame").addEventListener("pointerdown", e => { if (e.isTrusted) $("frame").cl
 
 /* ---------------- start ---------------- */
 buildSite();
-requestAnimationFrame(() => { const b = cardBox(); if (!ui.open && !["floating", "sidebar"].includes(S.mode)) $("view").scrollTo({ top: Math.max(0, b.top - 130), behavior: "auto" }); });
+// the frame opens at the card, its marker in view; again when the fonts arrive (they change the text's height), unless the view was moved since
+let openedAt = -1;
+function openAtCard() {
+    const v = $("view");
+    if (ui.open || ["floating", "sidebar"].includes(S.mode) || (openedAt >= 0 && Math.abs(v.scrollTop - openedAt) > 1)) return;
+    v.scrollTo({ top: Math.max(0, cardBox().top - 130), behavior: "instant" }); openedAt = v.scrollTop;
+}
+requestAnimationFrame(openAtCard);
+document.fonts.addEventListener("loadingdone", openAtCard);
 {   // the mode tiles scroll sideways on narrow screens: fade the edge that has more
     const t = $("mode-tabs"), cue = () => { const more = t.scrollWidth - t.clientWidth > 4; t.classList.toggle("more-r", more && t.scrollLeft + t.clientWidth < t.scrollWidth - 4); t.classList.toggle("more-l", more && t.scrollLeft > 4); };
     t.addEventListener("scroll", cue, { passive: true }); addEventListener("resize", cue); cue();
