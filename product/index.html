@@ -509,6 +509,27 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 .deal small{font-size:.74rem;color:var(--neuwo-color-text-muted)}
 .slots,.modes{display:flex;flex-wrap:wrap;gap:6px}
 .slots span,.modes span{padding:5px 12px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);background:var(--neuwo-color-surface-solid);color:var(--neuwo-color-text);font-size:.84rem}
+
+/* the demo request form */
+#contact{background:radial-gradient(760px 460px at 50% 0%,color-mix(in srgb,var(--neuwo-color-blue) 20%,transparent),transparent 72%)}
+#contact .lede{text-wrap:balance}
+#contact .gr{background:linear-gradient(90deg,var(--neuwo-color-blue-ink),var(--neuwo-color-green-ink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dform{display:grid;gap:20px;max-width:720px;margin-inline:auto;padding:clamp(22px,4vw,44px);border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);background:var(--neuwo-color-surface-solid);box-shadow:var(--neuwo-shadow-xl)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fgrid .neuwo-field{grid-column:1/-1}.fgrid .half{grid-column:auto}
+.fgrid .neuwo-input{box-sizing:border-box;min-height:48px;background-color:var(--neuwo-color-body-bg);border-color:color-mix(in srgb,var(--neuwo-color-text-muted) 55%,transparent)}
+.fgrid select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237b8798' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-size:20px;background-position:right 14px center;background-repeat:no-repeat;padding-right:44px}
+.fgrid select option{background:var(--neuwo-color-surface-solid);color:var(--neuwo-color-text)}
+.opt-l{margin-left:8px;font-weight:400;color:var(--neuwo-color-text-muted)}
+.fsend{min-height:56px;border:0;border-radius:var(--neuwo-radius-full);background:color-mix(in oklab,var(--neuwo-color-blue) 78%,black);color:#fff;font:600 1.1rem var(--neuwo-font-text);cursor:pointer}
+.fsend:hover{filter:brightness(1.06)}
+.fsend:focus-visible,.fdone button:focus-visible{outline:3px solid var(--neuwo-color-blue-ink);outline-offset:3px}
+.fnote{margin:0;text-align:center;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}.fnote a,.fdone a{color:var(--neuwo-color-blue-ink)}
+.fdone:empty{display:none}
+.fdone{padding:18px 20px;border-radius:12px;background:var(--cp-soft);color:var(--neuwo-color-text);line-height:1.55}
+.fdone b{display:block;color:var(--neuwo-color-heading)}.fdone p{margin:6px 0 12px}
+.fdone button{min-height:40px;padding:8px 18px;border:1px solid var(--neuwo-color-blue-ink);border-radius:var(--neuwo-radius-full);background:transparent;color:var(--neuwo-color-blue-ink);font:600 .92rem var(--neuwo-font-text);cursor:pointer}
+@media (max-width:600px){.fgrid .half{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -846,11 +867,26 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 
 <section class="cta" id="contact">
   <div class="wrap">
-    <neuwo-cta variant="spotlight" pulse>
-      Ready to <span data-accent>own the answer</span> on your site?
-      <span slot="sub">See the Companion on one of your own articles, with your stories as its sources.</span>
-      <neuwo-button slot="actions" variant="solid" size="lg" href="https://neuwo.ai/contact" target="_blank" rel="noopener">Book a demo</neuwo-button>
-    </neuwo-cta>
+    <div class="head c">
+      <h2>Ready to <span class="gr">own the answer</span> on your site?</h2>
+      <p class="lede">See the Companion on one of your own articles, with your stories as its sources.</p>
+    </div>
+    <form class="dform" id="dform" action="mailto:ausra.putvinskiene@neuwo.ai" method="post" enctype="text/plain">
+      <div class="fgrid">
+        <div class="neuwo-field"><label class="neuwo-field__label" for="f-role">I am a<span class="neuwo-field__required" aria-hidden="true">*</span></label><select class="neuwo-input" id="f-role" name="I am a"  required><option>Publisher</option><option>Advertiser</option><option>Software developer</option><option>Other</option></select></div>
+        <div class="neuwo-field half"><label class="neuwo-field__label" for="f-first">First name<span class="neuwo-field__required" aria-hidden="true">*</span></label><input class="neuwo-input" id="f-first" name="First name" type="text" autocomplete="given-name" maxlength="80" required></div>
+        <div class="neuwo-field half"><label class="neuwo-field__label" for="f-last">Last name<span class="neuwo-field__required" aria-hidden="true">*</span></label><input class="neuwo-input" id="f-last" name="Last name" type="text" autocomplete="family-name" maxlength="80" required></div>
+        <div class="neuwo-field half"><label class="neuwo-field__label" for="f-email">Email<span class="neuwo-field__required" aria-hidden="true">*</span></label><input class="neuwo-input" id="f-email" name="Email" type="email" autocomplete="email" maxlength="160" required></div>
+        <div class="neuwo-field half"><label class="neuwo-field__label" for="f-phone">Phone<span class="opt-l">optional</span></label><input class="neuwo-input" id="f-phone" name="Phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div class="neuwo-field half"><label class="neuwo-field__label" for="f-company">Company<span class="neuwo-field__required" aria-hidden="true">*</span></label><input class="neuwo-input" id="f-company" name="Company" type="text" autocomplete="organization" maxlength="120" required></div>
+        <div class="neuwo-field half"><label class="neuwo-field__label" for="f-country">Country<span class="neuwo-field__required" aria-hidden="true">*</span></label><input class="neuwo-input" id="f-country" name="Country" type="text" autocomplete="country-name" maxlength="80" required></div>
+        <div class="neuwo-field"><label class="neuwo-field__label" for="f-site">Website<span class="neuwo-field__required" aria-hidden="true">*</span></label><input class="neuwo-input" id="f-site" name="Website" type="text" inputmode="url" autocomplete="url" placeholder="yoursite.com" maxlength="200" required></div>
+        <div class="neuwo-field"><label class="neuwo-field__label" for="f-msg">Message<span class="opt-l">optional</span></label><textarea class="neuwo-input neuwo-textarea" id="f-msg" name="Message" rows="4" maxlength="1200" placeholder="Your goals, or anything you want to see in the demo"></textarea></div>
+      </div>
+      <button class="fsend" type="submit">Book a demo</button>
+      <p class="fnote">This opens your email app with the request written and ready to send. See our <a href="https://neuwo.ai/privacy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+      <div class="fdone" id="fdone" role="status"></div>
+    </form>
   </div>
 </section>
 </main>
@@ -1158,6 +1194,22 @@ const FAQ = [
   ['How do we start?', 'Book a demo. We set the card up on one of your article templates, you try it on your own stories, and turn on more parts when you are ready.']
 ];
 $('#faqList').innerHTML = FAQ.map(f => `<details><summary>${f[0]}<i data-lucide="plus"></i></summary><p>${f[1]}</p></details>`).join('');
+
+/* the demo request: this page has no server, so the request goes out from the visitor's own email app */
+const dform = $('#dform'), fdone = $('#fdone');
+dform.addEventListener('submit', e => {
+  e.preventDefault();
+  const to = dform.action.replace('mailto:', ''), v = [...new FormData(dform)].map(([k, x]) => [k, x.trim()]).filter(x => x[1]);
+  const get = k => (v.find(x => x[0] === k) || [])[1] || '';
+  const subject = `Companion demo request: ${get('Company')}`, body = v.map(([k, x]) => k === 'Message' ? `\n${x}` : `${k}: ${x}`).join('\n');
+  const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+  fdone.innerHTML = `<b>One more step: press send in your email app</b><p>Nothing opened? <a id="fagain">Open it again</a>, or copy the request and send it to ${to}.</p><button type="button">Copy the request</button>`;
+  fdone.querySelector('a').href = href;
+  fdone.querySelector('button').addEventListener('click', async x => {
+    try { await navigator.clipboard.writeText(`${to}\n${subject}\n\n${body}`); x.target.textContent = 'Copied'; } catch { x.target.textContent = 'Copy did not work'; }
+  });
+  location.href = href;
+});
 
 /* nav: the section in view */
 const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
