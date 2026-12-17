@@ -13,7 +13,7 @@
 <meta property="og:title" content="Neuwo Companion live demo: every article answers back">
 <meta property="og:description" content="Try the Neuwo Companion live on a sample article: ask it a question, switch between seven display modes, change the language, build your own card and see every ad place.">
 <meta property="og:url" content="https://gipinze.github.io/companion-demo-pages/">
-<meta property="og:image" content="https://gipinze.github.io/companion-demo-pages/og.png?v=20261217">
+<meta property="og:image" content="https://gipinze.github.io/companion-demo-pages/og.png?v=20261217b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A news article with the Neuwo Companion under its photo, answering a reader's question, with an ad beside the answer">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261217e">
+<link rel="stylesheet" href="style.css?v=20261217f">
 </head>
 <body>
 <header class="nav" id="top">
@@ -61,7 +61,7 @@
             <p class="hp-a in"><span>Yes, engineers measured a drop of about a third in noise at the kerb during test runs.</span></p>
             <p class="hp-src in">From this article</p>
           </div>
-          <div class="hs-ad in"><i>Demo ad</i>Premium ad place</div>
+          <div class="hs-ad in"><small>Advertisement</small><picture><source media="(max-width:640px)" srcset="img/ad-320x50.webp" width="320" height="50"><img src="img/ad-300x250.webp" width="300" height="250" alt=""></picture></div>
           <p class="hs-ask hp-ask"><span class="hp-type">Ask me anything</span><b>›</b></p>
         </div>
       </div>
@@ -267,7 +267,7 @@
     </div>
     <div class="ad-show" aria-hidden="true">
       <div class="as-card"><p class="as-me">Is the new track quieter?</p><p class="as-a">Yes, engineers measured a drop of about a third in noise at the kerb during test runs.</p><p class="as-l">Advertisement</p>
-        <div class="as-ad"><span>Demo ad</span><b>Your campaign here</b><small>A premium 300 × 250 place beside the answer.</small><i></i></div></div>
+        <img class="as-ad" src="img/ad-300x250.webp" width="300" height="250" alt="" loading="lazy"></div>
     </div>
   </div>
   <div class="wrap">
@@ -370,7 +370,7 @@
   <div class="md-body" id="md-body"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script type="module" src="app.js?v=20261217a"></script>
+<script type="module" src="app.js?v=20261217f"></script>
 <script type="module" src="motion.js?v=20261217e"></script>
 </body>
 </html>

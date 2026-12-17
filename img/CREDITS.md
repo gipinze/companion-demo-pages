@@ -11,3 +11,7 @@ All photos: Fons Heijnsbroek, released under CC0 1.0 (public domain dedication),
 - `shops-along-route` (-480, -800 .webp): https://commons.wikimedia.org/wiki/File:Street_view_in_the_quite_Utrechtsestraat_with_people_walking_%26_talking;_free_photo_Amsterdam,_Fons_Heijnsbroek_12-10-2021.jpg (CC0)
 - `th-green-track` (-480, -800 .webp): https://commons.wikimedia.org/wiki/File:Street_view_of_Sarphatistraat_with_green_tram_track;_free_photo_Amsterdam,_Fons_Heijnsbroek_10-2021.jpg (CC0)
 - `th-tram-street` (-480, -800 .webp): https://commons.wikimedia.org/wiki/File:The_tram_is_coming,_at_the_streetcorner_of_the_Overtoom_%26_1e_Constantijn_Huygensstraat_in_Amsterdam_city._Free_photo_by_Fons_Heijnsbroek,_Summer_2022.tif (CC0)
+
+## Sample ads
+
+`ad-*.webp`: Neuwo's own sample ads, the same as in the Neuwo format gallery.

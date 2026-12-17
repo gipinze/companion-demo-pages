@@ -18,3 +18,7 @@ All photos except `reading-on-the-platform`: Fons Heijnsbroek, released under CC
 css/neuwo.css: @neuwo/web-ui-library--demo 0.7.0 (MIT), copied from the npm package with its comments removed.
 js/neuwo.js: the same package's components script, unchanged.
 css/fonts/: Outfit, Noto Sans and JetBrains Mono variable fonts, as shipped in that package (SIL Open Font Licence 1.1).
+
+## Sample ads
+
+`ad-*.webp`: Neuwo's own sample ads, the same as in the Neuwo format gallery.

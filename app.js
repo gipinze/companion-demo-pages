@@ -330,9 +330,7 @@ const hd = (...extra) => el("div", { class: "c-hd" }, el("span", { class: "c-sp"
 const iconBtn = (icon, label, onclick, k, cls = "") => el("button", { type: "button", class: `c-ib ${cls}`, "aria-label": label, title: label, onclick, "data-k": k, icon });
 // a demo creative of any size; it keeps its shape and scales down (never up) to the room it has, as the SDK pins a creative
 function pgBox([w, h], cls) {
-    return el("div", { class: `pg-box ${cls} ${w / h > 3 ? "wide" : h / w > 2 ? "tall" : "rect"}`, style: `width:${w}px;aspect-ratio:${w}/${h}`, role: "img", "aria-label": `Demo ad, ${w} by ${h}` },
-        el("span", { class: "c-adtag", text: "Demo ad" }), el("b", { text: "Your campaign here" }), w / h <= 3 && h >= 200 ? el("span", { class: "c-adtx", text: "A premium ad place." }) : null,
-        el("span", { class: "pg-sz", text: `${w} × ${h}` }));
+    return el("div", { class: `pg-box ${cls}`, style: `width:${w}px;aspect-ratio:${w}/${h};background-image:url(img/ad-${w}x${h}.webp)`, role: "img", title: `${w} × ${h}`, "aria-label": `Demo ad, ${w} by ${h}` });
 }
 // "Edit Ads" (ui.edit): every ad in the frame gets its size menu and Remove; a removed place leaves an "Add" button where it was
 function sizeSel(label, opts, value, onpick, k) {

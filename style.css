@@ -288,12 +288,6 @@ svg.spark :is(.s1,.s2){stroke:none}
 .c-go svg{width:20px;height:20px}
 .c-ad{padding:14px 0;text-align:center;border-bottom:1px solid var(--c-line)}
 .c-adl{margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
-.c-adbox{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:300px;max-width:100%;height:250px;margin:0 auto;padding:18px;text-align:left;color:#fff;
-  background:radial-gradient(circle at 85% 10%,#0b4f6c 0,transparent 55%),radial-gradient(circle at 10% 95%,#1e3a1e 0,transparent 45%),#0b1120}
-.c-adtag{padding:2px 9px;border-radius:999px;background:#0aa5c3;color:#0b1120;font:700 11px/1.5 Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.c-adbox b{margin-top:14px;font:700 25px/1.1 Outfit,sans-serif}
-.c-adtx{font-size:13.5px;line-height:1.45;color:#dbe4ee}
-.c-adbar{display:block;width:100%;height:5px;margin-top:auto;border-radius:3px;background:linear-gradient(90deg,#0aa5c3,#8acb46)}
 .c-adft{display:flex;justify-content:space-between;width:100%;font-size:12px;color:#aab6c6}
 .compact-row{display:flex;gap:16px;align-items:center}
 .compact-row .card{flex:1}
@@ -423,7 +417,6 @@ svg.spark :is(.s1,.s2){stroke:none}
 .toast{position:fixed;z-index:100;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 18px;border-radius:12px;background:var(--navy);color:#fff;font-size:14px;box-shadow:var(--sh)}
 
 /* ---------- the card in a dark theme ---------- */
-.cmp[data-cmp=dark] .c-adbox{box-shadow:0 0 0 1px rgb(255 255 255/.08)}
 .cmp[data-cmp=dark].card{box-shadow:none}
 
 /* ---------- sections ---------- */
@@ -457,11 +450,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .as-me{width:fit-content;margin:0 0 12px auto;padding:9px 15px;border-radius:16px 16px 4px 16px;background:var(--blue);color:#0b1220;font-size:14.5px}
 .as-a{margin:0 0 14px;font-size:15px;color:#202225}
 .as-l{margin:0 0 8px;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4e5c6f}
-.as-ad{display:flex;flex-direction:column;align-items:flex-start;gap:6px;aspect-ratio:300/250;padding:18px;border-radius:4px;color:#fff;background:radial-gradient(circle at 85% 10%,#0b4f6c 0,transparent 55%),radial-gradient(circle at 10% 95%,#1e3a1e 0,transparent 45%),#0b1120}
-.as-ad span{padding:2px 9px;border-radius:999px;background:var(--blue);color:#0b1120;font:700 11px/1.5 Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.as-ad b{margin-top:12px;font:700 24px/1.1 Outfit,sans-serif}
-.as-ad small{font-size:13px;color:#dbe4ee}
-.as-ad i{width:100%;height:5px;margin-top:auto;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+.as-ad{display:block;width:100%;height:auto;border-radius:4px}
 .steps{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:st}
 .steps li{position:relative;padding:26px 22px;border-radius:18px;border:1px solid var(--edge);background:rgb(var(--w)/.03);counter-increment:st}
 .steps li::before{content:counter(st);display:grid;place-items:center;width:40px;height:40px;margin-bottom:16px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#04101c;font:700 18px/1 Outfit,sans-serif}
@@ -517,14 +506,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 /* ---------- the full-screen view as an ad page: sticky top + bottom, rails, between answers, under "You might also like" ---------- */
 .pg-ad{position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 0}
 .pg-ad .c-adl{margin:0 0 6px}
-.pg-box{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:100%;padding:12px 14px;color:#fff;overflow:hidden;
-  background:radial-gradient(circle at 85% 10%,#0a4d63,transparent 60%),radial-gradient(circle at 10% 95%,#2a4d1c,transparent 55%),#0b1120}
-.pg-box b{font:700 20px/1.1 Outfit,sans-serif}
-.pg-sz{margin-top:auto;font-size:12px;color:#aab6c6}
-.pg-box.wide{flex-direction:row;align-items:center;gap:14px;padding:0 16px}
-.pg-box.wide b{font-size:18px}
-.pg-box.wide .pg-sz{margin:0 0 0 auto}
-.pg-box.tall b{margin-top:18px;font-size:22px}
+.pg-box{max-width:100%;background:#0b1120 center/cover no-repeat}
 .pg-m{display:none}
 .is-page>.pg-top,.is-page>.pg-bottom{flex:none;padding:6px 18px;background:var(--c-soft);border-bottom:1px solid var(--c-line)}
 .is-page>.pg-bottom{border-bottom:0;border-top:1px solid var(--c-line)}
@@ -541,7 +523,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .cv-thread>.pg-ad{border-bottom:0}
 /* narrower frames: no rails; phones: the phone sizes */
 @container ov (max-width:1040px){.pg-grid{grid-template-columns:minmax(0,930px)}.pg-rail{display:none}}
-@container ov (max-width:760px){.pg-d{display:none}.pg-m{display:flex}.pg-ad.no-m{display:none}.pg-box.wide{padding:0 10px}.pg-box.wide b{font-size:14px}}
+@container ov (max-width:760px){.pg-d{display:none}.pg-m{display:flex}.pg-ad.no-m{display:none}}
 .soon{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:rgb(10 165 195/.15);color:inherit;font-size:.85em;font-weight:600}
 .cta-l{justify-content:flex-start;margin-top:18px}
 /* in the answers column a 728 x 90 needs a wide frame: on tablets that place takes its 300 x 250 (an ad is never shrunk) */
@@ -552,7 +534,6 @@ svg.spark :is(.s1,.s2){stroke:none}
 .ad-m{display:none}
 @container view (max-width:500px){.ad-d{display:none}.ad-m{display:flex}}
 @container ov (max-width:500px){.ad-d{display:none}.ad-m{display:flex}}
-.pg-box .c-adtx{font-size:13px;line-height:1.4;color:#dbe4ee}
 /* the full page's rails take their size's width; no rails = one column */
 .pg-grid{grid-template-columns:var(--rw,160px) minmax(0,930px) var(--rw,160px)}
 .pg-grid.no-rails{grid-template-columns:minmax(0,930px)}
@@ -600,8 +581,8 @@ svg.spark :is(.s1,.s2){stroke:none}
 .hs-sp{margin-right:6px;color:var(--blue)}
 .hs-ask{display:flex;justify-content:space-between;margin:0;padding:9px 12px;border:1px solid var(--ln);border-radius:999px;color:#8a94a6;font-size:13px}
 .hs-ask span{color:var(--blue);font-weight:700}
-.hs-ad{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:74px;padding:10px 14px;border-radius:8px;background:linear-gradient(135deg,#0b3a52,#0b1120);color:#cfe9f1;font-size:12.5px;font-weight:600}
-.hs-ad i{align-self:flex-start;font-style:normal;padding:2px 8px;border-radius:999px;background:var(--blue);color:#04101c;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+.hs-ad small{display:block;margin:0 0 4px;text-align:center;font:11px/1.3 "Noto Sans",sans-serif;color:#4e5c6f}
+.hs-ad img{display:block;width:100%;height:auto;border-radius:6px}
 .hero-shot figcaption{grid-column:1/-1;padding:10px 18px;background:var(--deep);color:var(--tx2);font-size:13px;text-align:center}
 
 /* the marker over the card in the demo article */
@@ -884,6 +865,6 @@ svg.spark :is(.s1,.s2){stroke:none}
 .hp-talk{position:relative;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow:hidden}
 .hs-card .hp-me,.hs-card .hp-a{font-size:16px}
 /* the ad beside the answer, at its real size; on phones a slim one below it */
-.hs-card .hs-ad{grid-area:2/2/span 2/auto;align-self:start;box-sizing:border-box;width:300px;height:250px;margin:0;padding:18px}
+.hs-card .hs-ad{grid-area:2/2/span 2/auto;align-self:start;width:300px}
 .hero-shot figcaption{text-wrap:balance}
-@media (max-width:640px){.hs-view{height:660px}.hs-art{padding:16px 16px 0}.hs-art>b{font-size:19px}.hs-card{left:16px;right:16px;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:10px}.hs-card .hs-ad{grid-area:auto;width:100%;height:72px;padding:12px 14px}}
+@media (max-width:640px){.hs-view{height:660px}.hs-art{padding:16px 16px 0}.hs-art>b{font-size:19px}.hs-card{left:16px;right:16px;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:10px}.hs-card .hs-ad{grid-area:auto;width:100%}}
