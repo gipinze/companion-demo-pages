@@ -5,11 +5,11 @@
 <script>try { const theme = localStorage.getItem("neuwo-theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.neuwoTheme = theme; } catch {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuwo Companion</title>
-<meta name="description" content="Neuwo Companion is the AI answer engine that lives on your articles: readers ask, it answers from your own journalism with numbered sources, and the answer page carries your ads.">
+<meta name="description" content="More engagement on every article. Readers ask about the story, and the Neuwo Companion answers from your own content and invites them to explore your site.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Neuwo">
 <meta property="og:title" content="Neuwo Companion: the AI answer engine that lives on your articles">
-<meta property="og:description" content="Neuwo Companion is the AI answer engine that lives on your articles: readers ask, it answers from your own journalism with numbered sources, and the answer page carries your ads.">
+<meta property="og:description" content="More engagement on every article. Readers ask about the story, and the Neuwo Companion answers from your own content and invites them to explore your site.">
 <meta property="og:url" content="https://gipinze.github.io/companion-demo-pages/product/">
 <meta property="og:image" content="https://gipinze.github.io/companion-demo-pages/product/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#f7f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300A3C7'/%3E%3Cstop offset='1' stop-color='%2376BC21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M16 5l2.2 7.8L26 15l-7.8 2.2L16 25l-2.2-7.8L6 15l7.8-2.2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<meta name="claude:search" content="Product page for the Neuwo Companion, an AI answer card for news articles. Light and dark themes, nine blocks: a live demo, three benefits with a photo and a phone mockup, how it works, how publishers earn, features and widgets, a sample reader-intent dashboard, trust, getting started, and a FAQ.">
+<meta name="claude:search" content="Product page for the Neuwo Companion, an AI answer card for news articles. Light and dark themes: a live demo, three benefits with a photo and a phone mockup, how it works, how publishers earn, features and widgets, pricing, the rest of the plan, a sample reader-intent dashboard, getting started, and a FAQ.">
 <link rel="stylesheet" href="css/neuwo.css">
 <style>
 :root{--cp-glow:.16;--cp-max:1240px;--cp-line:color-mix(in srgb,var(--neuwo-color-text) 14%,transparent);--cp-soft:color-mix(in srgb,var(--neuwo-color-blue) 13%,transparent);--cp-gsoft:color-mix(in srgb,var(--neuwo-color-green) 13%,transparent);--cp-deep:light-dark(color-mix(in srgb,var(--neuwo-color-blue) 6%,var(--neuwo-color-body-bg)),oklch(13.5% 0.026 266.8));--cp-glass:color-mix(in srgb,var(--neuwo-color-surface-solid) 72%,transparent)}
@@ -80,7 +80,7 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cp-line);background:var(--cp-deep)}
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--cp-line)}
 .bar span{margin-left:10px;flex:1;font-size:var(--neuwo-font-size-xs);color:var(--neuwo-color-text-muted);background:var(--neuwo-color-body-bg);border-radius:var(--neuwo-radius-full);padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.page{background:#f7f5f0;color:#1d232c;padding:16px 22px 0;position:relative;height:700px;overflow:hidden}
+.page{background:#f7f5f0;color:#1d232c;padding:16px 22px 0;position:relative;height:860px;overflow:hidden}
 .page::after{content:"";position:absolute;inset:auto 0 0;height:40px;pointer-events:none;background:linear-gradient(transparent,#f7f5f0)}
 .page .art{font-family:Georgia,'Times New Roman',serif}
 .mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1d232c;padding-bottom:6px;margin-bottom:12px;gap:8px}
@@ -91,9 +91,12 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .art .lead{border-radius:4px;aspect-ratio:3.5/1;max-height:146px;object-position:50% 60%;margin-bottom:12px;object-fit:cover;width:100%;height:auto}
 .art p.t{font-size:.94rem;line-height:1.55;margin:14px 0 0;color:#2b313b}
 @media (max-width:560px){.page{padding-inline:16px}.art .hl{font-size:1.24rem}}
-/* a question opens the answer page: it grows out of the card, over the article */
-#full{position:absolute;z-index:1;inset:0;height:auto;border-radius:0;visibility:hidden;clip-path:inset(var(--ct,40%) var(--cr,22px) var(--cb,10%) var(--cl,22px) round 14px);transition:clip-path .5s var(--neuwo-easing-emphasis),visibility 0s .5s}
-#full.open{visibility:visible;clip-path:inset(0);transition-delay:0s}
+/* a question opens the answer in the card's own place: the panel starts at the card's top edge, so the headline and the photo stay in view */
+#full{position:absolute;z-index:1;top:var(--pt,50%);left:var(--pl,22px);right:var(--pl,22px);bottom:14px;height:auto;border:1px solid color-mix(in srgb,var(--neuwo-color-blue) 34%,white);border-radius:var(--neuwo-radius-lg);visibility:hidden;clip-path:inset(0 var(--cr,0px) var(--cb,10%) 0 round 14px);transition:clip-path .5s var(--neuwo-easing-emphasis),visibility 0s .5s}
+@media (max-width:560px){.page{height:850px}#full .srcs~.lab,#full .srcs~.qs{display:none}}
+.art .t,.art .beam{transition:opacity .35s}
+.page:has(#full.open) :is(.t,.beam){opacity:0}
+#full.open{visibility:visible;clip-path:inset(0 round 14px);transition-delay:0s}
 #full .cb{padding:16px 22px 4px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-left:auto;padding:0 12px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);background:transparent;color:var(--neuwo-color-text);font:500 .76rem var(--neuwo-font-text);cursor:pointer}
 .back:hover{border-color:var(--neuwo-color-blue)}
@@ -294,21 +297,17 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 @media (max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.tile,.tile.w3,.tile.w4{grid-column:auto}}
 
 .adv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.page2{width:100%;max-width:600px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-xl);background:var(--neuwo-color-surface-solid);overflow:hidden;font-size:.74rem;box-shadow:var(--neuwo-shadow-xl)}
-.page2 .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cp-line);font-family:var(--neuwo-font-heading);font-weight:600;color:var(--neuwo-color-heading)}
-.page2 .row{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:10px;padding:10px 14px}
-.page2 .mid{display:grid;gap:8px}
-.page2 .line{height:8px;border-radius:4px;background:var(--cp-line)}
-.page2 .you{font-size:.72rem;padding:4px 10px;animation:none;justify-self:end}
-.slot{position:relative;display:grid;place-items:center;border:1px dashed color-mix(in srgb,var(--neuwo-color-green) 60%,transparent);border-radius:6px;text-align:center;padding:14px 4px 4px;color:var(--neuwo-color-green-ink);font-weight:600;overflow:hidden;transition:border-color .3s}
-.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--neuwo-color-green) 22%,transparent),transparent);transform:translateX(-100%)}
-.slot.bid::after{animation:sweep .9s ease-in-out infinite}
-@keyframes sweep{to{transform:translateX(100%)}}
-.slot.won{border-style:solid;border-color:transparent;color:var(--neuwo-color-on-brand);background:linear-gradient(140deg,color-mix(in oklab,var(--neuwo-color-green-dark) 68%,black),color-mix(in oklab,var(--neuwo-color-blue-dark) 72%,black));animation:pop .4s both}
-.slot.won::after{display:none}
-.slot .tag{position:absolute;top:3px;left:6px;font-size:.62rem;font-weight:500}
+.page2{width:100%;max-width:600px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-xl);background:var(--neuwo-color-surface-solid);overflow:hidden;box-shadow:var(--neuwo-shadow-xl)}
+.page2 .hd{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--cp-line);font-family:var(--neuwo-font-heading);font-weight:600;color:var(--neuwo-color-heading)}
+.page2 .row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;padding:20px}
+.page2 .mid{display:grid;gap:14px;align-content:start}
+.page2 .you{animation:none;justify-self:end;font-size:.94rem;padding:9px 14px}
+.page2 p{margin:0;padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--neuwo-color-body-bg);color:var(--neuwo-color-text);line-height:1.5;font-size:.94rem}
+.page2 .nx{padding:11px 14px;border:1px solid var(--cp-line);border-radius:10px;color:var(--neuwo-color-text);font-size:.9rem}
+.adp{display:grid;place-content:center;justify-items:center;gap:2px;min-height:150px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--neuwo-color-text-muted) 15%,var(--neuwo-color-surface-solid));color:var(--neuwo-color-text);text-align:center;font-size:.84rem}
+.adp b{font-weight:600;color:var(--neuwo-color-heading);font-size:.9rem}
 @media (max-width:900px){.adv{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.page2 .row{grid-template-columns:minmax(0,1fr)}.page2 .row>.rail{display:none}}
+@media (max-width:520px){.page2 .row{grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:14px}.page2 .row>.adp{font-size:.76rem}.page2 .row>.adp b{font-size:.74rem}.adp{padding:6px}}
 .adv ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--neuwo-space-5)}
 .adv li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--neuwo-space-4)}
 .adv li p{color:var(--neuwo-color-text-muted);font-size:var(--neuwo-font-size-sm)}
@@ -430,7 +429,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 /* the wide hero: the words on top, the demo across the page */
 .top nav a{white-space:nowrap}
 @media (max-width:1240px){.top nav a{padding-inline:7px}.top .wrap{gap:14px}}
-@media (max-width:1080px){.top nav a:nth-child(n+5):nth-child(-n+7){display:none}}
+@media (max-width:1080px){.top nav a:nth-child(n+5):nth-child(-n+6){display:none}}
 .mnav,.side,.rail{display:none}
 .fb,.mid2{display:flex;flex-direction:column;flex:1;min-height:0}
 @media (min-width:981px){
@@ -440,7 +439,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   .hero .lede{max-width:74ch;text-wrap:balance}
   .hero .btns,.hero .trust{justify-content:center}
   .shot{width:100%}
-  .page{height:710px;padding:16px 36px 0}
+  .page{height:840px;padding:16px 36px 0}
   .mast{align-items:center}
   .mast b{font-size:1.3rem}
   .mnav{display:flex;gap:22px;font:500 .84rem var(--neuwo-font-text);color:#4b5361}.mnav i{font-style:normal}
@@ -459,24 +458,23 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   #demo .q{font-size:.9rem;min-height:44px}
   #demo .ct,#full .ct{font-size:1.05rem}
   #full .ct{padding:11px 24px}
-  .fb{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:32px;padding:10px 24px 0}
-  .mid2{width:100%;max-width:740px;margin-inline:auto}
+  .fb{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding:10px 24px 0}
   #full .cb{padding:8px 0 4px;gap:14px}
   #full .you,#full .ans{font-size:1rem}
-  #full .srcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  #full .src{grid-template-columns:auto minmax(0,1fr);align-items:start;padding:10px;border:1px solid var(--cp-line);border-radius:12px;font-size:.84rem}
-  #full .src img{grid-column:1/-1;grid-row:1;width:100%;height:84px;border-radius:8px}
+  #full .srcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #full .src{grid-template-columns:auto minmax(0,1fr);align-items:start;padding:10px;border:1px solid var(--cp-line);border-radius:12px;font-size:.8rem}
+  #full .src img{display:none}
   #full .src b{white-space:normal}
   #full .src span span{font-size:.74rem}
   #full .q{font-size:.92rem;min-height:44px}
   #full .ask{margin:12px 0 16px}
-  .strip{margin:4px 0 0}.strip .ad{width:min(100%,728px);height:90px}
+  .strip{display:none}
   .rail{display:grid;gap:3px;align-content:start;justify-items:center;opacity:0;transition:opacity .5s}
   .rail small{font-size:.66rem;color:var(--neuwo-color-text-muted)}
-  .rail .ad{width:160px;max-width:none;height:600px;aspect-ratio:auto}
+  .rail .ad{width:300px;height:250px}
   #full.ads .rail{opacity:1}
 }
-@media (min-width:981px) and (max-width:1180px){.fb{grid-template-columns:minmax(0,1fr) 160px}.rail:first-child{display:none}.art .hl{font-size:1.8rem}}
+@media (min-width:981px) and (max-width:1180px){.page{height:900px}.fb{grid-template-columns:minmax(0,1fr) 250px;gap:20px;padding-inline:18px}.rail .ad{width:250px}.art .hl{font-size:1.8rem}#full .src{font-size:.78rem}}
 
 /* pricing, a draft */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
@@ -546,7 +544,6 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <a href="#pricing">Pricing</a>
       <a href="#features">Features</a>
       <a href="#analytics">Dashboard</a>
-      <a href="#trust">Trust</a>
       <a href="#faq">FAQ</a>
       <a href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
     </nav>
@@ -561,7 +558,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   <div class="wrap">
     <div class="copy">
       <h1>The AI answer engine that lives on <span class="grad">your articles</span></h1>
-      <p class="lede">Readers ask. The Companion answers from your own journalism, with every source numbered and one tap away. They stay longer, read more, and the answer page carries your ads.</p>
+      <p class="lede">More engagement on every article. Readers ask about the story, and the Companion answers from your own content and invites them to explore your site.</p>
       <div class="btns">
         <neuwo-button variant="solid" size="lg" href="#contact">Book a demo</neuwo-button>
         <a class="mdemo" href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
@@ -569,7 +566,9 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <div class="trust">
         <span><i data-lucide="badge-check"></i>Grounded in your text</span>
         <span><i data-lucide="languages"></i>All languages</span>
-        <span><i data-lucide="shield-check"></i>No reader profile</span>
+        <span><i data-lucide="eye-off"></i>No reader profile</span>
+        <span><i data-lucide="shield-check"></i>EU data</span>
+        <span><i data-lucide="brain"></i>Not used for training</span>
       </div>
     </div>
 
@@ -586,13 +585,14 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
             <div class="beam"><div class="card" id="demo"></div></div>
             <p class="t">Line 4 is running again, a month ahead of plan, after eleven months in which crews rebuilt the track one short stretch at a time, mostly at night.</p>
             <p class="t">Trams now come every six minutes at peak hours, and every stop shows the next three arrivals.</p>
+            <p class="t">The council says the work came in about eight per cent under budget. The first tram left Harbour Square at 5.40 with every seat taken.</p>
+            <p class="t">Line 2 could be next. The council votes on its extension in the new year.</p>
             </div>
             <div class="side" aria-hidden="true">
               <p>Most read</p>
               <div><img src="img/level-platform.webp" alt=""><b>The new timetable, stop by stop</b></div>
               <div><img src="img/th-green-track.webp" alt=""><b>Why the city chose grass tracks</b></div>
               <div><img src="img/th-roadworks.webp" alt=""><b>Night shifts on the track, stretch by stretch</b></div>
-              <div><img src="img/th-blue-tram.webp" alt=""><b>The new cables that go down in a day</b></div>
             </div>
           </div>
           <div class="card" id="full" inert></div>
@@ -660,21 +660,17 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 
 <section class="band" id="earn">
   <div class="wrap adv">
-    <div class="page2" aria-label="The answer page with its ad places filling one by one">
-      <div class="hd"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--neuwo-color-blue)" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path fill="var(--neuwo-color-green)" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Companion</div>
-      <div style="padding:10px 14px 0"><div class="slot" style="height:42px" data-ad="Marlowe Bay Transit"><span class="tag">Top band</span>728 × 90</div></div>
+    <div class="page2" role="img" aria-label="An answer card with two ad places: one in the thread, under the answer, and one in the rail beside it.">
+      <div class="hd"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--neuwo-color-blue)" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path fill="var(--neuwo-color-green)" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Neuwo Companion</div>
       <div class="row">
-        <div class="slot rail" style="min-height:230px" data-ad="Harbour Bikes"><span class="tag">Rail</span>160 × 600</div>
         <div class="mid">
           <div class="you">Where can I buy a monthly pass?</div>
-          <div class="line" style="width:92%"></div><div class="line" style="width:80%"></div><div class="line" style="width:60%"></div>
-          <div class="slot" style="aspect-ratio:300/250;max-width:180px;justify-self:center;width:100%" data-ad="City Card"><span class="tag">In the thread</span>300 × 250</div>
-          <div class="line" style="width:86%"></div><div class="line" style="width:70%"></div>
-          <div class="slot" style="height:48px" data-ad="Bay Theatre"><span class="tag">Under related stories</span>320 × 50</div>
+          <p>At any ticket machine on the line, or in the city's transport app.</p>
+          <div class="adp"><b>Advertisement</b><span>In the thread</span></div>
+          <div class="nx">Which stops have a ticket machine?</div>
         </div>
-        <div class="slot rail" style="min-height:230px" data-ad="Old Town Café"><span class="tag">Rail</span>160 × 600</div>
+        <div class="adp"><b>Advertisement</b><span>In the rail</span></div>
       </div>
-      <div style="padding:0 14px 12px"><div class="slot" style="height:40px" data-ad="Ferry Pass"><span class="tag">Bottom band</span>320 × 50</div></div>
     </div>
     <div class="earnt">
       <div class="head" style="margin:0">
@@ -683,7 +679,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       </div>
       <ul>
         <li><span class="tico g"><i data-lucide="badge-check"></i></span><div><b>Free to add</b><p>No fee to put the Companion on your site.</p></div></li>
-        <li><span class="tico"><i data-lucide="wallet-cards"></i></span><div><b>A revenue share on every answer page</b><p>You earn a share from every ad place in the picture.</p></div></li>
+        <li><span class="tico"><i data-lucide="wallet-cards"></i></span><div><b>A revenue share on every answer page</b><p>You earn a share from both ad places in the picture.</p></div></li>
         <li><span class="tico g"><i data-lucide="trending-up"></i></span><div><b>Contextual signals that raise the CPM</b><p>Neuwo's AI tags each story and question with its topic and brand safety, so buyers know what they bid on.</p></div></li>
       </ul>
     </div>
@@ -832,21 +828,6 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   </div>
 </section>
 
-<section class="band" id="trust">
-  <div class="wrap">
-    <div class="head c">
-      <h2>Your journalism stays yours</h2>
-      <p class="lede">The Companion works for your site, with your stories, under your rules.</p>
-    </div>
-    <div class="tcards">
-      <div><span class="tico"><i data-lucide="library"></i></span><h3>Only your stories</h3><p>No outside library and no other publishers. Every source is one of your articles, and you can take any story out.</p></div>
-      <div><span class="tico g"><i data-lucide="eye-off"></i></span><h3>No reader profile</h3><p>Ads get the page's topic and the ad's place. Never the question, the answer or the reader.</p></div>
-      <div><span class="tico"><i data-lucide="shield-check"></i></span><h3>EU data and GDPR</h3><p>Data stays in the EU, and the Companion is GDPR by design.</p></div>
-      <div><span class="tico g"><i data-lucide="brain"></i></span><h3>Not used for training</h3><p>Your articles are not used to train AI models.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="band tint" id="setup">
   <div class="wrap">
     <div class="head c"><h2>Live in minutes</h2></div>
@@ -945,13 +926,19 @@ const nextQs = (x, n = 2) => `<div class="lab"><i data-lucide="corner-down-right
 const demo = $('#demo'), full = $('#full'), art = $('#art');
 let pick = 0, playing = !RM, run = 0, cycleT0 = performance.now();
 const CYCLE = 12000;
-/* the card under the photo never changes; a tapped question opens the answer page over the article */
+/* a tapped question opens the answer in the card's place, under the photo */
 demo.innerHTML = card(SUM + `<div class="lab"><i data-lucide="sparkles"></i>Questions about this story</div>` + qBtns(QA.map(y => y.q)), 'EN');
 const STRIP = '<div class="strip"><small>Advertisement</small><div class="ad">Marlowe Bay Transit</div></div>';
 const rail = n => `<div class="rail"><small>Advertisement</small><div class="ad">${n}</div></div>`;
-const page = (body, ad) => `<div class="ct">${MARK}Neuwo Companion<button class="back" type="button"><i data-lucide="x"></i><span>Back to the story</span></button></div><div class="fb">${rail('Harbour Bikes')}<div class="mid2"><div class="cb">${body}</div>${ad ? STRIP : ''}${askBar()}</div>${rail('City Card')}</div>`;
+const page = (body, ad) => `<div class="ct">${MARK}Neuwo Companion<button class="back" type="button"><i data-lucide="x"></i><span>Close</span></button></div><div class="fb"><div class="mid2"><div class="cb">${body}</div>${ad ? STRIP : ''}${askBar()}</div>${rail('Marlowe Bay Transit')}</div>`;
+function place() {
+  const b = demo.parentElement.getBoundingClientRect(), p = $('.page').getBoundingClientRect(), set = (k, v) => full.style.setProperty(k, Math.max(0, v) + 'px');
+  set('--pt', b.top - p.top); set('--pl', b.left - p.left);
+  const o = full.getBoundingClientRect(); set('--cb', o.bottom - b.bottom); set('--cr', o.right - b.right);
+}
+new ResizeObserver(place).observe($('.page'));
 function openFull(on) {
-  if (on) { const b = demo.getBoundingClientRect(), o = full.getBoundingClientRect(); full.style.setProperty('--ct', Math.max(0, b.top - o.top) + 'px'); full.style.setProperty('--cb', Math.max(0, o.bottom - b.bottom) + 'px'); full.style.setProperty('--cl', Math.max(0, b.left - o.left) + 'px'); full.style.setProperty('--cr', Math.max(0, o.right - b.right) + 'px'); }
+  if (on) place();
   full.classList.toggle('open', on); full.inert = !on; art.inert = on;
 }
 function drawStatic() {
@@ -1162,24 +1149,6 @@ if (!RM) setInterval(() => {
   $('#hello').textContent = LANGS[li][1];
 }, 1800);
 $('#wave').innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="animation-delay:${((i * 0.07) % 1.1).toFixed(2)}s;--h:${((30 + ((i * 37) % 60)) / 100).toFixed(2)}"></i>`).join('');
-
-/* ad page: slots go to auction and fill, one by one, then start again */
-const slots = [...document.querySelectorAll('.page2 .slot')];
-const label = new Map(slots.map(s => [s, s.innerHTML]));
-async function auctions() {
-  for (;;) {
-    slots.forEach(s => { s.classList.remove('bid', 'won'); s.innerHTML = label.get(s); });
-    await sleep(900);
-    for (const s of slots) {
-      s.classList.add('bid'); await sleep(700);
-      s.classList.remove('bid'); s.classList.add('won');
-      s.innerHTML = `${label.get(s).match(/<span class="tag">.*?<\/span>/)[0]}${s.dataset.ad}`;
-      await sleep(350);
-    }
-    await sleep(3200);
-  }
-}
-if (!RM) new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); auctions(); } }, { threshold: .25 }).observe($('.page2'));
 
 /* FAQ */
 const FAQ = [
