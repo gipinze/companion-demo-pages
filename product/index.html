@@ -430,7 +430,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 /* the wide hero: the words on top, the demo across the page */
 .top nav a{white-space:nowrap}
 @media (max-width:1240px){.top nav a{padding-inline:7px}.top .wrap{gap:14px}}
-@media (max-width:1080px){.top nav a:nth-child(n+4):nth-child(-n+6){display:none}}
+@media (max-width:1080px){.top nav a:nth-child(n+5):nth-child(-n+7){display:none}}
 .mnav,.side,.rail{display:none}
 .fb,.mid2{display:flex;flex-direction:column;flex:1;min-height:0}
 @media (min-width:981px){
@@ -478,6 +478,37 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 }
 @media (min-width:981px) and (max-width:1180px){.fb{grid-template-columns:minmax(0,1fr) 160px}.rail:first-child{display:none}.art .hl{font-size:1.8rem}}
 
+/* pricing, a draft */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.8vw,36px);border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);background:var(--neuwo-color-surface-solid)}
+.plan.main{border:2px solid var(--neuwo-color-blue)}
+.plan h3{font-size:var(--neuwo-font-size-xl)}
+.plan .pr{font:700 2.4rem/1.1 var(--neuwo-font-heading);color:var(--neuwo-color-heading);letter-spacing:-.02em}
+.plan .pr small{display:block;margin-top:6px;font:400 1rem/1.5 var(--neuwo-font-text);letter-spacing:0;color:var(--neuwo-color-text-muted)}
+.plan ul{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--cp-line);display:grid;gap:10px}
+.plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.plan li svg{width:18px;height:18px;margin-top:3px;flex:none;color:var(--neuwo-color-green-ink)}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+/* what comes next, with how far each part is */
+.st{display:inline-block;width:max-content;margin-bottom:8px;padding:3px 10px;border-radius:var(--neuwo-radius-full);font:600 .74rem/1.5 var(--neuwo-font-text);letter-spacing:0;background:color-mix(in srgb,var(--neuwo-color-green) 18%,transparent);color:var(--neuwo-color-green-ink)}
+.st.plan-s{background:color-mix(in srgb,var(--neuwo-color-blue) 16%,transparent);color:var(--neuwo-color-blue-ink)}
+.plan .pr .st{display:table;margin:4px 0 6px}
+#bento2 .q{font-size:.9rem}#bento2 .q small{display:block;font-size:.7rem;color:var(--neuwo-color-text-muted)}
+#bento2 .ask{margin:0 0 4px;width:100%;max-width:none}#bento2 .ask .typed{flex:1;max-width:none;padding:0;background:none;border:0}
+#bento2 p a{color:var(--neuwo-color-blue-ink)}
+.reps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reps li{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--cp-line);border-radius:12px;background:var(--neuwo-color-body-bg);font-size:.92rem;color:var(--neuwo-color-heading)}
+.reps svg{width:18px;height:18px;flex:none;color:var(--neuwo-color-blue-ink)}
+.vid{position:relative;border-radius:12px;overflow:hidden}.vid img{display:block;width:100%;height:130px;object-fit:cover}
+.vid .pb{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgb(1 10 24/.78);color:#fff}.vid .pb svg{width:20px;height:20px}
+.vid small{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:5px;background:rgb(1 10 24/.82);color:#fff;font-size:.74rem}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sides div,.deal{display:grid;gap:6px;align-content:start;padding:14px;border:1px solid var(--cp-line);border-radius:12px;background:var(--neuwo-color-body-bg);font-size:.88rem;color:var(--neuwo-color-text)}
+.sides b,.deal b{color:var(--neuwo-color-heading);font-size:.95rem;line-height:1.3}
+.deal small{font-size:.74rem;color:var(--neuwo-color-text-muted)}
+.slots,.modes{display:flex;flex-wrap:wrap;gap:6px}
+.slots span,.modes span{padding:5px 12px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);background:var(--neuwo-color-surface-solid);color:var(--neuwo-color-text);font-size:.84rem}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -491,6 +522,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
     <nav aria-label="Page sections" id="nav">
       <a href="#tour">How it works</a>
       <a href="#earn">How you earn</a>
+      <a href="#pricing">Pricing</a>
       <a href="#features">Features</a>
       <a href="#analytics">Dashboard</a>
       <a href="#trust">Trust</a>
@@ -637,7 +669,21 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   </div>
 </section>
 
-<section class="band tint" id="features">
+<section class="band tint" id="pricing">
+  <div class="wrap">
+    <div class="head c">
+      <h2>Pricing</h2>
+      <p class="lede">Let the ads pay for it, or pay for it yourself and keep the page free of ads.</p>
+    </div>
+    <div class="plans">
+      <div class="plan main"><h3>With ads</h3><div class="pr">Free<small>You earn a share of the ad revenue</small></div><ul><li><i data-lucide="check"></i>Every view and every widget</li><li><i data-lucide="check"></i>Answers from your own stories, with sources</li><li><i data-lucide="check"></i>Reader questions in your dashboard</li><li><i data-lucide="check"></i>Ad places on the card and the answer page</li></ul></div>
+      <div class="plan"><h3>Without ads</h3><div class="pr">Monthly<small><span class="st plan-s">Amount to be decided</span> Priced by the number of AI answers</small></div><ul><li><i data-lucide="check"></i>Every view and every widget</li><li><i data-lucide="check"></i>Answers from your own stories, with sources</li><li><i data-lucide="check"></i>Reader questions in your dashboard</li><li><i data-lucide="check"></i>No ads anywhere in the Companion</li></ul></div>
+      <div class="plan"><h3>Publisher group</h3><div class="pr">Custom<small>Pricing by agreement</small></div><ul><li><i data-lucide="check"></i>Several sites under one agreement</li><li><i data-lucide="check"></i>With ads, without ads, or a mix by site</li><li><i data-lucide="check"></i>Set-up together with your team</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
   <div class="wrap">
     <div class="head c">
       <h2>Everything readers expect from an assistant</h2>
@@ -697,6 +743,49 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <div class="wg">
         <div class="wlist" role="tablist" aria-label="Companion widgets" id="wlist"></div>
         <div class="wstage"><div class="beam"><div class="card" id="wcard" role="tabpanel"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="more">
+  <div class="wrap">
+    <div class="head c">
+      <h2>What comes next</h2>
+      <p class="lede">The rest of the plan, and how far each part is.</p>
+    </div>
+    <div class="bento" id="bento2">
+      <div class="tile w3">
+        <div class="pic"><div class="qs"><div class="ask"><span class="typed">Ask the Courier anything…</span><b aria-hidden="true"><i data-lucide="send-horizontal"></i></b></div><div class="q"><span><small>Trending</small>Is the Line 2 extension approved?</span><i data-lucide="arrow-right"></i></div><div class="q"><span><small>Trending</small>When does the ferry timetable change?</span><i data-lucide="arrow-right"></i></div><div class="q"><span><small>For you</small>Who plays at the winter concert?</span><i data-lucide="arrow-right"></i></div></div></div>
+        <div><span class="st">Built, not live yet</span><h3>Ask the whole site</h3><p>A box for the home page or a section, with the questions readers ask most today. "For you" follows the topics they read, only with consent.</p></div>
+      </div>
+      <div class="tile w3">
+        <div class="pic"><ul class="reps"><li><i data-lucide="layout-grid"></i>Overview</li><li><i data-lucide="mouse-pointer-click"></i>Engagement</li><li><i data-lucide="message-circle-question"></i>What readers ask</li><li><i data-lucide="badge-check"></i>Answer quality</li><li><i data-lucide="badge-dollar-sign"></i>Revenue</li><li><i data-lucide="trending-up"></i>Pilot results</li></ul></div>
+        <div><span class="st">Built, not live yet</span><h3>Six report pages</h3><p>Filter by date, site, section, topic and device, and download every table.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic"><div class="vid"><img src="img/level-platform.webp" alt=""><span class="pb"><i data-lucide="play"></i></span><small>1:12</small></div></div>
+        <div><span class="st">Built, not live yet</span><h3>Video in the answer</h3><p>Your own video plays under the answer when the reader taps it, with room for a video ad.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic"><div class="sides"><div><b>For the extension</b><span>Shorter trips for students</span></div><div><b>Against</b><span>Two years of roadworks</span></div></div></div>
+        <div><span class="st">Built, not live yet</span><h3>Viewpoints</h3><p>On disputed questions, the sides from your own opinion pieces, each with its source.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic"><div class="deal"><small>Offer · Harbour Bikes</small><b>Day rental</b><span>€12</span></div></div>
+        <div><span class="st">Built, not live yet</span><h3>Partner offers</h3><p>One labelled offer that fits the question. None on sensitive topics.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic"><div class="deal"><small>Sponsored · Bayside Events</small><b>Ice rink slots</b><div class="slots"><span>14:00</span><span>16:00</span><span>18:00</span></div></div></div>
+        <div><span class="st">Built, not live yet</span><h3>Sponsored helper</h3><p>An advertiser answers with something useful: times, prices or places.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic"><div class="modes"><span>Under the photo</span><span>In the text</span><span>Window</span><span>Corner button</span><span>Side panel</span><span>Compact</span><span>Photo + button</span></div></div>
+        <div><span class="st">Built, not live yet</span><h3>Seven views</h3><p>Each one can open the full answer page. <a href="https://gipinze.github.io/companion-demo-pages/#modes">Try them in the live demo</a>.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic"><div class="deal"><small>Deal by topic</small><b>Readers asking about travel</b><span>This week</span></div></div>
+        <div><span class="st plan-s">Planned</span><h3>Deals by question topic</h3><p>Buyers book the answer pages on one topic, across several publishers.</p></div>
       </div>
     </div>
   </div>
@@ -1063,7 +1152,7 @@ const FAQ = [
   ['Does it slow the article down?', 'The card is drawn by the Neuwo SDK, which loads after your page, and its questions go to Neuwo\'s answer service, not to your servers.'],
   ['What do advertisers learn?', 'The topic of the page (IAB content ids) and where the slot sits. Questions, answers and anything about the reader stay out of the bid request.'],
   ['What about our archive and paywall?', 'You decide which stories the site index covers and for how long, and that is written into the agreement. Answers only link to your own domains.'],
-  ['What does it cost?', 'Nothing to add. You earn a revenue share on the ads on the answer pages, reported per placement in your dashboard.'],
+  ['What does it cost?', 'Nothing to add. You earn a revenue share on the ads on the answer pages, reported per placement in your dashboard. If you want no ads, there is a paid monthly plan.'],
   ['Where is the data kept?', 'In the EU. The Companion is GDPR by design and keeps no reader profile.'],
   ['Which languages does it speak?', 'All of them. The Companion is AI-powered: it reads the language of the page and answers in it, whichever language that is.'],
   ['How do we start?', 'Book a demo. We set the card up on one of your article templates, you try it on your own stories, and turn on more parts when you are ready.']
