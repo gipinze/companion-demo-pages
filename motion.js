@@ -41,20 +41,21 @@ const TALKS = [
 ];
 scene("hero-play", async nap => {
     const r = document.getElementById("hero-play"), g = q => r.querySelector(q);
-    const me = g(".hp-me"), ans = g(".hp-a"), txt = g(".hp-a span"), src = g(".hp-src"), dots = g(".hp-dots"), box = g(".hp-ask"), type = g(".hp-type"), ad = g(".hs-ad"), lang = g(".hp-lang"), talk = g(".hp-talk");
+    const me = g(".hp-me"), ans = g(".hp-a"), txt = g(".hp-a span"), src = g(".hp-src"), dots = g(".hp-dots"), ad = g(".hs-ad"), lang = g(".hp-lang"), talk = g(".hp-talk"), q = g(".hp-q"), rest = g(".hs-rest"), page = g(".hs-card"), asks = $$(".hp-type", r);
     const show = (n, on) => n.classList.toggle("in", on);
     for (let i = 0; ; i = (i + 1) % TALKS.length) {
         const t = TALKS[i];
-        [me, ans, src, dots, ad].forEach(n => show(n, false)); box.classList.remove("typing", "sent");
-        await nap(350);
-        talk.lang = box.lang = t.lang; lang.textContent = t.name; type.textContent = t.ask; me.textContent = t.q; txt.textContent = t.a; src.textContent = t.src;
-        await nap(900);
-        box.classList.add("typing"); type.textContent = "";
-        for (const c of t.q) { type.textContent += c; await nap(t.lang === "ja" ? 95 : 42); }
-        await nap(350);
-        box.classList.add("sent"); await nap(160);
-        type.textContent = t.ask; box.classList.remove("typing", "sent"); show(me, true);
-        await nap(450); show(dots, true); await nap(850); show(dots, false);
+        // at rest: the card under the photo, in the reader's language
+        page.classList.remove("open"); await nap(500);
+        [me, ans, src, dots, ad].forEach(n => show(n, false));
+        talk.lang = q.lang = t.lang; lang.textContent = t.name; asks.forEach(n => { n.lang = t.lang; n.textContent = t.ask; });
+        q.firstElementChild.textContent = me.textContent = t.q; txt.textContent = t.a; src.textContent = t.src;
+        await nap(2100);
+        q.classList.add("tap"); await nap(650); q.classList.remove("tap");
+        // the answer grows out of the card and covers the article
+        page.style.setProperty("--ct", rest.offsetTop + "px"); page.style.setProperty("--cb", Math.max(0, page.offsetHeight - rest.offsetTop - rest.offsetHeight) + "px");
+        page.classList.add("open"); show(me, true);
+        await nap(600); show(dots, true); await nap(900); show(dots, false);
         show(ans, true); await nap(500); show(src, true);
         await nap(350); show(ad, true);
         await nap(3600);
