@@ -92,7 +92,7 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .art p.t{font-size:.94rem;line-height:1.55;margin:14px 0 0;color:#2b313b}
 @media (max-width:560px){.page{padding-inline:16px}.art .hl{font-size:1.24rem}}
 /* a question opens the answer page: it grows out of the card, over the article */
-#full{position:absolute;z-index:1;inset:0;height:auto;border-radius:0;visibility:hidden;clip-path:inset(var(--ct,40%) 22px var(--cb,10%) 22px round 14px);transition:clip-path .5s var(--neuwo-easing-emphasis),visibility 0s .5s}
+#full{position:absolute;z-index:1;inset:0;height:auto;border-radius:0;visibility:hidden;clip-path:inset(var(--ct,40%) var(--cr,22px) var(--cb,10%) var(--cl,22px) round 14px);transition:clip-path .5s var(--neuwo-easing-emphasis),visibility 0s .5s}
 #full.open{visibility:visible;clip-path:inset(0);transition-delay:0s}
 #full .cb{padding:16px 22px 4px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-left:auto;padding:0 12px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);background:transparent;color:var(--neuwo-color-text);font:500 .76rem var(--neuwo-font-text);cursor:pointer}
@@ -426,6 +426,58 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cp-soft);color:var(--neuwo-color-blue-ink);font:700 1.2rem var(--neuwo-font-heading)}
 @media (max-width:900px){.scene{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.ph1{padding:0}.phone{position:relative;left:0;width:236px;margin:-56px auto 0}}
+
+/* the wide hero: the words on top, the demo across the page */
+.top nav a{white-space:nowrap}
+@media (max-width:1240px){.top nav a{padding-inline:7px}.top .wrap{gap:14px}}
+@media (max-width:1080px){.top nav a:nth-child(n+4):nth-child(-n+6){display:none}}
+.mnav,.side,.rail{display:none}
+.fb,.mid2{display:flex;flex-direction:column;flex:1;min-height:0}
+@media (min-width:981px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:32px 64px}
+  .hero .copy{justify-items:center;text-align:center;gap:14px}
+  .hero h1{max-width:17em;font-size:clamp(2.6rem,4.3vw,3.7rem);text-wrap:balance}
+  .hero .lede{max-width:74ch;text-wrap:balance}
+  .hero .btns,.hero .trust{justify-content:center}
+  .shot{width:100%}
+  .page{height:710px;padding:16px 36px 0}
+  .mast{align-items:center}
+  .mast b{font-size:1.3rem}
+  .mnav{display:flex;gap:22px;font:500 .84rem var(--neuwo-font-text);color:#4b5361}.mnav i{font-style:normal}
+  .art{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:40px;align-items:start}
+  .art .mast{grid-column:1/-1}
+  .art .hl{font-size:2.1rem;margin:4px 0 12px}
+  .art .lead{aspect-ratio:auto;height:180px;max-height:none}
+  .art p.t{font-size:1rem}
+  .side{display:grid;gap:14px}
+  .side p{margin:0;padding-bottom:6px;border-bottom:1px solid #cfcabf;font:600 .84rem var(--neuwo-font-text);color:#1d232c}
+  .side div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+  .side img{width:84px;height:62px;object-fit:cover;border-radius:4px}
+  .side b{font:700 .9rem/1.3 Georgia,'Times New Roman',serif}
+  #demo .sum{font-size:.95rem}
+  #demo .qs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #demo .q{font-size:.9rem;min-height:44px}
+  #demo .ct,#full .ct{font-size:1.05rem}
+  #full .ct{padding:11px 24px}
+  .fb{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:32px;padding:10px 24px 0}
+  .mid2{width:100%;max-width:740px;margin-inline:auto}
+  #full .cb{padding:8px 0 4px;gap:14px}
+  #full .you,#full .ans{font-size:1rem}
+  #full .srcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #full .src{grid-template-columns:auto minmax(0,1fr);align-items:start;padding:10px;border:1px solid var(--cp-line);border-radius:12px;font-size:.84rem}
+  #full .src img{grid-column:1/-1;grid-row:1;width:100%;height:84px;border-radius:8px}
+  #full .src b{white-space:normal}
+  #full .src span span{font-size:.74rem}
+  #full .q{font-size:.92rem;min-height:44px}
+  #full .ask{margin:12px 0 16px}
+  .strip{margin:4px 0 0}.strip .ad{width:min(100%,728px);height:90px}
+  .rail{display:grid;gap:3px;align-content:start;justify-items:center;opacity:0;transition:opacity .5s}
+  .rail small{font-size:.66rem;color:var(--neuwo-color-text-muted)}
+  .rail .ad{width:160px;max-width:none;height:600px;aspect-ratio:auto}
+  #full.ads .rail{opacity:1}
+}
+@media (min-width:981px) and (max-width:1180px){.fb{grid-template-columns:minmax(0,1fr) 160px}.rail:first-child{display:none}.art .hl{font-size:1.8rem}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -473,13 +525,22 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
         <div class="bar"><i></i><i></i><i></i><span>marlowebaycourier.example/transport/line-4-reopens</span></div>
         <div class="page">
           <div class="art" id="art">
-            <div class="mast"><b>Marlowe Bay Courier</b></div>
+            <div class="mast"><b>Marlowe Bay Courier</b><span class="mnav" aria-hidden="true"><i>City</i><i>Culture</i><i>Sport</i><i>Weather</i></span></div>
+            <div class="main">
             <div class="kick">City · 15 Dec</div>
             <p class="hl">Tram Line 4 reopens early and under budget</p>
-            <img class="lead" src="img/lead-waving-at-tram.webp" srcset="img/lead-waving-at-tram-480.webp 480w, img/lead-waving-at-tram-640.webp 640w, img/lead-waving-at-tram.webp 800w" sizes="(max-width: 700px) calc(100vw - 76px), 560px" width="800" height="600" alt="A woman waves at an arriving tram on a city square">
+            <img class="lead" src="img/lead-waving-at-tram.webp" srcset="img/lead-waving-at-tram-480.webp 480w, img/lead-waving-at-tram-640.webp 640w, img/lead-waving-at-tram.webp 800w" sizes="(max-width: 700px) calc(100vw - 76px), 800px" width="800" height="600" alt="A woman waves at an arriving tram on a city square">
             <div class="beam"><div class="card" id="demo"></div></div>
             <p class="t">Line 4 is running again, a month ahead of plan, after eleven months in which crews rebuilt the track one short stretch at a time, mostly at night.</p>
             <p class="t">Trams now come every six minutes at peak hours, and every stop shows the next three arrivals.</p>
+            </div>
+            <div class="side" aria-hidden="true">
+              <p>Most read</p>
+              <div><img src="img/level-platform.webp" alt=""><b>The new timetable, stop by stop</b></div>
+              <div><img src="img/th-green-track.webp" alt=""><b>Why the city chose grass tracks</b></div>
+              <div><img src="img/th-roadworks.webp" alt=""><b>Night shifts on the track, stretch by stretch</b></div>
+              <div><img src="img/th-blue-tram.webp" alt=""><b>The new cables that go down in a day</b></div>
+            </div>
           </div>
           <div class="card" id="full" inert></div>
         </div>
@@ -762,15 +823,16 @@ const CYCLE = 12000;
 /* the card under the photo never changes; a tapped question opens the answer page over the article */
 demo.innerHTML = card(SUM + `<div class="lab"><i data-lucide="sparkles"></i>Questions about this story</div>` + qBtns(QA.map(y => y.q)), 'EN');
 const STRIP = '<div class="strip"><small>Advertisement</small><div class="ad">Marlowe Bay Transit</div></div>';
-const page = (body, ad) => `<div class="ct">${MARK}Neuwo Companion<button class="back" type="button"><i data-lucide="x"></i><span>Back to the story</span></button></div><div class="cb">${body}</div>${ad ? STRIP : ''}${askBar()}`;
+const rail = n => `<div class="rail"><small>Advertisement</small><div class="ad">${n}</div></div>`;
+const page = (body, ad) => `<div class="ct">${MARK}Neuwo Companion<button class="back" type="button"><i data-lucide="x"></i><span>Back to the story</span></button></div><div class="fb">${rail('Harbour Bikes')}<div class="mid2"><div class="cb">${body}</div>${ad ? STRIP : ''}${askBar()}</div>${rail('City Card')}</div>`;
 function openFull(on) {
-  if (on) { const b = demo.getBoundingClientRect(), o = full.getBoundingClientRect(); full.style.setProperty('--ct', Math.max(0, b.top - o.top) + 'px'); full.style.setProperty('--cb', Math.max(0, o.bottom - b.bottom) + 'px'); }
+  if (on) { const b = demo.getBoundingClientRect(), o = full.getBoundingClientRect(); full.style.setProperty('--ct', Math.max(0, b.top - o.top) + 'px'); full.style.setProperty('--cb', Math.max(0, o.bottom - b.bottom) + 'px'); full.style.setProperty('--cl', Math.max(0, b.left - o.left) + 'px'); full.style.setProperty('--cr', Math.max(0, o.right - b.right) + 'px'); }
   full.classList.toggle('open', on); full.inert = !on; art.inert = on;
 }
 function drawStatic() {
   const x = QA[pick];
   full.innerHTML = page(`<div class="you">${x.q}</div><p class="ans">${finalAnswer(x)}</p>${srcList(x.srcs)}${nextQs(x, 1)}`, true);
-  icons();
+  full.classList.add('ads'); icons();
 }
 async function playOne(i, tapped) {
   const my = ++run;
@@ -784,6 +846,7 @@ async function playOne(i, tapped) {
     btn.classList.add('tap');
     await sleep(700); if (my !== run) return;
   }
+  full.classList.remove('ads');
   full.innerHTML = page(`<div class="you">${x.q}</div><div class="lab shim">Reading the site's stories…</div>`);
   icons(); openFull(true); btn.classList.remove('tap');
   await sleep(1300); if (my !== run) return;
@@ -799,6 +862,7 @@ async function playOne(i, tapped) {
   await sleep(500); if (my !== run) return;
   full.querySelector('.srcs').insertAdjacentHTML('afterend', nextQs(x, 1));
   full.querySelector('.cb').insertAdjacentHTML('afterend', STRIP);
+  full.classList.add('ads');
   icons();
 }
 let heroSeen = true;
@@ -1031,7 +1095,6 @@ if (!RM && window.gsap && window.ScrollTrigger) {
     gsap.from('.hero .copy > *', { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' });
     gsap.from('#shot', { y: 40, opacity: 0, scale: .97, duration: 1, delay: .15, ease: 'power3.out' });
   }
-  gsap.to('#shot', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.utils.toArray('.tile,.ben > div,.setup > li').forEach((el, i) => gsap.from(el, { y: 26, duration: .7, ease: 'power3.out', delay: (i % 3) * .06, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
 }
 /* look and feel: the same card in three made-up sites' brands */
