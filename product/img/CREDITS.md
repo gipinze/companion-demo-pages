@@ -1,6 +1,6 @@
 # Photo credits
 
-All photos: Fons Heijnsbroek, released under CC0 1.0 (public domain dedication), via Wikimedia Commons. Captions on the demo page are fictional.
+All photos except `reading-on-the-platform`: Fons Heijnsbroek, released under CC0 1.0 (public domain dedication), via Wikimedia Commons. Captions on the demo page are fictional.
 
 - `level-platform.jpg`: https://commons.wikimedia.org/wiki/File:2025_-_free_download_photo_of_a_view_over_the_tram_platform_stops_near_station_Zuid_with_waiting_people_and_in_the_background_glass_facades_of_modern_architecture._Street_photography_in_high_resolution_by_Fons_Heijnsbroek,_Netherlands.tif (CC0)
 - `tram-at-crossing.jpg`: https://commons.wikimedia.org/wiki/File:Amsterdam_2023_-_a_street_view_over_the_city_square_Frederiksplein_with_tram_track_and_house_facades_in_sunlight_and_shadows_-_free_download_photo_in_street_photography_by_Fons_Heijnsbroek,_Netherlands,_CCO.tif (CC0)
@@ -11,7 +11,7 @@ All photos: Fons Heijnsbroek, released under CC0 1.0 (public domain dedication),
 - `shops-along-route.jpg`: https://commons.wikimedia.org/wiki/File:Street_view_in_the_quite_Utrechtsestraat_with_people_walking_%26_talking;_free_photo_Amsterdam,_Fons_Heijnsbroek_12-10-2021.jpg (CC0)
 - `th-green-track.jpg`: https://commons.wikimedia.org/wiki/File:Street_view_of_Sarphatistraat_with_green_tram_track;_free_photo_Amsterdam,_Fons_Heijnsbroek_10-2021.jpg (CC0)
 - `th-tram-street.jpg`: https://commons.wikimedia.org/wiki/File:The_tram_is_coming,_at_the_streetcorner_of_the_Overtoom_%26_1e_Constantijn_Huygensstraat_in_Amsterdam_city._Free_photo_by_Fons_Heijnsbroek,_Summer_2022.tif (CC0)
-
+- `reading-on-the-platform` (-640, -960 .webp): "Train Station" by Matthew Henry, https://stocksnap.io/photo/train-station-6FHSE43K4R (CC0)
 
 ## Stylesheet and fonts (css/)
 

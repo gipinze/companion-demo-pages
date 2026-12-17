@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-neuwo-theme="dark">
+<html lang="en" data-neuwo-theme="light" data-neuwo-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,14 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Neuwo Companion answering a reader's question on a news article, with numbered sources">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" content="#f7f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300A3C7'/%3E%3Cstop offset='1' stop-color='%2376BC21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M16 5l2.2 7.8L26 15l-7.8 2.2L16 25l-2.2-7.8L6 15l7.8-2.2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<meta name="claude:search" content="A product page for the Neuwo Companion, an AI answer card that publishers place on their articles. A live demo card answers questions with numbered sources, a moving strip lists publishers on the Neuwo platform, and the page walks through the reader's journey, features, ad places, set-up and a FAQ. Dark Neuwo look with cyan and green, motion and a bento feature grid; similar to an AI answer engine landing page.">
+<meta name="claude:search" content="Product page for the Neuwo Companion, an AI answer card for news articles. Light page in nine blocks: a live demo, three benefits with a photo and a phone mockup, how it works, how publishers earn, features and widgets, a sample reader-intent dashboard, trust, getting started, and a FAQ.">
 <link rel="stylesheet" href="css/neuwo.css">
 <style>
-:root,:root[data-theme]{color-scheme:dark}
-:root{--cp-max:1240px;--cp-line:color-mix(in srgb,var(--neuwo-color-text) 14%,transparent);--cp-soft:color-mix(in srgb,var(--neuwo-color-blue) 13%,transparent);--cp-gsoft:color-mix(in srgb,var(--neuwo-color-green) 13%,transparent);--cp-deep:oklch(13.5% 0.026 266.8);--cp-glass:color-mix(in srgb,var(--neuwo-color-surface-solid) 72%,transparent)}
+:root{--cp-max:1240px;--cp-line:color-mix(in srgb,var(--neuwo-color-text) 14%,transparent);--cp-soft:color-mix(in srgb,var(--neuwo-color-blue) 13%,transparent);--cp-gsoft:color-mix(in srgb,var(--neuwo-color-green) 13%,transparent);--cp-deep:color-mix(in srgb,var(--neuwo-color-blue) 6%,var(--neuwo-color-body-bg));--cp-glass:color-mix(in srgb,var(--neuwo-color-surface-solid) 72%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 html.lenis,html.lenis body{height:auto}
@@ -41,12 +40,12 @@ img{max-width:100%;display:block}
 .head{display:grid;gap:var(--neuwo-space-4);margin-bottom:clamp(28px,4vw,56px);max-width:780px}
 .head.c{margin-inline:auto;text-align:center;justify-items:center}
 .small{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
-.grad{background:linear-gradient(90deg,var(--neuwo-color-blue-light),var(--neuwo-color-green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(90deg,var(--neuwo-color-blue-ink),var(--neuwo-color-green-ink));-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-lucide],svg.lucide{width:20px;height:20px;stroke-width:1.8}
 
 .dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--neuwo-color-text) 22%,transparent) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 35%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 60% 35%,#000 20%,transparent 75%);opacity:.55}
 
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--neuwo-color-body-bg) 72%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--cp-line)}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--neuwo-color-body-bg) 94%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--cp-line)}
 .top .wrap{display:flex;align-items:center;gap:var(--neuwo-space-6);height:68px}
 .top neuwo-logo{--neuwo-logo-height:26px;flex:none}
 .top nav{display:flex;gap:4px;margin-left:auto}
@@ -57,7 +56,7 @@ img{max-width:100%;display:block}
 @media (max-width:860px){.top nav{display:none}.top neuwo-button{margin-left:auto}.mdemo{display:inline-flex}.hero .btns{align-items:center}}
 
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 78% 12%,color-mix(in srgb,var(--neuwo-color-blue) 26%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--neuwo-color-green) 12%,transparent),transparent 70%),var(--cp-deep)}
-.aur{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;background:radial-gradient(circle,var(--neuwo-color-blue),transparent 65%);right:-120px;top:-200px}
+.aur{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;background:radial-gradient(circle,var(--neuwo-color-blue),transparent 65%);right:-120px;top:-200px}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,96px) clamp(40px,5vw,72px)}
 .hero .copy{display:grid;gap:var(--neuwo-space-6);align-content:center}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cp-line);background:var(--cp-glass);border-radius:var(--neuwo-radius-full);padding:5px 14px 5px 6px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text);width:max-content;max-width:100%}
@@ -72,8 +71,8 @@ neuwo-badge:not(:defined){display:block;box-sizing:border-box;height:26px;paddin
 .trust svg{width:16px;height:16px;color:var(--neuwo-color-green-ink)}
 @media (max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
-.browser{background:var(--neuwo-color-surface-solid);border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-xl);box-shadow:0 40px 100px oklch(0% 0 0/.5),var(--neuwo-shadow-xl);overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cp-line);background:color-mix(in srgb,var(--neuwo-color-surface-solid) 70%,black)}
+.browser{background:var(--neuwo-color-surface-solid);border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-xl);box-shadow:0 30px 70px color-mix(in srgb,var(--neuwo-color-blue-dark) 22%,transparent);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--cp-line);background:var(--cp-deep)}
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--cp-line)}
 .bar span{margin-left:10px;flex:1;font-size:var(--neuwo-font-size-xs);color:var(--neuwo-color-text-muted);background:var(--neuwo-color-body-bg);border-radius:var(--neuwo-radius-full);padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .page{background:#f7f5f0;color:#1d232c;padding:18px 20px 22px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px;align-items:start}
@@ -140,7 +139,7 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .help i{font-style:normal;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:2px 10px}
 .adbox{display:grid;gap:4px;justify-items:center}
 .adbox small{font-size:.62rem;letter-spacing:.04em;color:var(--neuwo-color-text-muted)}
-.ad{width:100%;max-width:300px;aspect-ratio:300/250;border-radius:6px;background:linear-gradient(140deg,var(--neuwo-color-green-dark),var(--neuwo-color-blue-dark));display:grid;place-items:center;text-align:center;color:var(--neuwo-color-on-brand);font-family:var(--neuwo-font-heading);font-weight:600;font-size:.95rem;padding:14px}
+.ad{width:100%;max-width:300px;aspect-ratio:300/250;border-radius:6px;background:linear-gradient(140deg,color-mix(in oklab,var(--neuwo-color-green-dark) 68%,black),color-mix(in oklab,var(--neuwo-color-blue-dark) 72%,black));display:grid;place-items:center;text-align:center;color:var(--neuwo-color-on-brand);font-family:var(--neuwo-font-heading);font-weight:600;font-size:.95rem;padding:14px}
 .ad span{display:block;font-family:var(--neuwo-font-text);font-weight:400;font-size:.72rem;opacity:.85;margin-top:4px}
 .ctrl{display:flex;gap:10px;align-items:center;margin-top:12px}
 .ctrl button{display:inline-flex;align-items:center;gap:6px;font:500 var(--neuwo-font-size-xs)/1 var(--neuwo-font-text);color:var(--neuwo-color-text-muted);background:transparent;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:8px 12px;min-height:34px;cursor:pointer;flex:none}
@@ -148,26 +147,6 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .ctrl svg{width:14px;height:14px}
 .prog{flex:1;height:2px;background:var(--cp-line);border-radius:2px;overflow:hidden}
 .prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--neuwo-color-blue),var(--neuwo-color-green))}
-
-.pubs{border-block:1px solid var(--cp-line);background:var(--neuwo-color-body-bg);padding-block:clamp(28px,4vw,44px);display:grid;gap:18px}
-.pubs p.h{text-align:center;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
-.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq .row{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite reverse}
-.mq.rev .row{animation-direction:reverse;animation-duration:56s}
-.mq:hover .row,.pubs.paused .row{animation-play-state:paused}
-.pubs .h{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
-.rp{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--cp-line);background:transparent;color:var(--neuwo-color-text-muted);cursor:pointer;padding:0}
-.rp:hover{color:var(--neuwo-color-heading)}
-.rp:focus-visible{outline:2px solid var(--neuwo-color-blue-ink);outline-offset:2px}
-.rp svg{width:14px;height:14px}
-@keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
-.mq .row{gap:72px;align-items:center;padding-block:6px}
-.logo{flex:none;display:flex;align-items:center;height:40px;opacity:.72;transition:opacity var(--neuwo-transition-base)}
-.logo:hover{opacity:1}
-.logo img{height:100%;width:auto;max-width:190px;object-fit:contain;filter:brightness(0) invert(1)}
-.logo.s img{height:68%}.logo.l img{height:116%}
-.logo.raw img{filter:none}
-.logo b{font:700 1.6rem/1 var(--neuwo-font-heading);letter-spacing:-.02em;color:#fff}
 
 .wg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:start}
 .wlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -178,8 +157,6 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .wb:hover{border-color:color-mix(in srgb,var(--neuwo-color-blue) 45%,transparent)}
 .wb[aria-selected=true]{border-color:var(--neuwo-color-blue);background:color-mix(in srgb,var(--neuwo-color-blue) 9%,var(--neuwo-color-surface-solid))}
 .wb:focus-visible{outline:2px solid var(--neuwo-color-blue-ink);outline-offset:2px}
-.wnote{grid-column:1/-1;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
-.wnote code{font-family:var(--neuwo-font-mono);font-size:.8em;background:var(--neuwo-color-code-bg);border-radius:4px;padding:2px 6px;overflow-wrap:anywhere}
 .wstage{position:sticky;top:96px}
 .wstage .card{height:auto;min-height:380px}
 .wstage .cb{mask-image:none;-webkit-mask-image:none;padding-bottom:16px}
@@ -218,17 +195,6 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .shop span{color:var(--neuwo-color-text-muted);font-size:.68rem}
 @media (max-width:900px){.wg{grid-template-columns:minmax(0,1fr)}.wstage{position:static}}
 @media (max-width:520px){.wlist{grid-template-columns:minmax(0,1fr)}}
-.stmt{font:700 clamp(1.6rem,3.6vw,2.9rem)/1.18 var(--neuwo-font-heading);letter-spacing:-0.02em;max-width:24ch;color:var(--neuwo-color-heading)}
-.stmt .w{color:color-mix(in srgb,var(--neuwo-color-heading) 38%,transparent);transition:color .2s}
-.stmt .w.lit{color:var(--neuwo-color-heading)}
-.stmt .w.acc.lit{color:var(--neuwo-color-blue-light)}
-
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--cp-line);border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);overflow:hidden;margin-top:clamp(32px,5vw,64px)}
-.facts div{background:var(--neuwo-color-body-bg);padding:clamp(20px,3vw,36px);display:grid;gap:6px}
-.facts b{font:700 clamp(2.4rem,5vw,3.75rem)/1 var(--neuwo-font-heading);letter-spacing:-0.03em}
-.facts span{color:var(--neuwo-color-text-muted);font-size:var(--neuwo-font-size-sm)}
-@media (max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 .tour{background:var(--cp-deep);border-block:1px solid var(--cp-line);overflow:hidden}
 .jr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .steps{display:grid;gap:10px}
@@ -265,25 +231,6 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 /* Off-screen parts of the page stop their looping animations (see the observer in the script). */
 .idle,.idle *,.idle *::before,.idle *::after{animation-play-state:paused!important}
 
-/* ---- Draft sections (Gist review). Amber = placeholder or claim to confirm. ---- */
-.tbc{--amber:color-mix(in oklab,var(--neuwo-color-warning-400) 55%,white);background:color-mix(in srgb,var(--neuwo-color-warning-400) 16%,transparent);color:var(--amber);border:1px dashed color-mix(in srgb,var(--neuwo-color-warning-400) 70%,transparent);border-radius:6px;padding:0 .3em;-webkit-text-fill-color:currentColor}
-.dflag{--amber:color-mix(in oklab,var(--neuwo-color-warning-400) 55%,white);display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin:0 auto 18px;padding:4px 12px;border:1px dashed var(--neuwo-color-warning-400);border-radius:var(--neuwo-radius-full);color:var(--amber);font-size:var(--neuwo-font-size-xs)}
-.dflag svg{width:14px;height:14px}
-.dwrap{display:grid;justify-items:center}
-.facts.f3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
-.facts.f3 b .tbc{font-size:.8em}
-@media (max-width:820px){.facts.f3{grid-template-columns:minmax(0,1fr)}}
-.srcline{margin-top:14px;text-align:center}
-.wild{display:grid;gap:18px;max-width:980px;margin-inline:auto}
-.wtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.wtabs button{font:600 var(--neuwo-font-size-sm) var(--neuwo-font-heading);color:var(--neuwo-color-text-muted);background:transparent;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:8px 16px;cursor:pointer}
-.wtabs button[aria-selected=true]{color:var(--neuwo-color-heading);border-color:var(--neuwo-color-blue);background:var(--cp-soft)}
-.wshot{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);overflow:hidden;background:var(--neuwo-color-surface-solid)}
-.wshot .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--cp-line);font-size:var(--neuwo-font-size-xs);color:var(--neuwo-color-text-muted)}
-.wshot .bar i{width:9px;height:9px;border-radius:50%;background:var(--cp-line)}
-.wshot .ph{aspect-ratio:16/9;max-height:380px;width:auto;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:24px;border:2px dashed color-mix(in srgb,var(--neuwo-color-warning-400) 55%,transparent);margin:14px;border-radius:var(--neuwo-radius-lg);color:var(--neuwo-color-text-muted)}
-.wshot .ph svg{width:34px;height:34px;color:var(--neuwo-color-warning-400)}
-.wshot figcaption{padding:0 18px 16px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)}
 .tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tcards>div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:22px;display:grid;gap:8px;align-content:start;background:var(--neuwo-color-surface-solid)}
 .tcards.t2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}
@@ -293,14 +240,7 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .tcards p{color:var(--neuwo-color-text-muted);font-size:var(--neuwo-font-size-sm)}
 @media (max-width:980px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tcards{grid-template-columns:minmax(0,1fr)}}
-.snote[hidden]{display:none}
-.snote{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.snote span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:7px 14px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text)}
-.snote svg{width:16px;height:16px;color:var(--neuwo-color-green-ink)}
 
-/* +200% band */
-.stat{border-block:1px solid var(--cp-line);background:var(--neuwo-color-body-bg);padding-block:clamp(28px,4.5vw,56px)}
-.statw{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3.5vw,48px);flex-wrap:wrap}
 .big{font:700 clamp(3.6rem,10vw,7.5rem)/1 var(--neuwo-font-heading);letter-spacing:-.045em}
 .stx{display:grid;gap:6px;max-width:46ch}
 .st1{font:700 clamp(1.5rem,2.8vw,2.2rem)/1.1 var(--neuwo-font-heading);color:var(--neuwo-color-heading)}
@@ -311,7 +251,7 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .skins button{display:inline-flex;align-items:center;gap:8px;font:500 var(--neuwo-font-size-sm) var(--neuwo-font-text);color:var(--neuwo-color-text);background:transparent;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);padding:7px 14px;cursor:pointer;min-height:36px}
 .skins button[aria-pressed=true]{border-color:var(--neuwo-color-blue);background:var(--cp-soft);color:var(--neuwo-color-heading)}
 .skins i{width:12px;height:12px;border-radius:50%}
-.skin{--acc:#0a7ea4;--sf:'Noto Sans',system-ui,sans-serif;--hf:'Outfit',system-ui,sans-serif;--bg:#fff;--tx:#232a36;width:min(100%,380px);background:var(--bg);color:var(--tx);border-radius:16px;overflow:hidden;font-family:var(--sf);box-shadow:0 30px 80px oklch(0% 0 0/.45);transition:background .3s}
+.skin{--acc:#0a7ea4;--sf:'Noto Sans',system-ui,sans-serif;--hf:'Outfit',system-ui,sans-serif;--bg:#fff;--tx:#232a36;width:min(100%,380px);background:var(--bg);color:var(--tx);border-radius:16px;overflow:hidden;font-family:var(--sf);box-shadow:0 8px 24px color-mix(in srgb,var(--neuwo-color-blue-dark) 18%,transparent);transition:background .3s}
 .sk-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--tx) 12%,transparent);font:700 1rem var(--hf)}
 .sk-m{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;font:800 .72rem var(--hf);letter-spacing:.02em;transition:background .3s}
 .sk-b{display:flex;flex-direction:column;gap:10px;padding:14px}
@@ -326,10 +266,6 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .tcards.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:860px){.tcards.t3{grid-template-columns:minmax(0,1fr)}}
 @keyframes wv{50%{transform:scaleY(1)}}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.modes div{border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-lg);padding:8px;display:grid;gap:5px;aspect-ratio:4/3.4;align-content:start;position:relative;font-size:.72rem;color:var(--neuwo-color-text-muted)}
-.modes i{display:block;height:5px;border-radius:3px;background:var(--cp-line)}
-.modes em{font-style:normal;display:block;border-radius:5px;background:var(--cp-soft);border:1px solid color-mix(in srgb,var(--neuwo-color-blue) 45%,transparent)}
 .chat{display:grid;gap:6px}
 .chat span{font-size:.8rem;border-radius:12px;padding:6px 10px;max-width:85%}
 .chat .u{justify-self:end;background:var(--neuwo-color-blue);color:var(--neuwo-color-on-brand)}
@@ -348,9 +284,9 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .slot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--neuwo-color-green) 22%,transparent),transparent);transform:translateX(-100%)}
 .slot.bid::after{animation:sweep .9s ease-in-out infinite}
 @keyframes sweep{to{transform:translateX(100%)}}
-.slot.won{border-style:solid;border-color:transparent;color:var(--neuwo-color-on-brand);background:linear-gradient(140deg,var(--neuwo-color-green-dark),var(--neuwo-color-blue-dark));animation:pop .4s both}
+.slot.won{border-style:solid;border-color:transparent;color:var(--neuwo-color-on-brand);background:linear-gradient(140deg,color-mix(in oklab,var(--neuwo-color-green-dark) 68%,black),color-mix(in oklab,var(--neuwo-color-blue-dark) 72%,black));animation:pop .4s both}
 .slot.won::after{display:none}
-.slot .tag{position:absolute;top:3px;left:6px;font-size:.58rem;font-weight:500;opacity:.8}
+.slot .tag{position:absolute;top:3px;left:6px;font-size:.62rem;font-weight:500}
 @media (max-width:900px){.adv{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.page2 .row{grid-template-columns:minmax(0,1fr)}.page2 .row>.rail{display:none}}
 .adv ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--neuwo-space-5)}
@@ -358,9 +294,9 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .adv li p{color:var(--neuwo-color-text-muted);font-size:var(--neuwo-font-size-sm)}
 .adv li b{display:block;color:var(--neuwo-color-heading);font-family:var(--neuwo-font-heading);font-weight:600;margin-bottom:2px}
 
-.setup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);position:relative}
+.setup{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);position:relative}
 .setup::before{content:"";position:absolute;left:8%;right:8%;top:44px;height:1px;background:linear-gradient(90deg,transparent,var(--neuwo-color-blue),var(--neuwo-color-green),transparent);background-size:200% 100%;animation:shim 3s linear infinite;opacity:.7}
-.setup>div{position:relative;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:clamp(20px,2.6vw,30px);display:grid;gap:10px;align-content:start;background:var(--neuwo-color-surface-solid)}
+.setup>li{position:relative;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-2xl);padding:clamp(20px,2.6vw,30px);display:grid;gap:10px;align-content:start;background:var(--neuwo-color-surface-solid)}
 .setup .tico{margin-bottom:6px}
 .setup p{color:var(--neuwo-color-text-muted)}
 .setup code{font-family:var(--neuwo-font-mono);font-size:.82em;background:var(--neuwo-color-code-bg);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
@@ -381,35 +317,12 @@ footer neuwo-logo{--neuwo-logo-height:22px}
 footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted);max-width:72ch}
 
 /* The bid and the sample dashboard (js/motion.js), same as on the live demo site, in this page's colours */
-#bid-play,#dash{--tx:var(--neuwo-color-text);--tx2:var(--neuwo-color-text-muted);--edge:var(--cp-line);--blue:var(--neuwo-color-blue);--green:var(--neuwo-color-green)}
+#dash{--tx:var(--neuwo-color-text);--tx2:var(--neuwo-color-text-muted);--edge:var(--cp-line);--blue:var(--neuwo-color-blue);--green:var(--neuwo-color-green)}
 .mo-pause{min-height:44px;padding:0 12px;border:0;background:none;color:var(--neuwo-color-text-muted);font:500 14px/1 var(--neuwo-font-heading);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .mo-pause:hover{color:var(--neuwo-color-heading)}
 .mo-pause[hidden]{display:none}
 @keyframes hpdot{from{opacity:.35;transform:none}to{opacity:1;transform:translateY(-3px)}}
-.bid{margin:0 0 16px}
-.bp{display:grid;grid-template-columns:minmax(0,1.1fr) 72px minmax(0,1.1fr) 72px minmax(0,.8fr);align-items:stretch}
-.bp p{margin:0}
-.bp-box{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;border:1px solid var(--edge);background:rgb(255 255 255/.03)}
-.bp-k{color:var(--tx2);font-size:13.5px;font-weight:600}
-.bp-q{align-self:flex-end;padding:10px 15px;border-radius:16px 16px 4px 16px;background:var(--blue);color:#04101c;font-size:15.5px;line-height:1.4}
-.bp-stay{margin-top:auto!important;padding:12px 14px;border:1px dashed rgb(148 163 184/.45);border-radius:12px;color:var(--tx2);font-size:14px;line-height:1.45}
-.bp-stay b{display:block;color:var(--tx)}
-.bp-ai dl{margin:0;display:grid;gap:8px}
-.bp-ai dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;background:rgb(10 165 195/.12);font-size:14.5px}
-.bp-ai dt{color:var(--tx2)}.bp-ai dd{margin:0;color:#fff;font-weight:600;text-align:right}
-.bp-b{display:flex;justify-content:space-between;padding:10px 14px;border-radius:10px;background:rgb(255 255 255/.05);color:var(--tx2);font-size:15px;font-weight:600}
-.bp-b::after{content:"Bid";opacity:0}
-.bp-b.bid{color:var(--tx)}.bp-b.bid::after{opacity:1}
-.bp-b.won{background:rgb(138 203 70/.18);color:#fff}.bp-b.won::after{content:"✓ Wins";color:#a9df6c}
-.bp-line{position:relative;align-self:center;height:2px;margin:0 8px;background:rgb(148 163 184/.35)}
-.bp-line i{position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--green);opacity:0}
-.bid.live .bp-q,.bid.live .bp-ai dl div,.bid.live .bp-b{transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,color .3s}
-.bid.live[data-step="0"] .bp-q{opacity:0;transform:translateY(10px)}
-.bid.live:is([data-step="0"],[data-step="1"],[data-step="2"]) .bp-ai dl div{opacity:0;transform:translateX(-14px)}
-.bid.live .bp-ai dl div:nth-child(2){transition-delay:.15s}.bid.live .bp-ai dl div:nth-child(3){transition-delay:.3s}.bid.live .bp-ai dl div:nth-child(4){transition-delay:.45s}
-.bid.live[data-step="2"] .bp-line:nth-of-type(2) i,.bid.live[data-step="4"] .bp-line:nth-of-type(4) i{animation:bpgo .85s ease-in-out both}
-@keyframes bpgo{0%{opacity:0;left:0}15%,85%{opacity:1}100%{opacity:0;left:calc(100% - 12px)}}
-.bid figcaption,.dash figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin-top:8px;color:var(--tx2);font-size:14.5px}
+.dash figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin-top:8px;color:var(--tx2);font-size:14.5px}
 
 .dash{margin:0;padding:20px;border-radius:22px;border:1px solid var(--edge);background:#0b1324}
 .da-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px;font:600 17px/1.3 var(--neuwo-font-heading);color:#fff}
@@ -441,21 +354,58 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 .da-c td:last-child{font-weight:600;color:#fff}
 .da-c tbody tr:last-child>*{border-bottom:0}
 @media (max-width:860px){
-  .bp{grid-template-columns:minmax(0,1fr)}
-  .bp-line{width:2px;height:34px;margin:4px auto}
-  .bp-line i{left:-5px;top:0}
-  .bid.live[data-step="2"] .bp-line:nth-of-type(2) i,.bid.live[data-step="4"] .bp-line:nth-of-type(4) i{animation-name:bpdown}
   .da-g{grid-template-columns:minmax(0,1fr)}
   .da-k{grid-template-columns:repeat(2,minmax(0,1fr))}.da-k div:last-child{grid-column:1/-1}
 }
-@keyframes bpdown{0%{opacity:0;top:0}15%,85%{opacity:1}100%{opacity:0;top:calc(100% - 12px)}}
 .dash{background:var(--neuwo-color-surface-solid)}
-#bid-play{margin-bottom:clamp(20px,3vw,32px)}
 .da-rise small{grid-column:1/-1;font-size:12.5px;color:var(--tx2)}
 .da-rise small.gap{color:color-mix(in oklab,var(--neuwo-color-warning-400) 55%,white)}
 .da-feed{height:330px}
 @media (max-width:700px){.dash{padding:14px}.da-k div,.da-c{padding:13px}.da-c table{font-size:13.5px}.da-c th,.da-c td{padding-left:6px}.da-feed{height:124px}.da-hd{font-size:15.5px;gap:8px 10px;flex-wrap:nowrap}.da-hd>*{white-space:nowrap}.da-s{padding:4px 9px;font-size:12.5px}}
 @media (max-width:420px){.da-live{display:none}}
+
+.chat .u{background:color-mix(in oklab,var(--neuwo-color-blue) 78%,black);color:#fff}
+/* Ausra's second round: nine blocks on a light page */
+.tint{background:var(--cp-deep)}
+.dark,footer{background:var(--neuwo-color-body-bg);color:var(--neuwo-color-text)}
+.ben>div{padding:clamp(22px,2.6vw,32px)}
+.ben h3{font-size:var(--neuwo-font-size-xl)}
+.ben p{font-size:1rem}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.ph1{position:relative;padding-bottom:44px}
+.plat{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--neuwo-radius-2xl)}
+.phone{position:absolute;left:clamp(16px,4%,32px);bottom:0;width:236px;padding:8px;border-radius:34px;background:#11151c;box-shadow:0 24px 60px oklch(0% 0 0/.4)}
+.pscr{overflow:hidden;border-radius:26px;background:#f7f5f0;color:#1d232c}
+.pmast{padding:10px 14px 6px;font:700 .74rem/1.2 Georgia,'Times New Roman',serif;border-bottom:1px solid #d9d5cb}
+.part{display:grid;gap:6px;padding:8px 12px}
+.part b{font:700 .84rem/1.2 Georgia,'Times New Roman',serif}
+.part img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:4px}
+.card.pcard{height:auto;margin:0 8px 10px;border:1px solid var(--cp-line);border-radius:14px}
+.pcard .ct{padding:8px 10px;font-size:.76rem}.pcard .mk{width:20px;height:20px;border-radius:6px}.pcard .mk svg{width:12px;height:12px}
+.pcb{display:flex;flex-direction:column;gap:7px;padding:9px 10px 2px}
+.pcb .you,.pcb .ans{font-size:.74rem;line-height:1.4;padding:6px 10px;animation:none}
+.pad{display:grid;gap:3px;justify-items:center}.pad small{font-size:.58rem;color:var(--neuwo-color-text-muted)}
+.pad b{width:100%;padding:13px 8px;border-radius:6px;text-align:center;font:600 .74rem var(--neuwo-font-heading);color:#fff;background:linear-gradient(140deg,color-mix(in oklab,var(--neuwo-color-green-dark) 70%,black),color-mix(in oklab,var(--neuwo-color-blue-dark) 70%,black))}
+.pcard .ask{margin:7px 8px 9px;padding:3px 3px 3px 11px;font-size:.72rem}.pcard .ask b{width:24px;height:24px}
+.earnt{display:grid;gap:var(--neuwo-space-6)}
+.earnt li b{font-size:var(--neuwo-font-size-lg)}
+.tile .chat{gap:10px}.tile .chat>span{font-size:.92rem;padding:8px 13px}
+.tile .chat .n{display:inline-grid;width:16px;height:16px;padding:0;font-size:.6rem;border-radius:50%}
+.tile .chat .ask{margin:6px 0 0;width:100%;max-width:none}.tile .chat .ask .typed{flex:1;max-width:none;padding:0;background:none;border:0}
+.tile .wave{height:84px;gap:6px}.tile .wave i{max-width:8px}
+.lookt{display:grid;gap:14px;justify-items:center}
+.lookt .skin{width:min(100%,340px)}
+.tile .facts2 li{font-size:.9rem;color:var(--neuwo-color-text)}
+.tile .opt,.tile .q{cursor:default}
+.more-w{display:flex;justify-content:center;margin-top:28px}
+.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--neuwo-color-blue-ink);border-radius:var(--neuwo-radius-full);background:transparent;color:var(--neuwo-color-blue-ink);font:600 1rem var(--neuwo-font-text);cursor:pointer}
+.mbtn:hover{background:var(--cp-soft)}
+.mbtn:focus-visible,.skins button:focus-visible{outline:2px solid var(--neuwo-color-blue-ink);outline-offset:2px}
+.mbtn svg{transition:transform var(--neuwo-transition-base)}.mbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#widgets{margin-top:32px}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cp-soft);color:var(--neuwo-color-blue-ink);font:700 1.2rem var(--neuwo-font-heading)}
+@media (max-width:900px){.scene{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.ph1{padding:0}.phone{position:relative;left:0;width:236px;margin:-56px auto 0}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -468,10 +418,10 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
     <a href="#top" aria-label="Neuwo home"><neuwo-logo></neuwo-logo></a>
     <nav aria-label="Page sections" id="nav">
       <a href="#tour">How it works</a>
+      <a href="#earn">How you earn</a>
       <a href="#features">Features</a>
-      <a href="#analytics">Analytics</a>
-      <a href="#ads">For advertisers</a>
-      <a href="#why">Why Neuwo</a>
+      <a href="#analytics">Dashboard</a>
+      <a href="#trust">Trust</a>
       <a href="#faq">FAQ</a>
       <a href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
     </nav>
@@ -517,30 +467,43 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
         <button type="button" id="play"><i data-lucide="pause"></i><span>Pause demo</span></button>
         <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
       </div>
-      <p class="sample">Live demo on a made-up news site: Marlowe Bay Courier, its stories, photos and answers are examples.</p>
+      <p class="sample">Example site: the news, answers and advertisers on this page are made up.</p>
     </div>
   </div>
 </section>
 
-<section class="stat" aria-label="Engagement">
-  <div class="wrap statw">
-    <b class="big grad">+200%</b>
-    <div class="stx">
-      <p class="st1">longer visits</p>
-      <p class="st2">Up to 3× the time on site for readers who ask.</p>
-      <p class="small">Industry figure: published results of an on-site AI answer engine on a US magazine site, 2026. Not yet a Neuwo measurement.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
+<section class="band" id="benefits">
   <div class="wrap">
-    <p class="stmt" id="stmt">Most AI answers send readers away from the page that earned them. The Companion keeps the answer where the reporting is: on your page, in your words, next to your ads.</p>
-    <div class="facts">
-      <div><b class="grad">All</b><span>languages: the card speaks the page's own</span></div>
-      <div><b class="grad" data-to="5">5</b><span>sources at most, all on your site</span></div>
-      <div><b class="grad" data-to="5">5</b><span>kinds of ad place on the answer page</span></div>
-      <div><b class="grad" data-to="0">0</b><span>lines of new code on your pages</span></div>
+    <div class="head c">
+      <h2>Keep the answer where the reporting is</h2>
+      <p class="lede">Most AI answers send readers away from the page that earned them. The Companion answers on your page, in your words, next to your ads.</p>
+    </div>
+    <div class="tcards t3 ben">
+      <div><span class="tico"><i data-lucide="book-open"></i></span><h3>Keep readers on your site</h3><p>Every answer comes from your own stories and leads to the next one.</p></div>
+      <div><span class="tico g"><i data-lucide="badge-dollar-sign"></i></span><h3>Earn from every answer</h3><p>Each conversation opens a page with premium ad places, and you share in what they earn.</p></div>
+      <div><span class="tico"><i data-lucide="message-circle-question"></i></span><h3>See what readers ask</h3><p>Their questions, as they ask them, show your editors what to write next.</p></div>
+    </div>
+    <div class="scene">
+      <div class="ph1">
+        <img class="plat" src="img/reading-on-the-platform-960.webp" srcset="img/reading-on-the-platform-640.webp 640w, img/reading-on-the-platform-960.webp 960w" sizes="(max-width: 900px) 90vw, 720px" width="960" height="640" loading="lazy" alt="A man with headphones reads on his phone while he waits on a train platform">
+        <div class="phone" role="img" aria-label="The Companion on a phone: under the article's photo, a reader asks how often the trams run and gets an answer with its source, and an ad below it">
+          <div class="pscr" aria-hidden="true">
+            <div class="pmast">Marlowe Bay Courier</div>
+            <div class="part"><b>Tram Line 4 reopens early and under budget</b><img src="img/lead-waving-at-tram-480.webp" alt="" width="480" height="360" loading="lazy"></div>
+            <div class="card pcard">
+              <div class="ct"><span class="mk"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></span>Neuwo Companion</div>
+              <div class="pcb"><div class="you">How often do the trams run?</div><p class="ans">Every six minutes at peak times<span class="n">1</span></p><div class="pad"><small>Advertisement</small><b>Marlowe Bay Transit</b></div></div>
+              <div class="ask"><span class="typed"></span><b><i data-lucide="send-horizontal"></i></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stx">
+        <b class="big grad">+200%</b>
+        <p class="st1">longer visits</p>
+        <p class="st2">Up to 3× the time on site for readers who ask, on the train, on the sofa or at the desk.</p>
+        <p class="small">Industry figure: published results of an on-site AI answer engine on a US magazine site, 2026.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -549,8 +512,8 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   <div class="dots" style="opacity:.3"></div>
   <div class="wrap">
     <div class="head">
-      <h2>From question to the next story</h2>
-      <p class="lede">What a reader sees, step by step. It plays on its own; pick a step to stop on it.</p>
+      <h2>How it works</h2>
+      <p class="lede">From a question to the next story. Pick a step to stop on it.</p>
     </div>
     <div class="jr">
       <div class="steps" role="tablist" aria-label="The reader's journey" id="steps"></div>
@@ -559,103 +522,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
   </div>
 </section>
 
-<section class="band" id="features">
-  <div class="wrap">
-    <div class="head c">
-      <h2>Everything readers expect from an assistant</h2>
-      <p class="lede">Each part is its own setting, so a site starts small and adds more.</p>
-    </div>
-    <div class="bento" id="bento">
-      <div class="tile w4">
-        <div><span class="tico"><i data-lucide="message-square-text"></i></span></div>
-        <div class="chat"><span class="u">How often do the trams run now?</span><span class="b">Every six minutes at peak times <span class="n">1</span></span><span class="u">And in the evening?</span><span class="b">Every ten minutes <span class="n">2</span></span></div>
-        <div><h3>A real conversation</h3><p>Follow-up questions keep the context of the answer before. The reader can clear the conversation; it is never tied to who they are.</p></div>
-      </div>
-      <div class="tile w2">
-        <div><span class="tico g"><i data-lucide="languages"></i></span></div>
-        <div><div class="hi" id="hello">Ask about this story</div><div class="langs" id="langs"></div></div>
-        <div><h3>All languages</h3><p>It is AI-powered, so the card speaks whatever language the page is in. Not a short list.</p></div>
-      </div>
-      <div class="tile w2">
-        <div><span class="tico"><i data-lucide="headphones"></i></span></div>
-        <div class="wave" aria-hidden="true" id="wave"></div>
-        <div><h3>Listen and voice</h3><p>Read the story aloud, or ask a question by speaking.</p></div>
-      </div>
-      <div class="tile w2">
-        <div><span class="tico g"><i data-lucide="sparkles"></i></span></div>
-        <div class="qs" style="font-size:.82rem"><div class="q">Why did it finish early? <i data-lucide="arrow-right"></i></div><div class="q">What did it cost? <i data-lucide="arrow-right"></i></div></div>
-        <div><h3>Summary and questions</h3><p>A short summary and questions written from the story itself.</p></div>
-      </div>
-      <div class="tile w2">
-        <div><span class="tico"><i data-lucide="layout-panel-left"></i></span></div>
-        <div class="modes"><div>Card<i></i><em style="height:34%"></em><i></i></div><div>Inline<i></i><i></i><em style="height:20%"></em><i></i></div><div>Floating<i></i><i></i><i></i><em style="position:absolute;right:8px;bottom:8px;width:26%;aspect-ratio:1;border-radius:50%"></em></div></div>
-        <div><h3>Card, inline or floating</h3><p>Under the lead image, in the text, or a button that opens a panel.</p></div>
-      </div>
-      <div class="tile w3">
-        <div><span class="tico g"><i data-lucide="thumbs-up"></i></span></div>
-        <div class="help" style="font-size:.85rem">Did this help? <i>Yes</i><i>No</i></div>
-        <div><h3>Did this help?</h3><p>One tap of feedback on every answer, sent as an event, so you see which answers work.</p></div>
-      </div>
-      <div class="tile w3">
-        <div><span class="tico"><i data-lucide="link"></i></span></div>
-        <div class="small" style="font-family:var(--neuwo-font-mono);overflow-wrap:anywhere">…/line-4-reopens?utm_source=neuwo&amp;utm_medium=companion</div>
-        <div><h3>Traffic you can see</h3><p>Optional UTM tags on the Companion's links show the reads it sends in your own analytics.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band tour" id="widgets">
-  <div class="dots" style="opacity:.25"></div>
-  <div class="wrap">
-    <div class="head">
-      <h2>Build the card from widgets</h2>
-      <p class="lede">Beyond questions and answers, eight widgets give readers more to do on the story. Each one is a switch, and you choose their order. Try them.</p>
-    </div>
-    <div class="wg">
-      <div class="wlist" role="tablist" aria-label="Companion widgets" id="wlist"></div>
-      <div class="wstage"><div class="beam"><div class="card" id="wcard" role="tabpanel"></div></div></div>
-    </div>
-  </div>
-</section>
-
-
-
-<section class="band" id="look">
-  <div class="wrap adv">
-    <div class="skinbox">
-      <div class="skins" role="group" aria-label="Try a site's look">
-        <button type="button" aria-pressed="true" data-skin="0"><i style="background:#0a7ea4"></i>Courier</button>
-        <button type="button" aria-pressed="false" data-skin="1"><i style="background:#b3261e"></i>Daily red</button>
-        <button type="button" aria-pressed="false" data-skin="2"><i style="background:#1d6b4f"></i>Green weekly</button>
-      </div>
-      <div class="skin" id="skin" aria-live="polite">
-        <div class="sk-h"><span class="sk-m">MB</span><span class="sk-n">Ask the Courier</span></div>
-        <div class="sk-b">
-          <span class="sk-you">How often do the trams run now?</span>
-          <span class="sk-ans">Every six minutes at peak hours, and every ten in the evening. <span class="sk-c">1</span></span>
-          <span class="sk-q">What did it cost? <span aria-hidden="true">→</span></span>
-        </div>
-        <div class="sk-ask">Ask about this story… <span class="sk-go" aria-hidden="true">➤</span></div>
-      </div>
-      <p class="small">Sample looks for made-up sites.</p>
-    </div>
-    <div style="display:grid;gap:var(--neuwo-space-6)">
-      <div class="head" style="margin:0">
-        <h2>Looks like your site, not a plug-in</h2>
-        <p class="lede">Readers should feel they are still on your site. The Companion takes on your brand.</p>
-      </div>
-      <ul>
-        <li><span class="tico"><i data-lucide="palette"></i></span><div><b>Your colours</b><p>Accent, background and text colours from your own palette.</p></div></li>
-        <li><span class="tico g"><i data-lucide="type"></i></span><div><b>Your fonts</b><p>Headings and text in the fonts your site already uses.</p></div></li>
-        <li><span class="tico"><i data-lucide="badge-check"></i></span><div><b>Your logo</b><p>Your logo or name in the header of the card.</p></div></li>
-        <li><span class="tico g"><i data-lucide="layout-panel-left"></i></span><div><b>Your placement</b><p>A card under the lead image, inline in the text, or a floating button that opens a panel.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="ads">
+<section class="band" id="earn">
   <div class="wrap adv">
     <div class="page2" aria-label="The answer page with its ad places filling one by one">
       <div class="hd"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--neuwo-color-blue)" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path fill="var(--neuwo-color-green)" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Companion</div>
@@ -673,67 +540,93 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       </div>
       <div style="padding:0 14px 12px"><div class="slot" style="height:40px" data-ad="Ferry Pass"><span class="tag">Bottom band</span>320 × 50</div></div>
     </div>
-    <div style="display:grid;gap:var(--neuwo-space-6)">
+    <div class="earnt">
       <div class="head" style="margin:0">
-        <h2>Premium ads on every answer page</h2>
-        <p class="lede">When a reader opens the conversation, the screen is yours: premium placements next to an engaged reader. Each place has its own template, sizes and SSP zones.</p>
+        <h2>How you earn</h2>
+        <p class="lede">Every question opens an answer page, and every answer page is new ad space on your site.</p>
       </div>
       <ul>
-        <li><span class="tico"><i data-lucide="layout-grid"></i></span><div><b>Bands, rails and in-thread places</b><p>Each is auctioned once, the first time it is shown, and reported as its own zone.</p></div></li>
-        <li><span class="tico g"><i data-lucide="shield-check"></i></span><div><b>The topic, never the reader</b><p>Bids carry the page's IAB topic ids and where the slot sits. No question text, no answer text, no profile.</p></div></li>
-        <li><span class="tico"><i data-lucide="megaphone"></i></span><div><b>Sponsored questions, word for word</b><p>An advertiser's approved question and answer, shown as written and labelled "Sponsored". AI never writes advertiser copy.</p></div></li>
+        <li><span class="tico g"><i data-lucide="badge-check"></i></span><div><b>Free to add</b><p>No fee to put the Companion on your site.</p></div></li>
+        <li><span class="tico"><i data-lucide="wallet-cards"></i></span><div><b>A revenue share on every answer page</b><p>You earn a share from every ad place in the picture.</p></div></li>
+        <li><span class="tico g"><i data-lucide="trending-up"></i></span><div><b>Contextual signals that raise the CPM</b><p>Neuwo's AI tags each story and question with its topic and brand safety, so buyers know what they bid on.</p></div></li>
       </ul>
-      <p class="small">Sample advertisers.</p>
     </div>
   </div>
 </section>
 
-<section class="band tour" id="context">
-  <div class="wrap">
-    <div class="head">
-      <h2>The Neuwo difference in every bid</h2>
-      <p class="lede">Our own AI tags every article, every paragraph and every question. Buyers know what they are bidding on, so every answer placement is worth more.</p>
-    </div>
-    <figure class="bid" id="bid-play" data-step="4" aria-label="An example bid. A reader's question gets its topic, section and brand safety signal from Neuwo's AI. Only those and the ad place go to the buyers. The reader's words and who they are stay on the site.">
-      <div class="bp" aria-hidden="true">
-        <div class="bp-box bp-site"><p class="bp-k">On your site</p><p class="bp-q">Is the new track quieter?</p><p class="bp-stay"><b>Stays here</b>The question's words, the answer, who asked</p></div>
-        <div class="bp-line"><i></i></div>
-        <div class="bp-box bp-ai"><p class="bp-k">Neuwo's AI</p><dl><div><dt>Topic</dt><dd class="bp-topic">Public transport</dd></div><div><dt>Section</dt><dd class="bp-sec">City news</dd></div><div><dt>Brand safety</dt><dd>✓ Suitable</dd></div><div><dt>Ad place</dt><dd>Between answers</dd></div></dl></div>
-        <div class="bp-line"><i></i></div>
-        <div class="bp-box bp-buy"><p class="bp-k">Buyers</p><p class="bp-b bid">Buyer A</p><p class="bp-b bid won">Buyer B</p><p class="bp-b bid">Buyer C</p></div>
-      </div>
-      <figcaption>Example. Buyers get the topic, never the reader. <button class="mo-pause" type="button" hidden>Pause the animation</button></figcaption>
-    </figure>
-    <div class="tcards t3">
-      <div><span class="tico"><i data-lucide="tags"></i></span><h3>10,000+ IAB-aligned topics</h3><p>Tagged by Neuwo's own AI, down to the paragraph and the reader's question.</p></div>
-      <div><span class="tico g"><i data-lucide="shield-check"></i></span><h3>Brand safety signals</h3><p>Every page carries brand safety signals, so buyers bid with confidence.</p></div>
-      <div><span class="tico"><i data-lucide="eye-off"></i></span><h3>The topic, never the reader</h3><p>Bids carry the topic and where the slot sits. No question text, no answer text, no profile.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="earn">
+<section class="band tint" id="features">
   <div class="wrap">
     <div class="head c">
-      <h2>How you earn</h2>
-      <p class="lede">The Companion costs nothing to add. The answer pages it opens are new ad inventory, and you share in it.</p>
+      <h2>Everything readers expect from an assistant</h2>
+      <p class="lede">Start small and add more when you are ready.</p>
     </div>
-    <div class="tcards t3">
-      <div><span class="tico g"><i data-lucide="badge-check"></i></span><h3>Free to add</h3><p>No fee to put the Companion on your site.</p></div>
-      <div><span class="tico"><i data-lucide="wallet-cards"></i></span><h3>A revenue share</h3><p>You earn a share of the revenue from every ad on the answer pages: bands, rails and in-thread places.</p></div>
-      <div><span class="tico g"><i data-lucide="trending-up"></i></span><h3>Reported per placement</h3><p>Impressions, CPM and revenue for each answer-page placement, in your dashboard.</p></div>
+    <div class="bento" id="bento">
+      <div class="tile w3">
+        <div class="lookt">
+      <div class="skins" role="group" aria-label="Try a site's look">
+        <button type="button" aria-pressed="true" data-skin="0"><i style="background:#0a7ea4"></i>Courier</button>
+        <button type="button" aria-pressed="false" data-skin="1"><i style="background:#b3261e"></i>Daily red</button>
+        <button type="button" aria-pressed="false" data-skin="2"><i style="background:#1d6b4f"></i>Green weekly</button>
+      </div>
+      <div class="skin" id="skin" aria-live="polite">
+        <div class="sk-h"><span class="sk-m">MB</span><span class="sk-n">Ask the Courier</span></div>
+        <div class="sk-b">
+          <span class="sk-you">How often do the trams run now?</span>
+          <span class="sk-ans">Every six minutes at peak hours, and every ten in the evening. <span class="sk-c">1</span></span>
+          <span class="sk-q">What did it cost? <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="sk-ask">Ask about this story… <span class="sk-go" aria-hidden="true">➤</span></div>
+      </div>
+        </div>
+        <div><h3>Looks like your site</h3><p>Your colours, fonts and logo, in the place you choose: under the lead image, in the text or as a floating button.</p></div>
+      </div>
+      <div class="tile w3">
+        <div class="chat"><span class="u">How often do the trams run now?</span><span class="b">Every six minutes at peak times <span class="n">1</span></span><span class="u">And in the evening?</span><span class="b">Every ten minutes <span class="n">2</span></span><span class="u">What did it cost?</span><span class="b">About eight per cent less than the budget <span class="n">1</span></span><div class="ask"><span class="typed"></span><b><i data-lucide="send-horizontal"></i></b></div></div>
+        <div><h3>A real conversation</h3><p>Follow-up questions keep the context, and every answer shows its sources.</p></div>
+      </div>
+      <div class="tile">
+        <div><div class="hi" id="hello">Ask about this story</div><div class="langs" id="langs"></div></div>
+        <div><h3>All languages</h3><p>It reads the language of the page and answers in it.</p></div>
+      </div>
+      <div class="tile">
+        <div class="qs"><div class="q">Why did it finish early? <i data-lucide="arrow-right"></i></div><div class="q">What did it cost? <i data-lucide="arrow-right"></i></div></div>
+        <div><h3>Summary and questions</h3><p>Written from the story itself, ready to tap.</p></div>
+      </div>
+      <div class="tile">
+        <div class="wave" aria-hidden="true" id="wave"></div>
+        <div><h3>Listen and voice</h3><p>Hear the story, or ask a question by speaking.</p></div>
+      </div>
+      <div class="tile">
+        <ul class="facts2"><li><i data-lucide="check"></i>Reopened a month ahead of plan</li><li><i data-lucide="check"></i>About 8% under budget</li><li><i data-lucide="check"></i>Trams every six minutes at peak</li></ul>
+        <div><h3>Key facts</h3><p>The story in a few lines, each checked against the text.</p></div>
+      </div>
+      <div class="tile">
+        <div class="qs"><div class="opt">Six months</div><div class="opt right"><i></i>Eleven months <span aria-hidden="true">✓</span></div></div>
+        <div><h3>Quiz</h3><p>Three questions on the story, with an ad place beside the score.</p></div>
+      </div>
+      <div class="tile">
+        <div class="qs"><span class="spons">Sponsored</span><div class="q">Can I pay for the tram with my phone? <i data-lucide="chevron-down"></i></div></div>
+        <div><h3>Sponsored question</h3><p>An advertiser's approved answer, word for word and labelled.</p></div>
+      </div>
+    </div>
+    <div class="more-w"><button type="button" class="mbtn" id="moreW" aria-expanded="false" aria-controls="widgets"><span>See all widgets</span><i data-lucide="chevron-down"></i></button></div>
+    <div id="widgets" hidden>
+      <div class="wg">
+        <div class="wlist" role="tablist" aria-label="Companion widgets" id="wlist"></div>
+        <div class="wstage"><div class="beam"><div class="card" id="wcard" role="tabpanel"></div></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band tour" id="analytics">
+<section class="band dark" id="analytics" data-neuwo-theme="dark">
   <div class="wrap">
     <div class="head">
-      <h2>Real-time reader intent, in an extended dashboard</h2>
-      <p class="lede">See what readers ask as they ask it: the top and rising questions, and which ones no story of yours answers yet, so editors can plan the stories readers want next.</p>
+      <h2>See what readers want to know</h2>
+      <p class="lede">The dashboard shows the questions as readers ask them, and which ones no story of yours answers yet.</p>
     </div>
     <figure class="dash" id="dash" aria-label="Sample dashboard with made-up numbers">
-      <div class="da-hd"><b>Companion dashboard</b><span class="da-live"><i aria-hidden="true"></i>Live</span><span class="da-s">Sample data</span></div>
+      <div class="da-hd"><b>Companion dashboard</b><span class="da-live"><i aria-hidden="true"></i>Live</span></div>
       <dl class="da-k"><div><dt>Questions asked</dt><dd data-kpi="asked" data-v="4180">4,180</dd></div><div><dt>Readers who interact</dt><dd>6%</dd></div><div><dt>Time on site</dt><dd>3:40</dd></div><div><dt>Clicks to other articles</dt><dd data-kpi="clicks" data-v="926">926</dd></div><div><dt>Found it helpful</dt><dd>84%</dd></div></dl>
       <div class="da-g">
         <section class="da-c"><h3>Rising questions</h3><ol class="da-rise"><li data-v="412"><b>Is the Line 2 extension approved?</b><em>412</em><span class="da-bar"><i style="transform:scaleX(1.000)"></i></span><small class="gap">Rising · no story answers this yet</small></li><li data-v="388"><b>What does the new budget change for renters?</b><em>388</em><span class="da-bar"><i style="transform:scaleX(0.942)"></i></span><small>Answered by 3 of your stories</small></li><li data-v="351"><b>When does the ferry timetable change?</b><em>351</em><span class="da-bar"><i style="transform:scaleX(0.852)"></i></span><small>Answered by 1 story</small></li><li data-v="326"><b>Will the pool reopen this month?</b><em>326</em><span class="da-bar"><i style="transform:scaleX(0.791)"></i></span><small class="gap">No story answers this yet</small></li><li data-v="291"><b>Who is playing at the winter concert?</b><em>291</em><span class="da-bar"><i style="transform:scaleX(0.706)"></i></span><small>Answered by 2 of your stories</small></li></ol></section>
@@ -741,74 +634,38 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
         <section class="da-c"><h3>Revenue by ad place</h3><table><thead><tr><th scope="col">Ad place</th><th scope="col">Impressions</th><th scope="col">CPM</th><th scope="col">Revenue</th></tr></thead><tbody><tr data-imp="8200" data-cpm="2"><th scope="row">Top and bottom bands</th><td>8,200</td><td>€2.00</td><td>€16.40</td></tr><tr data-imp="5400" data-cpm="2.5"><th scope="row">Side rails</th><td>5,400</td><td>€2.50</td><td>€13.50</td></tr><tr data-imp="6100" data-cpm="4"><th scope="row">Between answers</th><td>6,100</td><td>€4.00</td><td>€24.40</td></tr><tr data-imp="3900" data-cpm="2"><th scope="row">Under the articles</th><td>3,900</td><td>€2.00</td><td>€7.80</td></tr></tbody></table></section>
         <section class="da-c"><h3>Most-asked topics by section</h3><ul class="da-top"><li><b>Transport</b><em>38%</em><span class="da-bar"><i style="transform:scaleX(1.000)"></i></span></li><li><b>City</b><em>24%</em><span class="da-bar"><i style="transform:scaleX(0.632)"></i></span></li><li><b>Money</b><em>17%</em><span class="da-bar"><i style="transform:scaleX(0.447)"></i></span></li><li><b>Culture</b><em>12%</em><span class="da-bar"><i style="transform:scaleX(0.316)"></i></span></li><li><b>Sport</b><em>9%</em><span class="da-bar"><i style="transform:scaleX(0.237)"></i></span></li></ul></section>
       </div>
-      <figcaption>Made-up numbers, to show what the dashboard holds. Not results. <button class="mo-pause" type="button" hidden>Pause the animation</button></figcaption>
+      <figcaption>Sample numbers, not results. <button class="mo-pause" type="button" hidden>Pause the animation</button></figcaption>
     </figure>
   </div>
 </section>
 
-<!-- Hidden until publishers agree to screenshots: see drafts/gist-sections/TO-CONFIRM.md -->
-<section class="band tour" id="wild" hidden>
-  <div class="wrap dwrap"><p class="dflag"><i data-lucide="pencil-line"></i>Draft · amber text is a placeholder or needs confirming</p>
-    <div class="head c">
-      <h2>On real publisher pages</h2>
-      <p class="lede">The Companion under the lead image, in the site's own language and layout.</p>
-    </div>
-    <div class="wild" style="width:100%">
-      <div class="wtabs" role="tablist" aria-label="Publishers running the Companion" id="wildTabs"></div>
-      <figure class="wshot" style="margin:0" role="tabpanel" id="wildShot"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band tour" id="why">
-  <div class="wrap">
-    <div class="head c">
-      <h2>Why Neuwo</h2>
-      <p class="lede">Four things that set the Companion apart.</p>
-    </div>
-    <div class="tcards whyg">
-      <div><span class="tico"><i data-lucide="library"></i></span><h3>Only your content</h3><p>No outside library and no other publishers in your answers. Every source is one of your own stories.</p></div>
-      <div><span class="tico g"><i data-lucide="languages"></i></span><h3>All languages</h3><p>Not a short list. The Companion speaks every language, from Latin America to Asia and Southern Europe.</p></div>
-      <div><span class="tico"><i data-lucide="shield-check"></i></span><h3>EU data, GDPR by design</h3><p>Data stays in the EU. No reader profile, ever.</p></div>
-      <div><span class="tico g"><i data-lucide="tags"></i></span><h3>Contextual intelligence in every bid</h3><p>Topic and brand safety signals in every bid raise the value of every answer placement.</p></div>
-    </div>
-  </div>
-</section>
-
-
-
-
 <section class="band" id="trust">
-  <div class="wrap dwrap">
+  <div class="wrap">
     <div class="head c">
       <h2>Your journalism stays yours</h2>
       <p class="lede">The Companion works for your site, with your stories, under your rules.</p>
     </div>
-    <div class="tcards" style="width:100%">
-      <div><span class="tico"><i data-lucide="library"></i></span><h3>Only your stories</h3><p>Answers come from your own site, with up to five of your articles cited by number.</p></div>
-      <div><span class="tico g"><i data-lucide="shield-check"></i></span><h3>No reader profile</h3><p>Ads get the page's topic and the slot's place. Never the question, the answer or the reader.</p></div>
-      <div><span class="tico"><i data-lucide="brain"></i></span><h3>Not used for training</h3><p>Your articles are not used to train AI models.</p></div>
-      <div><span class="tico g"><i data-lucide="eye-off"></i></span><h3>Take any story out</h3><p>Remove an article or a whole section from the answers at any time.</p></div>
+    <div class="tcards">
+      <div><span class="tico"><i data-lucide="library"></i></span><h3>Only your stories</h3><p>No outside library and no other publishers. Every source is one of your articles, and you can take any story out.</p></div>
+      <div><span class="tico g"><i data-lucide="eye-off"></i></span><h3>No reader profile</h3><p>Ads get the page's topic and the ad's place. Never the question, the answer or the reader.</p></div>
+      <div><span class="tico"><i data-lucide="shield-check"></i></span><h3>EU data and GDPR</h3><p>Data stays in the EU, and the Companion is GDPR by design.</p></div>
+      <div><span class="tico g"><i data-lucide="brain"></i></span><h3>Not used for training</h3><p>Your articles are not used to train AI models.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="setup">
+<section class="band tint" id="setup">
   <div class="wrap">
-    <div class="head c">
-      <h2>Live in minutes</h2>
-      <p class="lede">The Companion ships inside the Neuwo SDK. Turning it on is configuration, per site and per device, with no code release.</p>
-    </div>
-    <div class="setup">
-      <div><span class="tico"><i data-lucide="code-xml"></i></span><h3>Already on the page</h3><p>Sites running Neuwo ads already load the SDK. Nothing new goes into your page's code.</p></div>
-      <div><span class="tico g"><i data-lucide="mouse-pointer-click"></i></span><h3>Pick the place</h3><p>One setting places the card, for example under the lead image: <code>ui.aianswer.assistant</code>.</p></div>
-      <div><span class="tico"><i data-lucide="toggle-right"></i></span><h3>Switch parts on</h3><p>Site-wide answers with <code>ui.aianswer.scope</code>, the ad places with <code>ui.aianswer.pageAds</code>, one key at a time.</p></div>
-    </div>
-    <div class="snote"><span><i data-lucide="calendar-check"></i>Live in minutes once the settings are on</span><span><i data-lucide="badge-dollar-sign"></i>Free to add</span><span><i data-lucide="shield-check"></i>Data stays in the EU</span></div>
+    <div class="head c"><h2>Live in minutes</h2></div>
+    <ol class="setup">
+      <li><b class="num" aria-hidden="true">1</b><h3>We switch it on</h3><p>Neuwo sets up the Companion for your site.</p></li>
+      <li><b class="num" aria-hidden="true">2</b><h3>You pick the placement</h3><p>Under the lead image, in the text or as a floating button.</p></li>
+      <li><b class="num" aria-hidden="true">3</b><h3>It's live</h3><p>Readers start asking, and you see their questions in your dashboard.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="band tour" id="faq">
+<section class="band" id="faq">
   <div class="wrap">
     <div class="head c"><h2>Questions publishers ask</h2></div>
     <div class="faq" id="faqList"></div>
@@ -820,16 +677,16 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
     <neuwo-cta variant="spotlight" pulse>
       Ready to <span data-accent>own the answer</span> on your site?
       <span slot="sub">See the Companion on one of your own articles, with your stories as its sources.</span>
-      <neuwo-button slot="actions" variant="solid" size="lg" href="https://neuwo.ai/" target="_blank" rel="noopener">Book a demo</neuwo-button>
+      <neuwo-button slot="actions" variant="solid" size="lg" href="https://neuwo.ai/contact" target="_blank" rel="noopener">Book a demo</neuwo-button>
     </neuwo-cta>
   </div>
 </section>
 </main>
 
-<footer>
+<footer data-neuwo-theme="dark">
   <div class="wrap">
     <neuwo-logo></neuwo-logo>
-    <p>Neuwo Companion is part of the Neuwo monetisation platform. The news site, stories, answers, polls, products and advertisers in the demos are examples; photos: Fons Heijnsbroek, CC0 1.0.</p>
+    <p>Neuwo Companion is part of the Neuwo monetisation platform. Photos: Fons Heijnsbroek and Matthew Henry, CC0 1.0.</p>
   </div>
 </footer>
 
@@ -1017,8 +874,7 @@ const WIDGETS = [
 ];
 const SIMPLE = ['A tram line in the city was closed for repairs. Workers fixed it faster and cheaper than planned, mostly at night. Now trams come more often.', 'La línea 4 volvió a funcionar un mes antes de lo previsto y por debajo del presupuesto, tras once meses de obras nocturnas.', 'Linja 4 avattiin kuukauden etuajassa ja alle budjetin, yksitoista kuukautta kestäneiden yötöiden jälkeen.'];
 const wlist = $('#wlist'), wcard = $('#wcard');
-wlist.innerHTML = WIDGETS.map((w, i) => `<button class="wb" type="button" role="tab" id="w-${i}" aria-controls="wcard" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span class="tico${i % 2 ? ' g' : ''}"><i data-lucide="${w.ic}"></i></span><b>${w.name}</b><span>${w.d}</span></button>`).join('') +
-  `<p class="wnote">Turn them on and order them with one setting: <code>assistantSections = facts,who,poll,quiz,ask</code></p>`;
+wlist.innerHTML = WIDGETS.map((w, i) => `<button class="wb" type="button" role="tab" id="w-${i}" aria-controls="wcard" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span class="tico${i % 2 ? ' g' : ''}"><i data-lucide="${w.ic}"></i></span><b>${w.name}</b><span>${w.d}</span></button>`).join('');
 const wBtns = [...wlist.querySelectorAll('.wb')];
 let wcur = 0;
 function showW(i) {
@@ -1051,6 +907,12 @@ wcard.addEventListener('click', e => {
   if (act === 'spq') { const n = $('#spNote'); n.hidden = !n.hidden; }
 });
 showW(0);
+$('#moreW').addEventListener('click', e => {
+  const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open); $('#widgets').hidden = !open;
+  b.querySelector('span').textContent = open ? 'Hide the widgets' : 'See all widgets';
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+});
 
 /* bento: cursor spotlight, languages, sound wave */
 $('#bento').addEventListener('pointermove', e => {
@@ -1079,7 +941,7 @@ async function auctions() {
     for (const s of slots) {
       s.classList.add('bid'); await sleep(700);
       s.classList.remove('bid'); s.classList.add('won');
-      s.innerHTML = `<span class="tag">Ad</span>${s.dataset.ad}`;
+      s.innerHTML = `${label.get(s).match(/<span class="tag">.*?<\/span>/)[0]}${s.dataset.ad}`;
       await sleep(350);
     }
     await sleep(3200);
@@ -1091,7 +953,7 @@ if (!RM) new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting
 const FAQ = [
   ['Where do the answers come from?', 'From your own content only: the article on the page, or with site-wide answers, the stories in your site\'s index. The model is never asked to use the open web.'],
   ['Can it make things up?', 'The SDK checks every answer before showing it. A sentence about the current article must quote it word for word, sources must be on your own domains, and a sentence without a source is dropped. When nothing is left, the reader is told the site has not covered it.'],
-  ['Does it slow the article down?', 'The card is drawn by the Neuwo SDK, which loads after your page, and its questions go to Neuwo\'s answer service, not to your servers. Nothing is added to your page\'s own code.'],
+  ['Does it slow the article down?', 'The card is drawn by the Neuwo SDK, which loads after your page, and its questions go to Neuwo\'s answer service, not to your servers.'],
   ['What do advertisers learn?', 'The topic of the page (IAB content ids) and where the slot sits. Questions, answers and anything about the reader stay out of the bid request.'],
   ['What about our archive and paywall?', 'You decide which stories the site index covers and for how long, and that is written into the agreement. Answers only link to your own domains.'],
   ['What does it cost?', 'Nothing to add. You earn a revenue share on the ads on the answer pages, reported per placement in your dashboard.'],
@@ -1104,15 +966,9 @@ $('#faqList').innerHTML = FAQ.map(f => `<details><summary>${f[0]}<i data-lucide=
 /* nav: the section in view */
 const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
 const navObs = new IntersectionObserver(es => es.forEach(x => {
-  if (x.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id));
+  navLinks.forEach(a => { if (a.getAttribute('href') === '#' + x.target.id) a.classList.toggle('on', x.isIntersecting); });
 }), { rootMargin: '-45% 0px -50% 0px' });
 navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) navObs.observe(s); });
-
-/* the statement: words light up as it scrolls through */
-const st = $('#stmt');
-const ACC = ['your', 'page,', 'words,', 'ads.'];
-st.innerHTML = st.textContent.split(' ').map(w => `<span class="w${ACC.includes(w) ? ' acc' : ''}">${w}</span>`).join(' ');
-const words = [...st.querySelectorAll('.w')];
 
 /* motion: GSAP + ScrollTrigger + Lenis, all optional */
 if (!RM && window.gsap && window.ScrollTrigger) {
@@ -1133,27 +989,8 @@ if (!RM && window.gsap && window.ScrollTrigger) {
     gsap.from('#shot', { y: 40, opacity: 0, scale: .97, duration: 1, delay: .15, ease: 'power3.out' });
   }
   gsap.to('#shot', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  ScrollTrigger.create({ trigger: st, start: 'top 85%', end: 'bottom 45%', scrub: true,
-    onUpdate: s => { const n = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < n)); } });
-  document.querySelectorAll('.facts b[data-to]').forEach(b => {
-    const to = +b.dataset.to; const o = { v: 0 };
-    ScrollTrigger.create({ trigger: b, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.2, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v); } }) });
-  });
-  gsap.utils.toArray('.tile,.setup > div,.wb').forEach((el, i) => gsap.from(el, { y: 26, duration: .7, ease: 'power3.out', delay: (i % 3) * .06, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
-} else {
-  words.forEach(w => w.classList.add('lit'));
+  gsap.utils.toArray('.tile,.ben > div,.setup > li').forEach((el, i) => gsap.from(el, { y: 26, duration: .7, ease: 'power3.out', delay: (i % 3) * .06, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
 }
-/* Draft: publisher screenshots (placeholders until each publisher agrees). */
-const WILD = [['[Publisher A]', 'article page, card under the lead image'], ['[Publisher B]', 'gallery page, card after the photos'], ['[Publisher C]', 'answer page with its ad places']];
-function showWild(i) {
-  [...$('#wildTabs').children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-  $('#wildShot').innerHTML = `<div class="bar"><i></i><i></i><i></i>&nbsp;${WILD[i][0].toLowerCase().replace(/[^a-z]/g, '')}.example</div><div class="ph"><i data-lucide="image"></i><b>Screenshot: <mark class="tbc">${WILD[i][0]}</mark>, ${WILD[i][1]}</b><span class="small"><mark class="tbc">Needs the publisher's OK before it goes public</mark></span></div><figcaption><mark class="tbc">[One line on the result there, e.g. "x questions a day in the first week"]</mark></figcaption>`;
-  icons();
-}
-$('#wildTabs').innerHTML = WILD.map((w, i) => `<button role="tab" id="wt${i}" aria-controls="wildShot"><mark class="tbc">${w[0]}</mark></button>`).join('');
-[...$('#wildTabs').children].forEach((b, i) => b.addEventListener('click', () => showWild(i)));
-showWild(0);
-
 /* look and feel: the same card in three made-up sites' brands */
 const SKINS = [
   { acc: '#0a7ea4', bg: '#ffffff', tx: '#232a36', hf: "'Outfit',system-ui,sans-serif", sf: "'Noto Sans',system-ui,sans-serif", m: 'MB', n: 'Ask the Courier' },
