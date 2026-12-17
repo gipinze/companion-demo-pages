@@ -300,15 +300,37 @@ font-family:var(--neuwo-font-text);background:var(--neuwo-color-surface-solid);c
 .adv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .page2{width:100%;max-width:600px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-xl);background:var(--neuwo-color-surface-solid);overflow:hidden;box-shadow:var(--neuwo-shadow-xl)}
 .page2 .hd{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--cp-line);font-family:var(--neuwo-font-heading);font-weight:600;color:var(--neuwo-color-heading)}
-.page2 .row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;padding:20px}
-.page2 .mid{display:grid;gap:14px;align-content:start}
+/* the ad places: the row's data-lay turns each one on or off, the card keeps its height */
+.page2 .row{display:grid;grid-template-columns:minmax(0,1fr) 0px;height:430px;padding:20px;transition:grid-template-columns .6s var(--neuwo-easing-emphasis)}
+.page2 .mid{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.page2 .mid>.you{align-self:flex-end}
+.page2 .mid>p,.page2 .nx{margin-top:14px!important}
+.page2 .askb{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:5px 5px 5px 16px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);background:var(--neuwo-color-body-bg);color:var(--neuwo-color-text-muted);font-size:.9rem}
+.page2 .askb span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.page2 .askb i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--neuwo-color-blue);color:#06222a}
+.page2 .askb svg{width:16px;height:16px}
+.slot{overflow:hidden;opacity:0;transition:height .6s var(--neuwo-easing-emphasis),opacity .35s}
+.mid .slot{height:0}
+.mid .slot .adp{height:54px;margin-top:14px;gap:0;line-height:1.35}
+.slot.rail2{padding-left:18px;min-width:0}
+.slot.rail2 .adp{width:132px;height:100%}
+:is([data-lay=under],[data-lay=all]) .s-under,:is([data-lay=answer],[data-lay=all]) .s-answer{height:68px;opacity:1}
+.page2 .row:is([data-lay=rail],[data-lay=all]){grid-template-columns:minmax(0,1fr) 150px}
+:is([data-lay=rail],[data-lay=all]) .rail2{opacity:1}
+.lays{margin-top:20px}
+.lays p{margin:0 0 10px;color:var(--neuwo-color-text-muted);font-size:.9rem}
+.lays div{display:flex;flex-wrap:wrap;gap:8px}
+.lays button{min-height:44px;padding:0 16px;border:1px solid var(--cp-line);border-radius:var(--neuwo-radius-full);background:var(--neuwo-color-surface-solid);color:var(--neuwo-color-text);font:500 .88rem var(--neuwo-font-text);cursor:pointer;transition:border-color .2s,background .2s}
+.lays button:hover{border-color:var(--neuwo-color-blue)}
+.lays button:focus-visible{outline:2px solid var(--neuwo-color-blue-ink);outline-offset:2px}
+.lays button[aria-pressed=true]{border-color:var(--neuwo-color-blue);background:color-mix(in srgb,var(--neuwo-color-blue) 14%,var(--neuwo-color-surface-solid));color:var(--neuwo-color-heading)}
 .page2 .you{animation:none;justify-self:end;font-size:.94rem;padding:9px 14px}
 .page2 p{margin:0;padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--neuwo-color-body-bg);color:var(--neuwo-color-text);line-height:1.5;font-size:.94rem}
-.page2 .nx{padding:11px 14px;border:1px solid var(--cp-line);border-radius:10px;color:var(--neuwo-color-text);font-size:.9rem}
-.adp{display:grid;place-content:center;justify-items:center;gap:2px;min-height:150px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--neuwo-color-text-muted) 15%,var(--neuwo-color-surface-solid));color:var(--neuwo-color-text);text-align:center;font-size:.84rem}
+.page2 .nx{margin-bottom:14px;padding:11px 14px;border:1px solid var(--cp-line);border-radius:10px;color:var(--neuwo-color-text);font-size:.9rem}
+.adp{display:grid;place-content:center;justify-items:center;gap:1px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--neuwo-color-text-muted) 15%,var(--neuwo-color-surface-solid));color:var(--neuwo-color-text);text-align:center;font-size:.84rem}
 .adp b{font-weight:600;color:var(--neuwo-color-heading);font-size:.9rem}
 @media (max-width:900px){.adv{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.page2 .row{grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:14px}.page2 .row>.adp{font-size:.76rem}.page2 .row>.adp b{font-size:.74rem}.adp{padding:6px}}
+@media (max-width:520px){.page2 .row{height:490px;padding:14px}.page2 .row:is([data-lay=rail],[data-lay=all]){grid-template-columns:minmax(0,1fr) 98px}.slot.rail2{padding-left:12px}.slot.rail2 .adp{width:86px;padding:4px;font-size:.74rem}.slot.rail2 .adp b{font-size:.7rem}.page2 :is(.you,p){font-size:.88rem}}
 .adv ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--neuwo-space-5)}
 .adv li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--neuwo-space-4)}
 .adv li p{color:var(--neuwo-color-text-muted);font-size:var(--neuwo-font-size-sm)}
@@ -661,17 +683,25 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 
 <section class="band" id="earn">
   <div class="wrap adv">
-    <div class="page2" role="img" aria-label="An answer card with two ad places: one in the thread, under the answer, and one in the rail beside it.">
+    <div>
+    <div class="page2" role="img" aria-label="An answer card. Its ad places change from layout to layout: a banner under the chat box, a banner in the answer, a tall ad in the side rail, or all of them.">
       <div class="hd"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--neuwo-color-blue)" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path fill="var(--neuwo-color-green)" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Neuwo Companion</div>
-      <div class="row">
+      <div class="row" id="layRow" data-lay="under">
         <div class="mid">
           <div class="you">Where can I buy a monthly pass?</div>
           <p>At any ticket machine on the line, or in the city's transport app.</p>
-          <div class="adp"><b>Advertisement</b><span>In the thread</span></div>
+          <div class="slot s-answer"><div class="adp"><b>Advertisement</b><span>In the answer</span></div></div>
           <div class="nx">Which stops have a ticket machine?</div>
+          <div class="askb"><span>Ask a question…</span><i><i data-lucide="send-horizontal"></i></i></div>
+          <div class="slot s-under"><div class="adp"><b>Advertisement</b><span>Under the chat box</span></div></div>
         </div>
-        <div class="adp"><b>Advertisement</b><span>In the rail</span></div>
+        <div class="slot rail2"><div class="adp"><b>Advertisement</b><span>Side rail</span></div></div>
       </div>
+    </div>
+    <div class="lays" role="group" aria-label="Where the ads go">
+      <p>You choose where the ads go. Pick a layout to stop on it.</p>
+      <div id="lays"><button type="button" data-l="under" aria-pressed="true">Under the chat box</button><button type="button" data-l="answer" aria-pressed="false">In the answer</button><button type="button" data-l="rail" aria-pressed="false">Side rail</button><button type="button" data-l="all" aria-pressed="false">All of them</button></div>
+    </div>
     </div>
     <div class="earnt">
       <div class="head" style="margin:0">
@@ -680,7 +710,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       </div>
       <ul>
         <li><span class="tico g"><i data-lucide="badge-check"></i></span><div><b>Free to add</b><p>No fee to put the Companion on your site.</p></div></li>
-        <li><span class="tico"><i data-lucide="wallet-cards"></i></span><div><b>A revenue share on every answer page</b><p>You earn a share from both ad places in the picture.</p></div></li>
+        <li><span class="tico"><i data-lucide="wallet-cards"></i></span><div><b>A revenue share on every answer page</b><p>You earn a share from every ad place you turn on.</p></div></li>
         <li><span class="tico g"><i data-lucide="trending-up"></i></span><div><b>Contextual signals that raise the CPM</b><p>Neuwo's AI tags each story and question with its topic and brand safety, so buyers know what they bid on.</p></div></li>
       </ul>
     </div>
@@ -1190,6 +1220,14 @@ dform.addEventListener('submit', e => {
 
 /* nav: the section in view */
 const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
+/* how you earn: the ad places move from layout to layout until the visitor picks one */
+const LAYS = [...document.querySelectorAll('#lays button')];
+let layOn = !RM, laySeen = false, layI = 0;
+function setLay(i) { layI = i; $('#layRow').dataset.lay = LAYS[i].dataset.l; LAYS.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); }
+LAYS.forEach((b, i) => b.addEventListener('click', () => { layOn = false; setLay(i); }));
+new IntersectionObserver(es => { laySeen = es.some(x => x.isIntersecting); }, { threshold: .4 }).observe($('.page2'));
+setInterval(() => { if (layOn && laySeen && !document.hidden) setLay((layI + 1) % LAYS.length); }, 3200);
+
 const navObs = new IntersectionObserver(es => es.forEach(x => {
   navLinks.forEach(a => { if (a.getAttribute('href') === '#' + x.target.id) a.classList.toggle('on', x.isIntersecting); });
 }), { rootMargin: '-45% 0px -50% 0px' });
