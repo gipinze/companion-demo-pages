@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-neuwo-theme="light" data-neuwo-theme="dark">
+<html lang="en" data-neuwo-theme="light">
 <head>
 <meta charset="utf-8">
+<script>try { const theme = localStorage.getItem("neuwo-theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.neuwoTheme = theme; } catch {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuwo Companion</title>
 <meta name="description" content="Neuwo Companion is the AI answer engine that lives on your articles: readers ask, it answers from your own journalism with numbered sources, and the answer page carries your ads.">
@@ -18,11 +19,14 @@
 <meta name="theme-color" content="#f7f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300A3C7'/%3E%3Cstop offset='1' stop-color='%2376BC21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M16 5l2.2 7.8L26 15l-7.8 2.2L16 25l-2.2-7.8L6 15l7.8-2.2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<meta name="claude:search" content="Product page for the Neuwo Companion, an AI answer card for news articles. Light page in nine blocks: a live demo, three benefits with a photo and a phone mockup, how it works, how publishers earn, features and widgets, a sample reader-intent dashboard, trust, getting started, and a FAQ.">
+<meta name="claude:search" content="Product page for the Neuwo Companion, an AI answer card for news articles. Light and dark themes, nine blocks: a live demo, three benefits with a photo and a phone mockup, how it works, how publishers earn, features and widgets, a sample reader-intent dashboard, trust, getting started, and a FAQ.">
 <link rel="stylesheet" href="css/neuwo.css">
 <style>
-:root{--cp-max:1240px;--cp-line:color-mix(in srgb,var(--neuwo-color-text) 14%,transparent);--cp-soft:color-mix(in srgb,var(--neuwo-color-blue) 13%,transparent);--cp-gsoft:color-mix(in srgb,var(--neuwo-color-green) 13%,transparent);--cp-deep:color-mix(in srgb,var(--neuwo-color-blue) 6%,var(--neuwo-color-body-bg));--cp-glass:color-mix(in srgb,var(--neuwo-color-surface-solid) 72%,transparent)}
+:root{--cp-glow:.16;--cp-max:1240px;--cp-line:color-mix(in srgb,var(--neuwo-color-text) 14%,transparent);--cp-soft:color-mix(in srgb,var(--neuwo-color-blue) 13%,transparent);--cp-gsoft:color-mix(in srgb,var(--neuwo-color-green) 13%,transparent);--cp-deep:light-dark(color-mix(in srgb,var(--neuwo-color-blue) 6%,var(--neuwo-color-body-bg)),oklch(13.5% 0.026 266.8));--cp-glass:color-mix(in srgb,var(--neuwo-color-surface-solid) 72%,transparent)}
 *{box-sizing:border-box;min-width:0}
+:root[data-neuwo-theme=dark]{--cp-glow:.35}
+:root[data-neuwo-theme=light]:root{color-scheme:light}
+:root[data-neuwo-theme=dark]:root{color-scheme:dark}
 html{scroll-padding-top:84px}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -52,11 +56,12 @@ img{max-width:100%;display:block}
 .top nav a{color:var(--neuwo-color-text);text-decoration:none;font-size:var(--neuwo-font-size-sm);font-weight:500;padding:8px 12px;border-radius:var(--neuwo-radius-full);transition:background var(--neuwo-transition-fast),color var(--neuwo-transition-fast)}
 .top nav a:hover,.top nav a.on{color:var(--neuwo-color-heading);background:var(--cp-soft)}
 /* The menu is hidden on small screens, so the live demo link sits beside the main button there. */
+.top neuwo-theme-switch{flex:none}
 .mdemo{display:none;align-items:center;gap:4px;min-height:44px;padding:0 12px;color:var(--neuwo-color-text);font-weight:500;text-decoration:underline;text-underline-offset:4px}
-@media (max-width:860px){.top nav{display:none}.top neuwo-button{margin-left:auto}.mdemo{display:inline-flex}.hero .btns{align-items:center}}
+@media (max-width:860px){.top nav{display:none}.top neuwo-theme-switch{margin-left:auto}.top .wrap{gap:12px}.mdemo{display:inline-flex}.hero .btns{align-items:center}}
 
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 78% 12%,color-mix(in srgb,var(--neuwo-color-blue) 26%,transparent),transparent 70%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--neuwo-color-green) 12%,transparent),transparent 70%),var(--cp-deep)}
-.aur{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;background:radial-gradient(circle,var(--neuwo-color-blue),transparent 65%);right:-120px;top:-200px}
+.aur{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:var(--cp-glow);pointer-events:none;background:radial-gradient(circle,var(--neuwo-color-blue),transparent 65%);right:-120px;top:-200px}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,96px) clamp(40px,5vw,72px)}
 .hero .copy{display:grid;gap:var(--neuwo-space-6);align-content:center}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cp-line);background:var(--cp-glass);border-radius:var(--neuwo-radius-full);padding:5px 14px 5px 6px;font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text);width:max-content;max-width:100%}
@@ -374,7 +379,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
 .scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,6vw,88px)}
 .ph1{position:relative;padding-bottom:44px}
 .plat{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--neuwo-radius-2xl)}
-.phone{position:absolute;left:clamp(16px,4%,32px);bottom:0;width:236px;padding:8px;border-radius:34px;background:#11151c;box-shadow:0 24px 60px oklch(0% 0 0/.4)}
+.phone{position:absolute;left:clamp(16px,4%,32px);bottom:0;width:236px;padding:8px;border-radius:34px;background:#11151c;box-shadow:0 0 0 1px rgb(148 163 184/.35),0 24px 60px oklch(0% 0 0/.4)}
 .pscr{overflow:hidden;border-radius:26px;background:#f7f5f0;color:#1d232c}
 .pmast{padding:10px 14px 6px;font:700 .74rem/1.2 Georgia,'Times New Roman',serif;border-bottom:1px solid #d9d5cb}
 .part{display:grid;gap:6px;padding:8px 12px}
@@ -425,6 +430,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
       <a href="#faq">FAQ</a>
       <a href="https://gipinze.github.io/companion-demo-pages/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
     </nav>
+    <neuwo-theme-switch compact no-auto></neuwo-theme-switch>
     <neuwo-button variant="solid" size="sm" href="#contact">Book a demo</neuwo-button>
   </div>
 </header>
@@ -907,6 +913,9 @@ wcard.addEventListener('click', e => {
   if (act === 'spq') { const n = $('#spNote'); n.hidden = !n.hidden; }
 });
 showW(0);
+/* light and dark: the choice is kept, and the live demo site reads the same one */
+const inkBar = () => $('meta[name=theme-color]').content = document.documentElement.dataset.neuwoTheme === 'dark' ? '#0a0f1c' : '#f7f9fc'; inkBar();
+$('neuwo-theme-switch').addEventListener('change', e => { try { localStorage.setItem('neuwo-theme', e.currentTarget.value); } catch {} inkBar(); });
 $('#moreW').addEventListener('click', e => {
   const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', open); $('#widgets').hidden = !open;

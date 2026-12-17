@@ -1115,3 +1115,9 @@ async function showAdPage() {
 $("adpage-btn").addEventListener("click", showAdPage);
 $("edit-btn").addEventListener("click", () => { ui.edit = !ui.edit; stopTour(); syncSite(); render(); if (!$("drawer").hidden) renderDrawer(); toast(ui.edit ? "Edit Ad Places: change a size, remove an ad, or add one back, right in the demo." : "Edit Ad Places is off."); });
 window.__demo = { get state() { return S; }, set, CARD_AD, PLACE, showAdPage, encode, decode, mustOf, ask, ui, showMode, stopTour, get touring() { return $("frame").classList.contains("touring"); } };
+
+/* light and dark: the choice is kept, and the product page reads the same one */
+const themeBtn = $("theme-btn"), root = document.documentElement;
+const showTheme = () => { const dark = root.dataset.neuwoTheme === "dark"; themeBtn.setAttribute("aria-pressed", dark); document.querySelector("meta[name=theme-color]").content = dark ? "#060a14" : "#f8f9fd"; };
+themeBtn.addEventListener("click", () => { root.dataset.neuwoTheme = root.dataset.neuwoTheme === "dark" ? "light" : "dark"; try { localStorage.setItem("neuwo-theme", root.dataset.neuwoTheme); } catch {} showTheme(); });
+showTheme();
