@@ -325,7 +325,9 @@ const frameSeen = () => { const r = $("frame").getBoundingClientRect(); return r
 function toCard() { $("demo").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); setTimeout(() => { const b = cardBox(); viewTo(b.top - 24); }, reduced() ? 0 : 500); }
 
 /* ---------------- the card's parts ---------------- */
-const titleText = () => S.title.trim() || "AI assistant";
+// the card's name when the publisher types none: the demo writes it into the settings too (on a site an empty title shows "AI assistant")
+const TITLE_DEFAULT = "Neuwo Companion";
+const titleText = () => S.title.trim() || TITLE_DEFAULT;
 const hd = (...extra) => el("div", { class: "c-hd" }, el("span", { class: "c-sp", icon: "spark" }), el("h3", { class: "c-ttl", "aria-level": "2", text: titleText() }), el("span", { class: "c-hd-b" }, ...extra));
 const iconBtn = (icon, label, onclick, k, cls = "") => el("button", { type: "button", class: `c-ib ${cls}`, "aria-label": label, title: label, onclick, "data-k": k, icon });
 // a demo creative of any size; it keeps its shape and scales down (never up) to the room it has, as the SDK pins a creative
@@ -628,7 +630,7 @@ function render() {
         pill.hidden = (m === "anchoredFloat" && !pastCard()) || (ui.open && (m === "floating" || ui.via === "pill"));
         vp.append(pill);
     }
-    if (m === "sidebar" && !ui.open) vp.append(paint(el("button", { type: "button", class: "vp-edge", onclick: () => openPanel("edge"), "aria-label": "Open the AI assistant", title: "Open the AI assistant", "data-k": "edge", icon: "spark" })));
+    if (m === "sidebar" && !ui.open) vp.append(paint(el("button", { type: "button", class: "vp-edge", onclick: () => openPanel("edge"), "aria-label": "Open the Neuwo Companion", title: "Open the Neuwo Companion", "data-k": "edge", icon: "spark" })));
     if (ui.open) {
         if (m === "anchored" || (m === "anchoredFloat" && ui.via === "card")) vp.append(cv({ home: false, kind: "full" }));
         else if (m === "lightbox") vp.append(el("div", { class: "vp-dim", onclick: close }), cv({ home: false, kind: "lightbox" }));
@@ -722,8 +724,8 @@ function renderDrawer() {
                 el("code", { text: S.accent }),
                 ...[["#0aa5c3", "Neuwo blue"], ["#1f4e79", "Navy"], ["#c8102e", "News red"], ["#2e7d32", "Green"], ["#f5d90a", "Light yellow"]].map(([c, n]) => el("button", { type: "button", class: "swatch", style: `--c:${c}`, "aria-label": `${n} ${c}`, title: n, "aria-pressed": String(S.accent === c), onclick: () => set({ accent: c }), "data-k": "sw" + c })))),
             ...notes.map(t => el("p", { class: "warn", role: "status", text: t })),
-            el("div", { class: "fld" }, el("label", { class: "lbl", for: "ttl", text: "Card title (empty = AI assistant)" }),
-                el("input", { type: "text", id: "ttl", class: "txt", maxlength: "60", placeholder: "AI assistant", value: S.title, oninput: e => set({ title: e.target.value.replace(/\s+/g, " ").slice(0, 60) }, { drawer: false }), "data-k": "ttl" }))),
+            el("div", { class: "fld" }, el("label", { class: "lbl", for: "ttl", text: "Card title (empty = Neuwo Companion)" }),
+                el("input", { type: "text", id: "ttl", class: "txt", maxlength: "60", placeholder: TITLE_DEFAULT, value: S.title, oninput: e => set({ title: e.target.value.replace(/\s+/g, " ").slice(0, 60) }, { drawer: false }), "data-k": "ttl" }))),
         el("section", { class: "grp" }, el("h3", { text: "Width" }), seg("Width", WIDTHS.map(w => [w[0], w[1]]), S.width, v => set({ width: v })),
             el("p", { class: "hint", text: "The article column narrows to 390 px (phone) or 768 px (tablet)." })),
         ...warn.map(t => el("p", { class: "warn", text: t })));
@@ -796,7 +798,7 @@ function openDrawer(on) {
 function dashSettings(s) {
     const secs = sections(s), on = id => secs.includes(id);
     return { sections: secs, summary: on("summary"), questions: on("questions"), askBox: on("ask"), alsoLike: on("also"), listenArticle: on("listen"), voiceAsk: false,
-        alsoFeed: DEMO.articleFeed, alsoSources: ["similar"], ad: s.ad, adPos: s.adPos, adViewPos: "thread", title: s.title.trim(), logo: "", theme: s.theme, accent: s.accent, chatMax: 5,
+        alsoFeed: DEMO.articleFeed, alsoSources: ["similar"], ad: s.ad, adPos: s.adPos, adViewPos: "thread", title: s.title.trim() || TITLE_DEFAULT, logo: "", theme: s.theme, accent: s.accent, chatMax: 5,
         mode: s.mode, side: "right", offset: 16, expand: true, poll: DEMO.poll, videoFeed: DEMO.videoFeed, videoAdTag: "", newsletterUrl: DEMO.newsletterUrl,
         newsletterPrivacy: DEMO.newsletterPrivacy, newsletterText: DEMO.newsletterText, newsletterList: DEMO.newsletterList };
 }
