@@ -591,9 +591,9 @@ svg.spark :is(.s1,.s2){stroke:none}
 @container (max-width:609px){.c-ad2 .ad-d .pg-box+.pg-box{display:none}}
 
 /* ---------- 15 Dec UX round ---------- */
-/* hero: a picture of the card, and the five stats in one row */
-.stats{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1080px}
-@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:last-child{grid-column:1/-1}}
+/* hero: a picture of the card, and the four stats in one row */
+.stats{max-width:980px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hero-shot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;max-width:860px;margin:48px auto 0;border-radius:18px;overflow:hidden;background:#fff;color:var(--ink);text-align:left;box-shadow:0 30px 80px var(--drop),0 0 0 1px var(--edge);transform:rotate(-.6deg)}
 .hs-art{display:flex;flex-direction:column;gap:6px;padding:18px;background:#faf9f6}
 .hs-art img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 78%;border-radius:6px}
