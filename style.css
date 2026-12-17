@@ -864,8 +864,8 @@ svg.spark :is(.s1,.s2){stroke:none}
 :root[data-neuwo-theme=light] .logo path:nth-child(2){fill:oklch(22.93% .034 108.8)}
 .band .cta-l{margin-top:28px}
 
-/* the hero's picture: the anchored view. The card sits under the photo, in the article; a tapped question opens the answer over it */
-.hs-view{position:relative;height:590px;overflow:hidden;background:#faf9f6}
+/* the hero's picture: the anchored view. The card sits under the photo, in the article; a tapped question opens the answer in the card's own place, so the headline and the photo stay in view */
+.hs-view{position:relative;height:740px;overflow:hidden;background:#faf9f6}
 .hs-view::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:linear-gradient(rgb(250 249 246/0),#faf9f6)}
 .hs-art{display:flex;flex-direction:column;gap:8px;padding:18px 24px 0}
 .hs-art>b{font:700 24px/1.2 "Source Serif 4",Georgia,serif;color:#141a24}
@@ -875,13 +875,15 @@ svg.spark :is(.s1,.s2){stroke:none}
 .hp-q{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:#f1f5f9;color:#1d2430;font-size:14.5px;line-height:1.4;transition:border-color .2s,box-shadow .2s}
 .hp-q b{color:var(--blue-t)}
 .hp-q.tap{border-color:var(--blue);box-shadow:0 0 0 4px rgb(10 165 195/.22)}
-.hs-card{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;gap:12px;padding:16px 24px 18px;background:#fff;font-family:Outfit,sans-serif;visibility:hidden;clip-path:inset(var(--ct,50%) 24px var(--cb,15%) 24px round 14px);transition:clip-path .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
-.hs-card.open{visibility:visible;clip-path:inset(0);transition-delay:0s}
+.hs-card{position:absolute;z-index:1;top:var(--pt,50%);left:24px;right:24px;bottom:14px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 300px;gap:12px 18px;padding:14px 16px 16px;border:1px solid #cdeaf1;border-radius:14px;background:#fff;font-family:Outfit,sans-serif;visibility:hidden;clip-path:inset(0 0 var(--cb,15%) round 14px);transition:clip-path .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.hs-card .hs-hd{grid-column:1/-1}
+.hs-rest,.hs-t{transition:opacity .35s}
+.hs-view:has(.hs-card.open) :is(.hs-rest,.hs-t){opacity:0}
+.hs-card.open{visibility:visible;clip-path:inset(0 round 14px);transition-delay:0s}
 .hp-x{color:#55627a;font-size:15px}
 .hp-talk{position:relative;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow:hidden}
 .hs-card .hp-me,.hs-card .hp-a{font-size:16px}
-/* the ad at its real size and shape */
-.hs-card .hs-ad{align-self:center;box-sizing:border-box;width:300px;max-width:100%;height:250px;padding:18px}
+/* the ad beside the answer, at its real size; on phones a slim one below it */
+.hs-card .hs-ad{grid-area:2/2/span 2/auto;align-self:start;box-sizing:border-box;width:300px;height:250px;margin:0;padding:18px}
 .hero-shot figcaption{text-wrap:balance}
-@media (max-width:600px){.hs-view{height:610px}.hs-art{padding:16px 16px 0}.hs-art>b{font-size:19px}.hs-card{padding:14px 16px 16px;clip-path:inset(var(--ct,50%) 16px var(--cb,15%) 16px round 14px)}}
-@media (max-width:600px){.hs-card.open{clip-path:inset(0)}}
+@media (max-width:640px){.hs-view{height:660px}.hs-art{padding:16px 16px 0}.hs-art>b{font-size:19px}.hs-card{left:16px;right:16px;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:10px}.hs-card .hs-ad{grid-area:auto;width:100%;height:72px;padding:12px 14px}}

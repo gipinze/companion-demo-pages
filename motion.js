@@ -52,8 +52,8 @@ scene("hero-play", async nap => {
         q.firstElementChild.textContent = me.textContent = t.q; txt.textContent = t.a; src.textContent = t.src;
         await nap(2100);
         q.classList.add("tap"); await nap(650); q.classList.remove("tap");
-        // the answer grows out of the card and covers the article
-        page.style.setProperty("--ct", rest.offsetTop + "px"); page.style.setProperty("--cb", Math.max(0, page.offsetHeight - rest.offsetTop - rest.offsetHeight) + "px");
+        // the answer grows out of the card, in its own place: the headline and the photo stay in view
+        page.style.setProperty("--pt", rest.offsetTop + "px"); page.style.setProperty("--cb", Math.max(0, page.offsetHeight - rest.offsetHeight) + "px");
         page.classList.add("open"); show(me, true);
         await nap(600); show(dots, true); await nap(900); show(dots, false);
         show(ans, true); await nap(500); show(src, true);
