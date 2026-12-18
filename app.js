@@ -1134,7 +1134,7 @@ $("adpage-btn").addEventListener("click", showAdPage);
         }
         const [w, h] = btns[j].dataset.sz.split("x"), next = new Image();
         next.src = sampleUrl(w, h);
-        next.decode().catch(() => {}).then(() => { if (want !== j) return; vid.pause(); vid.hidden = true; img.hidden = false; img.src = next.src; img.width = +w; img.height = +h; img.style.width = Math.round(w * Math.min(1, 290 / h)) + "px"; cap.textContent = `${name} · ${w} × ${h}`; });
+        next.decode().catch(() => {}).then(() => { if (want !== j) return; vid.pause(); vid.hidden = true; img.hidden = false; img.src = next.src; img.style.aspectRatio = `${w}/${h}`; /* no width/height attributes: blocker lists hide img[width="728"][height="90"] */ img.style.width = Math.round(w * Math.min(1, 290 / h)) + "px"; cap.textContent = `${name} · ${w} × ${h}`; });
     };
     btns.forEach((b, j) => b.addEventListener("click", () => { auto = false; show(j); }));
     new IntersectionObserver(es => { seen = es.some(x => x.isIntersecting); }, { threshold: .4 }).observe(img.closest(".ad-show"));
