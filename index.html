@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261217f">
+<link rel="stylesheet" href="style.css?v=20261218">
 </head>
 <body>
 <header class="nav" id="top">
@@ -256,7 +256,7 @@
   <div class="wrap split">
     <div>
       <h2 id="ads-h">The ad travels with the conversation</h2>
-      <p class="sec-lede">The card carries a premium ad, in the size the site picks: 300 × 250, 336 × 280, 728 × 90, 300 × 600, or two 300 × 250 side by side on wide screens; phones get 300 × 250 or 320 × 100. When a reader asks a question, the ad moves into the conversation with them: it is never reloaded and never pushed off screen.</p>
+      <p class="sec-lede">The card carries one premium ad in a standard IAB size that the site picks. When a reader asks a question, the ad moves into the conversation with them: it is never reloaded and never pushed off screen.</p>
       <ul class="ticks">
         <li><b>Seen for longer.</b> The ad sits next to the answers the reader is reading.</li>
         <li><b>Placed where you want.</b> After the summary, after the answers, or at the end of the card.</li>
@@ -265,9 +265,10 @@
       </ul>
       <div class="cta cta-l"><button class="btn" type="button" id="adpage-btn">See the Full Page</button></div>
     </div>
-    <div class="ad-show" aria-hidden="true">
-      <div class="as-card"><p class="as-me">Is the new track quieter?</p><p class="as-a">Yes, engineers measured a drop of about a third in noise at the kerb during test runs.</p><p class="as-l">Advertisement</p>
-        <img class="as-ad" src="img/ad-300x250.webp" width="300" height="250" alt="" loading="lazy"></div>
+    <div class="ad-show">
+      <div class="as-card" aria-hidden="true"><p class="as-me">Is the new track quieter?</p><p class="as-a">Yes, engineers measured a drop of about a third in noise at the kerb during test runs.</p><p class="as-l">Advertisement</p>
+        <div class="as-frame"><img class="as-ad" id="asAd" src="img/ad-300x250.webp" width="300" height="250" alt="" loading="lazy"></div><p class="as-ask">Ask me anything</p></div>
+      <div class="as-sizes" role="group" aria-label="The ad's size"><p>IAB sizes the site can pick. Pick one to stop on it.</p><div id="asSizes"><button type="button" data-sz="300x250" aria-pressed="true"><b>Medium rectangle</b><span>300 × 250</span></button><button type="button" data-sz="336x280" aria-pressed="false"><b>Large rectangle</b><span>336 × 280</span></button><button type="button" data-sz="728x90" aria-pressed="false"><b>Leaderboard</b><span>728 × 90</span></button><button type="button" data-sz="300x600" aria-pressed="false"><b>Half page</b><span>300 × 600</span></button><button type="button" data-sz="320x100" aria-pressed="false"><b>Mobile banner</b><span>320 × 100</span></button></div></div>
     </div>
   </div>
   <div class="wrap">
@@ -370,7 +371,7 @@
   <div class="md-body" id="md-body"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script type="module" src="app.js?v=20261218"></script>
+<script type="module" src="app.js?v=20261218b"></script>
 <script type="module" src="motion.js?v=20261217e"></script>
 </body>
 </html>

@@ -1113,6 +1113,16 @@ async function showAdPage() {
     if (t === tour) { $("frame").classList.remove("touring"); $("frame").classList.add("shown"); }
 }
 $("adpage-btn").addEventListener("click", showAdPage);
+// "The ad travels with the conversation": the IAB sizes take turns in the card picture until the visitor picks one
+{
+    const btns = [...document.querySelectorAll("#asSizes button")], img = $("asAd");
+    let i = 0, auto = !reduced(), seen = false;
+    const show = j => { i = j; const [w, h] = btns[j].dataset.sz.split("x"); img.src = `img/ad-${w}x${h}.webp`; img.width = +w; img.height = +h; btns.forEach((b, k) => b.setAttribute("aria-pressed", k === j)); };
+    btns.forEach((b, j) => b.addEventListener("click", () => { auto = false; show(j); }));
+    new IntersectionObserver(es => { seen = es.some(x => x.isIntersecting); }, { threshold: .4 }).observe(img.closest(".ad-show"));
+    setInterval(() => { if (auto && seen && !document.hidden) show((i + 1) % btns.length); }, 2800);
+    btns.forEach(b => { const im = new Image(); im.src = `img/ad-${b.dataset.sz}.webp`; });
+}
 $("edit-btn").addEventListener("click", () => { ui.edit = !ui.edit; stopTour(); syncSite(); render(); if (!$("drawer").hidden) renderDrawer(); toast(ui.edit ? "Edit Ad Places: change a size, remove an ad, or add one back, right in the demo." : "Edit Ad Places is off."); });
 window.__demo = { get state() { return S; }, set, CARD_AD, PLACE, showAdPage, encode, decode, mustOf, ask, ui, showMode, stopTour, get touring() { return $("frame").classList.contains("touring"); } };
 
