@@ -1117,7 +1117,15 @@ $("adpage-btn").addEventListener("click", showAdPage);
 {
     const btns = [...document.querySelectorAll("#asSizes button")], img = $("asAd");
     let i = 0, auto = !reduced(), seen = false;
-    const show = j => { i = j; const [w, h] = btns[j].dataset.sz.split("x"); img.src = `img/ad-${w}x${h}.webp`; img.width = +w; img.height = +h; btns.forEach((b, k) => b.setAttribute("aria-pressed", k === j)); };
+    // the next ad is decoded first, so the card never shows an empty place; each ad shows at its real size in CSS pixels (the pictures are 2x),
+    // only one taller than 290 px (half page) or wider than the card (leaderboard) shrinks
+    let want = 0;
+    const show = j => {
+        i = want = j; btns.forEach((b, k) => b.setAttribute("aria-pressed", k === j));
+        const [w, h] = btns[j].dataset.sz.split("x"), next = new Image();
+        next.src = `img/ad-${w}x${h}.webp`;
+        next.decode().catch(() => {}).then(() => { if (want !== j) return; img.src = next.src; img.width = +w; img.height = +h; img.style.width = Math.round(w * Math.min(1, 290 / h)) + "px"; $("asCap").textContent = `${btns[j].querySelector("b").textContent} · ${w} × ${h}`; });
+    };
     btns.forEach((b, j) => b.addEventListener("click", () => { auto = false; show(j); }));
     new IntersectionObserver(es => { seen = es.some(x => x.isIntersecting); }, { threshold: .4 }).observe(img.closest(".ad-show"));
     setInterval(() => { if (auto && seen && !document.hidden) show((i + 1) % btns.length); }, 2800);

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261218">
+<link rel="stylesheet" href="style.css?v=20261218c">
 </head>
 <body>
 <header class="nav" id="top">
@@ -267,26 +267,26 @@
     </div>
     <div class="ad-show">
       <div class="as-card" aria-hidden="true"><p class="as-me">Is the new track quieter?</p><p class="as-a">Yes, engineers measured a drop of about a third in noise at the kerb during test runs.</p><p class="as-l">Advertisement</p>
-        <div class="as-frame"><img class="as-ad" id="asAd" src="img/ad-300x250.webp" width="300" height="250" alt="" loading="lazy"></div><p class="as-ask">Ask me anything</p></div>
-      <div class="as-sizes" role="group" aria-label="The ad's size"><p>IAB sizes the site can pick. Pick one to stop on it.</p><div id="asSizes"><button type="button" data-sz="300x250" aria-pressed="true"><b>Medium rectangle</b><span>300 × 250</span></button><button type="button" data-sz="336x280" aria-pressed="false"><b>Large rectangle</b><span>336 × 280</span></button><button type="button" data-sz="728x90" aria-pressed="false"><b>Leaderboard</b><span>728 × 90</span></button><button type="button" data-sz="300x600" aria-pressed="false"><b>Half page</b><span>300 × 600</span></button><button type="button" data-sz="320x100" aria-pressed="false"><b>Mobile banner</b><span>320 × 100</span></button></div></div>
+        <div class="as-frame"><img class="as-ad" id="asAd" src="img/ad-300x250.webp" width="300" height="250" alt=""></div><p class="as-cap" id="asCap">Medium rectangle · 300 × 250</p><p class="as-ask">Ask me anything</p></div>
+      <div class="as-sizes" role="group" aria-label="The ad's size"><p>IAB sizes the site can pick. Pick one to stop on it.</p><div id="asSizes"><button type="button" data-sz="300x250" aria-pressed="true"><b>Medium rectangle</b><span>300 × 250</span></button><button type="button" data-sz="336x280" aria-pressed="false"><b>Large rectangle</b><span>336 × 280</span></button><button type="button" data-sz="728x90" aria-pressed="false"><b>Leaderboard</b><span>728 × 90</span></button><button type="button" data-sz="300x600" aria-pressed="false"><b>Half page</b><span>300 × 600</span></button><button type="button" data-sz="320x100" aria-pressed="false"><b>Large mobile banner</b><span>320 × 100</span></button></div></div>
     </div>
   </div>
   <div class="wrap">
     <figure class="pg-sketch" aria-labelledby="pgs-cap">
       <div class="pgs">
-        <div class="pgs-top"><b>Top, sticky</b>728 × 90 · 970 × 90 · 970 × 250 · phones 320 × 50</div>
-        <div class="pgs-rail l"><b>Left rail</b>160 × 600 · 120 × 600 · 300 × 600<br>desktop only</div>
+        <div class="pgs-top"><b>Top, sticky</b>Leaderboard<i>Phones: mobile banner</i></div>
+        <div class="pgs-rail l"><b>Left rail</b>Wide skyscraper<i>Computers only</i></div>
         <div class="pgs-mid">
           <p class="pgs-q">Reader's question</p><p class="pgs-a">Answer from the article</p>
-          <div class="pgs-ad"><b>Between answers</b>336 × 280 · 300 × 250 · 300 × 600 · 728 × 90 · phones 300 × 250</div>
+          <div class="pgs-ad"><b>Between answers</b>Large rectangle<i>Phones: medium rectangle</i></div>
           <p class="pgs-q">Next question</p><p class="pgs-a">Answer</p>
           <div class="pgs-next">Reader's next articles</div>
-          <div class="pgs-ad"><b>Under the articles</b>728 × 90 · 300 × 250 · 336 × 280 · phones 300 × 250</div>
+          <div class="pgs-ad"><b>Under the articles</b>Leaderboard<i>Phones: medium rectangle</i></div>
         </div>
-        <div class="pgs-rail r"><b>Right rail</b>same size as the left<br>desktop only</div>
-        <div class="pgs-bot"><b>Bottom, sticky</b>728 × 90 · phones 320 × 50</div>
+        <div class="pgs-rail r"><b>Right rail</b>Wide skyscraper<i>Computers only</i></div>
+        <div class="pgs-bot"><b>Bottom, sticky</b>Leaderboard<i>Phones: mobile banner</i></div>
       </div>
-      <figcaption id="pgs-cap">The full page. Each place has its own template, so its own sizes and auction. A place that doesn't fill simply goes, and any place can be switched off.</figcaption>
+      <figcaption id="pgs-cap">The full page. Each place shows its usual IAB size and can take other standard sizes too; each has its own auction. A place that doesn't fill simply goes, and any place can be switched off.</figcaption>
     </figure>
   </div>
 </section>
@@ -371,7 +371,7 @@
   <div class="md-body" id="md-body"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script type="module" src="app.js?v=20261218b"></script>
+<script type="module" src="app.js?v=20261218c"></script>
 <script type="module" src="motion.js?v=20261217e"></script>
 </body>
 </html>
