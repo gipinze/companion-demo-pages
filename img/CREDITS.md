@@ -14,4 +14,4 @@ All photos: Fons Heijnsbroek, released under CC0 1.0 (public domain dedication),
 
 ## Sample ads
 
-`ad-*.webp`: Neuwo's own sample ads, the same as in the Neuwo format gallery.
+`sample-*.webp`, `sample-video.webm`: Neuwo's own sample ads (named without sizes, so ad blockers don't hide them), the same as in the Neuwo format gallery.

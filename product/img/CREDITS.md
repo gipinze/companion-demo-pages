@@ -21,4 +21,4 @@ css/fonts/: Outfit, Noto Sans and JetBrains Mono variable fonts, as shipped in t
 
 ## Sample ads
 
-`ad-*.webp`: Neuwo's own sample ads, the same as in the Neuwo format gallery.
+`sample-*.webp`, `sample-video.webm`: Neuwo's own sample ads (named without sizes, so ad blockers don't hide them), the same as in the Neuwo format gallery.

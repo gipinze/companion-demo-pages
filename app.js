@@ -204,7 +204,7 @@ const WIDTHS = [["phone", "Phone", 390], ["tablet", "Tablet", 768], ["desktop", 
 const ACCENT = "#0aa5c3";
 // the card's ad: the size is the card node's own ad template (any size it holds; the creative scales down, never up, to the card).
 // [id, label, desktop/tablet size(s), phone size]. Double = two 300 x 250 side by side (patch 222 `ui.aianswer.adDouble`): only on an ad
-// row of 610 px and up, so phones and the narrow panels keep one (CSS container query on .c-ad).
+// row of 610 px and up, so phones and the narrow panels keep one (CSS container query on .c-spot).
 const CARD_AD = [["300x250", "300 × 250", [[300, 250]], [300, 250]], ["336x280", "336 × 280", [[336, 280]], [300, 250]], ["728x90", "728 × 90", [[728, 90]], [320, 100]],
     ["300x600", "300 × 600", [[300, 600]], [300, 600]], ["double", "Double 300 × 250", [[300, 250], [300, 250]], [300, 250]], ["320x100", "320 × 100", [[320, 100]], [320, 100]]];
 const cardAd = s => CARD_AD[s.cardAd] || CARD_AD[0];
@@ -331,8 +331,10 @@ const titleText = () => S.title.trim() || TITLE_DEFAULT;
 const hd = (...extra) => el("div", { class: "c-hd" }, el("span", { class: "c-sp", icon: "spark" }), el("h3", { class: "c-ttl", "aria-level": "2", text: titleText() }), el("span", { class: "c-hd-b" }, ...extra));
 const iconBtn = (icon, label, onclick, k, cls = "") => el("button", { type: "button", class: `c-ib ${cls}`, "aria-label": label, title: label, onclick, "data-k": k, icon });
 // a demo creative of any size; it keeps its shape and scales down (never up) to the room it has, as the SDK pins a creative
+const SAMPLE = { "300x250": "box", "336x280": "box-large", "300x600": "tall", "160x600": "rail", "120x600": "rail-narrow", "728x90": "wide", "970x90": "wide-xl", "970x250": "wide-big", "320x50": "phone", "320x100": "phone-large" };
+const sampleUrl = (w, h) => `img/sample-${SAMPLE[w + "x" + h]}.webp`; // named without sizes: ad blockers hide "ad-728x90"-style files
 function pgBox([w, h], cls) {
-    return el("div", { class: `pg-box ${cls}`, style: `width:${w}px;aspect-ratio:${w}/${h};background-image:url(img/ad-${w}x${h}.webp)`, role: "img", title: `${w} × ${h}`, "aria-label": `Demo ad, ${w} by ${h}` });
+    return el("div", { class: `pg-box ${cls}`, style: `width:${w}px;aspect-ratio:${w}/${h};background-image:url(${sampleUrl(w, h)})`, role: "img", title: `${w} × ${h}`, "aria-label": `Demo ad, ${w} by ${h}` });
 }
 // "Edit Ads" (ui.edit): every ad in the frame gets its size menu and Remove; a removed place leaves an "Add" button where it was
 function sizeSel(label, opts, value, onpick, k) {
@@ -345,12 +347,12 @@ function editBar(label, opts, value, onpick, onremove, k, phone) {
 const addBtn = (label, onclick, k) => el("button", { type: "button", class: "ed-add", onclick, "data-k": "add-" + k }, el("span", { "aria-hidden": "true", text: "+" }), ` Add ${label}`);
 function adRow() {
     const a = cardAd(S);
-    const row = el("div", { class: "c-ad" + (a[0] === "double" ? " c-ad2" : ""), "data-size": a[0] }, el("p", { class: "c-adl", text: "Advertisement" }),
-        el("div", { class: "ad-d c-adset" }, a[2].map(sz => pgBox(sz, "c-adb"))), el("div", { class: "ad-m c-adset" }, pgBox(a[3], "c-adb")));
+    const row = el("div", { class: "c-spot" + (a[0] === "double" ? " c-ad2" : ""), "data-size": a[0] }, el("p", { class: "c-adl", text: "Advertisement" }),
+        el("div", { class: "spot-d c-adset" }, a[2].map(sz => pgBox(sz, "c-adb"))), el("div", { class: "spot-m c-adset" }, pgBox(a[3], "c-adb")));
     if (ui.edit) row.prepend(editBar("The card's ad", CARD_AD.map(x => x[1]), S.cardAd, v => set({ cardAd: v }), () => set({ ad: false }), "card", a[3].join(" × ")));
     return row;
 }
-const cardAdAdd = () => (ui.edit && !S.ad ? el("div", { class: "c-ad" }, addBtn("the card's ad", () => set({ ad: true }), "card")) : null);
+const cardAdAdd = () => (ui.edit && !S.ad ? el("div", { class: "c-spot" }, addBtn("the card's ad", () => set({ ad: true }), "card")) : null);
 // the full-page view works as a page of its own: more places and more sizes than the card's one ad. `rail` draws one of the two rails
 const adPage = () => S.ad && S.adPage && ui.thread.length > 0;
 const placeOn = p => S.pg[p] >= 0;
@@ -1120,16 +1122,24 @@ $("adpage-btn").addEventListener("click", showAdPage);
     // the next ad is decoded first, so the card never shows an empty place; each ad shows at its real size in CSS pixels (the pictures are 2x),
     // only one taller than 290 px (half page) or wider than the card (leaderboard) shrinks
     let want = 0;
+    const vid = $("asVid"), cap = $("asCap");
     const show = j => {
         i = want = j; btns.forEach((b, k) => b.setAttribute("aria-pressed", k === j));
+        const name = btns[j].querySelector("b").textContent;
+        if (btns[j].dataset.sz === "video") { // the video ad: muted, in a 16:9 player; the picture stays until the video can play
+            vid.preload = "auto";
+            const on = () => { if (want !== j) return; img.hidden = true; vid.hidden = false; cap.textContent = `${name} · 16:9 player, plays muted`; vid.play().catch(() => {}); };
+            vid.readyState >= 2 ? on() : vid.addEventListener("loadeddata", on, { once: true });
+            return;
+        }
         const [w, h] = btns[j].dataset.sz.split("x"), next = new Image();
-        next.src = `img/ad-${w}x${h}.webp`;
-        next.decode().catch(() => {}).then(() => { if (want !== j) return; img.src = next.src; img.width = +w; img.height = +h; img.style.width = Math.round(w * Math.min(1, 290 / h)) + "px"; $("asCap").textContent = `${btns[j].querySelector("b").textContent} · ${w} × ${h}`; });
+        next.src = sampleUrl(w, h);
+        next.decode().catch(() => {}).then(() => { if (want !== j) return; vid.pause(); vid.hidden = true; img.hidden = false; img.src = next.src; img.width = +w; img.height = +h; img.style.width = Math.round(w * Math.min(1, 290 / h)) + "px"; cap.textContent = `${name} · ${w} × ${h}`; });
     };
     btns.forEach((b, j) => b.addEventListener("click", () => { auto = false; show(j); }));
     new IntersectionObserver(es => { seen = es.some(x => x.isIntersecting); }, { threshold: .4 }).observe(img.closest(".ad-show"));
     setInterval(() => { if (auto && seen && !document.hidden) show((i + 1) % btns.length); }, 2800);
-    btns.forEach(b => { const im = new Image(); im.src = `img/ad-${b.dataset.sz}.webp`; });
+    btns.forEach(b => { if (b.dataset.sz !== "video") { const im = new Image(); im.src = sampleUrl(...b.dataset.sz.split("x")); } });
 }
 $("edit-btn").addEventListener("click", () => { ui.edit = !ui.edit; stopTour(); syncSite(); render(); if (!$("drawer").hidden) renderDrawer(); toast(ui.edit ? "Edit Ad Places: change a size, remove an ad, or add one back, right in the demo." : "Edit Ad Places is off."); });
 window.__demo = { get state() { return S; }, set, CARD_AD, PLACE, showAdPage, encode, decode, mustOf, ask, ui, showMode, stopTour, get touring() { return $("frame").classList.contains("touring"); } };

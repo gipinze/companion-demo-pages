@@ -286,13 +286,13 @@ svg.spark :is(.s1,.s2){stroke:none}
 .c-in::placeholder{color:var(--c-muted)}
 .c-go{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:var(--c-ac);color:var(--c-ink)!important}
 .c-go svg{width:20px;height:20px}
-.c-ad{padding:14px 0;text-align:center;border-bottom:1px solid var(--c-line)}
+.c-spot{padding:14px 0;text-align:center;border-bottom:1px solid var(--c-line)}
 .c-adl{margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
 .c-adft{display:flex;justify-content:space-between;width:100%;font-size:12px;color:#aab6c6}
 .compact-row{display:flex;gap:16px;align-items:center}
 .compact-row .card{flex:1}
 .compact-ad{flex:none;display:flex;align-items:center;border-radius:16px}
-.compact-ad .c-ad{border:0;padding:0}
+.compact-ad .c-spot{border:0;padding:0}
 .compact .c-one{margin:12px 0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .card.compact.has-cv,.compact .cv{border-radius:16px}
 
@@ -312,7 +312,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .cv-yn{min-height:44px;min-width:56px;padding:0 16px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-bg);font-size:14px}
 .cv-yn:hover{border-color:var(--c-ac)}
 .cv-hr{border:0;border-top:1px solid var(--c-line);margin:10px 0 0}
-.cv .c-ad{border-bottom:0}
+.cv .c-spot{border-bottom:0}
 .cv-rh{margin:10px 0 2px;font:700 19px/1.3 "Noto Sans",sans-serif;color:var(--c-strong)}
 .cv-ft{flex:none;padding:8px 18px 14px;border-top:1px solid var(--c-line)}
 .cv-disc{margin:0 0 8px;font-size:12px;text-align:center;color:var(--c-muted)}
@@ -452,6 +452,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .as-l{margin:0 0 8px;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4e5c6f}
 .ad-show{grid-template-rows:600px auto;gap:18px}
 .as-frame{display:grid;justify-items:center}
+.as-vid{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:#0b1120}
 .as-cap{margin:8px 0 0;text-align:center;font-size:12px;color:#4e5c6f}
 .as-ask{margin:14px 0 0;padding:10px 14px;border:1px solid #e2e8f0;border-radius:999px;color:#5b6678;font-size:13.5px}
 .as-ad{display:block;width:300px;max-width:100%;height:auto;border-radius:4px;transition:opacity .25s}
@@ -543,10 +544,10 @@ svg.spark :is(.s1,.s2){stroke:none}
 @container ov (max-width:800px){.pg-also .pg-d{display:none}.pg-also .pg-m{display:flex}}
 /* the card's ad in any size (it keeps its shape and scales down to the card); phones take the phone size */
 .c-adset{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.c-ad .pg-box{margin:0}
-.ad-m{display:none}
-@container view (max-width:500px){.ad-d{display:none}.ad-m{display:flex}}
-@container ov (max-width:500px){.ad-d{display:none}.ad-m{display:flex}}
+.c-spot .pg-box{margin:0}
+.spot-m{display:none}
+@container view (max-width:500px){.spot-d{display:none}.spot-m{display:flex}}
+@container ov (max-width:500px){.spot-d{display:none}.spot-m{display:flex}}
 /* the full page's rails take their size's width; no rails = one column */
 .pg-grid{grid-template-columns:var(--rw,160px) minmax(0,930px) var(--rw,160px)}
 .pg-grid.no-rails{grid-template-columns:minmax(0,930px)}
@@ -581,8 +582,8 @@ svg.spark :is(.s1,.s2){stroke:none}
 @container view (max-width:500px){.ed-ph{display:inline}}
 @container ov (max-width:760px){.ed-ph{display:inline}}
 /* patch 222: the second ad only on an ad row of 610 px and up (the SDK never auctions it on a narrower row) */
-.c-ad2{container-type:inline-size}
-@container (max-width:609px){.c-ad2 .ad-d .pg-box+.pg-box{display:none}}
+.c-spot2{container-type:inline-size}
+@container (max-width:609px){.c-spot2 .spot-d .pg-box+.pg-box{display:none}}
 
 /* ---------- 15 Dec UX round ---------- */
 /* hero: a picture of the card, and the four stats in one row */

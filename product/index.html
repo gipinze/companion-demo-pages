@@ -651,7 +651,7 @@ footer p{font-size:var(--neuwo-font-size-sm);color:var(--neuwo-color-text-muted)
             <div class="part"><b>Tram Line 4 reopens early and under budget</b><img src="img/lead-waving-at-tram-480.webp" alt="" width="480" height="360" loading="lazy"></div>
             <div class="card pcard">
               <div class="ct"><span class="mk"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></span>Neuwo Companion</div>
-              <div class="pcb"><div class="you">How often do the trams run?</div><p class="ans">Every six minutes at peak times<span class="n">1</span></p><div class="pad"><small>Advertisement</small><img src="img/ad-320x100.webp" alt="" width="320" height="100" loading="lazy"></div></div>
+              <div class="pcb"><div class="you">How often do the trams run?</div><p class="ans">Every six minutes at peak times<span class="n">1</span></p><div class="pad"><small>Advertisement</small><img src="img/sample-phone-large.webp" alt="" width="320" height="100" loading="lazy"></div></div>
               <div class="ask"><span class="typed"></span><b><i data-lucide="send-horizontal"></i></b></div>
             </div>
           </div>
@@ -960,8 +960,8 @@ const CYCLE = 12000;
 /* a tapped question opens the answer in the card's place, under the photo */
 demo.innerHTML = card(SUM + `<div class="lab"><i data-lucide="sparkles"></i>Questions about this story</div>` + qBtns(QA.map(y => y.q)), 'EN');
 /* the sample ads: the Neuwo ads of the format gallery (tests/make-ads.cjs) */
-const AD = '<img class="ad" src="img/ad-300x250.webp" width="300" height="250" alt="Sample ad from Neuwo: your brand, in the story">';
-const STRIP = '<div class="strip"><small>Advertisement</small><picture><source media="(min-width:561px)" srcset="img/ad-728x90.webp" width="728" height="90"><img class="ad" src="img/ad-320x50.webp" width="320" height="50" alt="Sample ad from Neuwo: your brand, in the story"></picture></div>';
+const AD = '<img class="ad" src="img/sample-box.webp" width="300" height="250" alt="Sample ad from Neuwo: your brand, in the story">';
+const STRIP = '<div class="strip"><small>Advertisement</small><picture><source media="(min-width:561px)" srcset="img/sample-wide.webp" width="728" height="90"><img class="ad" src="img/sample-phone.webp" width="320" height="50" alt="Sample ad from Neuwo: your brand, in the story"></picture></div>';
 const RAIL = `<div class="rail"><small>Advertisement</small>${AD}</div>`;
 const page = (body, ad) => `<div class="ct">${MARK}Neuwo Companion<button class="back" type="button"><i data-lucide="x"></i><span>Close</span></button></div><div class="fb"><div class="mid2"><div class="cb">${body}</div>${ad ? STRIP : ''}${askBar()}</div>${RAIL}</div>`;
 function place() {
