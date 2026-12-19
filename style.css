@@ -232,6 +232,22 @@ svg.spark :is(.s1,.s2){stroke:none}
 .c-bar span,.c-bar b{position:relative}
 .c-bar.mine{border-color:var(--c-ac)}
 .c-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:999px;border:0;background:var(--c-ac);color:var(--c-ink)!important;font-weight:700;font-size:14.5px}
+/* new widgets (patches 255-261) */
+.c-tog[aria-pressed=true]{border-color:var(--c-ac);background:color-mix(in srgb,var(--c-ac) 14%,var(--c-bg))}
+.c-sv{margin:6px 0 2px;font-weight:600;color:var(--c-strong)}
+.c-chart{margin:8px 0 12px}
+.c-chart figcaption{margin-bottom:6px;font-size:13px;color:var(--c-muted)}
+.c-cr{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:8px;margin:0 0 6px;font-size:14px}
+.c-cr i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c-ac)}
+.c-cr b{color:var(--c-strong)}
+.c-cal{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;border:1px solid var(--c-line);border-radius:12px}
+.c-date{display:grid;place-items:center;width:50px;height:52px;flex:none;border-radius:10px;background:var(--c-soft);line-height:1.1}
+.c-date small{font-size:11px;text-transform:uppercase;color:var(--c-muted)}.c-date b{font-size:19px;color:var(--c-strong)}
+.c-ct{display:grid;flex:1}.c-ct .c-sub{margin:2px 0 0}
+.c-cal .c-chip{margin-left:auto}
+.c-map{margin-top:8px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-soft);overflow:hidden}
+.c-map svg{display:block;width:100%;height:auto;max-height:130px}
+.cv-share{display:inline-flex;align-items:center;min-height:40px;margin:0 0 10px;padding:0 14px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-bg);font-size:13.5px;font-weight:600}
 .c-tl{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:2px solid var(--c-line)}
 .c-tl li{position:relative;padding:0 0 14px}
 .c-tl li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c-tx)}
@@ -438,6 +454,8 @@ svg.spark :is(.s1,.s2){stroke:none}
 .wg p{margin:4px 0 6px;font-size:14px;color:var(--tx2)}
 .wg .sw{color:var(--tx2);min-height:40px}
 .wg .sw-l{font-size:13.5px}
+.wg-n{grid-template-rows:auto auto 1fr auto}.wg-n .wg-i{grid-row:1/5}
+.wg-new{justify-self:start;width:max-content;padding:2px 10px;border-radius:999px;background:rgba(138,203,70,.22);color:var(--hd);font-size:12px;font-weight:700}
 .wg-fix{align-self:end;font-size:13px;color:var(--blue-l);padding:10px 0}
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px}

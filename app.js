@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261215n";
+import { mustRows } from "./must.js?v=20261219";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -103,7 +103,15 @@ const TRAM = {
         faq: [["Where are the bike docks?", "Demo sponsor copy: next to every Line 4 stop, including Eastgate Market and Customs Square."], ["How much does a ride cost?", "Demo sponsor copy: the first 30 minutes are free with a Bay Card, then 1 mark per 30 minutes."], ["Can I return the bike anywhere?", "Demo sponsor copy: return it to any dock in Marlowe Bay."]] },
     timeline: [["12 Jan", "Tram Line 4 closes for an eleven-month rebuild"], ["18 Mar", "Line 4 rails arrive in a single large order"], ["20 Sep", "Riders tour the depot as the Line 4 rebuild nears its end"], ["24 Nov", "Line 4 to reopen three weeks early, Transit says"], ["7 Dec", "Tram Line 4 reopens early and under budget (this article)"]],
     also: [["Line 4 to reopen three weeks early, Transit says", 170, "th-blue-tram"], ["Night crews race to finish the Customs Square junction", 200, "th-roadworks"], ["Grass track planned for the Saltmarsh curve after a residents' petition", 30, "th-green-track"], ["Mill Street traders count the cost of eleven quiet months", 260, "th-tram-street"]],
-    video: "Tram Line 4 reopens: riding the new line on the first morning (demo clip)"
+    video: "Tram Line 4 reopens: riding the new line on the first morning (demo clip)",
+    // patches 255-261: each value below is written in the article
+    numbers: [["Minutes between trams at peak times", [["Before", 8, "8"], ["Now", 6, "6"]]], ["Fares, in marks (unchanged)", [["Single ticket", 2.4, "2.40"], ["Day pass", 6, "6"]]]],
+    terms: [["Level boarding", "A platform at the same height as the tram floor, so wheelchairs, prams and heavy shopping roll straight on."],
+        ["Rubber-cushioned sleepers", "The beams under the rails rest on rubber, which soaks up vibration: the reason the rattle on Mill Street is gone."],
+        ["Overhead wires", "The wires above the track that carry the power to the trams."]],
+    dates: [["Jan", "31", "Last day for paper tickets", "The article: accepted until the end of January"]],
+    places: [["Eastgate", "One end of Line 4, with a covered stop at Eastgate Market.", 20, 92], ["Mill Street", "Where residents complained about the rattle for years.", 95, 78],
+        ["Customs Square", "One of the two rebuilt junctions; crews worked there only at night.", 180, 46], ["Harbour Quarter", "The other end of the line, where a spare tram waits every morning.", 300, 26]]
 };
 // the demo addresses the MUST values name (as text only: nothing here is ever fetched)
 const DEMO = { articleFeed: "https://feeds.baycourier.example/articles.json", videoFeed: "https://feeds.baycourier.example/videos.json", sponsorFeed: "https://feeds.baycourier.example/sponsor.json",
@@ -193,8 +201,14 @@ const SEC = [
     ["who", "Who and what", "Chips for the people, places and organisations"], ["simple", "Explain simply / Translate", "Easy words, or any language"], ["poll", "Reader poll", "The publisher's own question"],
     ["quiz", "Quiz", "3 questions on the article, then a score"], ["timeline", "Timeline", "Earlier articles on the story"], ["sponsor", "Sponsored question", "An advertiser's approved question and FAQ"],
     ["shop", "Shop the article", "Up to 4 labelled product cards"], ["video", "Related video", "A clip from the site's own video feed"], ["newsletter", "Newsletter sign-up", "The publisher's sign-up form"],
-    ["also", "You might also like", "More articles from the site"], ["questions", "Suggested questions", "2-3 questions the article answers"], ["ask", "Ask box", "The reader types any question (always last)"]
+    ["also", "You might also like", "More articles from the site"], ["questions", "Suggested questions", "2-3 questions the article answers"], ["ask", "Ask box", "The reader types any question (always last)"],
+    // patches 255-261 (built, not live yet): after "ask" here only so the share-link letters of older links stay the same; the card keeps ask last
+    ["follow", "Follow this story", "Next visit, the card opens with what's new", 1], ["saved", "Save for later", "A reading list on the reader's device", 1],
+    ["share", "Share this answer", "A Share button under each answer", 1], ["numbers", "By the numbers", "The article's figures as small charts", 1],
+    ["terms", "Explain this term", "Hard words explained in one tap", 1], ["calendar", "Add to calendar", "Dates from the article, to the calendar", 1],
+    ["places", "Where it happened", "The article's places on a map", 1]
 ];
+const NOT_SECTION = ["share"]; // a switch (ui.aianswer.share), shown under each answer: never a row of the card
 const IDS = SEC.map(x => x[0]);
 const nameOf = id => SEC.find(x => x[0] === id)[1];
 const MODES = [["anchored", "Anchored"], ["inline", "Inline"], ["lightbox", "Lightbox"], ["floating", "Floating"], ["sidebar", "Sidebar"], ["compact", "Compact"], ["anchoredFloat", "Anchored + floating"]];
@@ -215,7 +229,7 @@ const PLACE = [["top", "Sticky top", ["728x90", "970x90", "970x250"], "320x50"],
 const PIDS = PLACE.map(p => p[0]);
 const placeOf = id => PLACE.find(p => p[0] === id);
 const dims = t => t.split("x").map(Number);
-const DEF = { mode: "anchored", order: IDS.slice(), on: ["summary", "simple", "also", "questions", "ask"], helpful: true, ad: true, adPage: true, adPos: "aboveAsk", theme: "light", accent: ACCENT, title: "", width: "desktop",
+const DEF = { mode: "anchored", order: IDS.filter(id => id !== "ask").concat("ask"), on: ["summary", "simple", "also", "questions", "ask"], helpful: true, ad: true, adPage: true, adPos: "aboveAsk", theme: "light", accent: ACCENT, title: "", width: "desktop",
     cardAd: 0, pg: { top: 0, bottom: 0, rails: 0, feed: 0, also: 0 }, feedEvery: 2, feedMax: 2, scope: "article" };
 const SCOPES = ["article", "auto", "site"]; // pg: size index per place, -1 = off
 const clone = s => JSON.parse(JSON.stringify(s));
@@ -223,7 +237,7 @@ let S = clone(DEF);
 const sections = s => s.order.filter(id => s.on.includes(id)); // on, in order; ask is last in `order` always
 
 // share link: #s-<6 digits>-<section letters, upper case = on>-<accent hex>[-<title as utf-8 hex>]
-const LET = "abcdefghijklmno";
+const LET = "abcdefghijklmnopqrstuv";
 const toHex = t => Array.from(new TextEncoder().encode(t), b => b.toString(16).padStart(2, "0")).join("");
 function encode(s) {
     const d = [MODES.findIndex(m => m[0] === s.mode), +s.ad, PLACES.findIndex(p => p[0] === s.adPos), THEMES.indexOf(s.theme), WIDTHS.findIndex(w => w[0] === s.width), +s.helpful, +s.adPage].join("") + (s.scope && s.scope !== "article" ? SCOPES.indexOf(s.scope) : ""); // 8th digit: patch 224, only when not the default
@@ -241,7 +255,7 @@ function decodeZ(z) {
     return out;
 }
 function decode(code) {
-    const m = /^s-([0-9]{6,8})-([a-oA-O]{1,15})-([0-9a-f]{6})(?:-z([0-9][0-9x]{5}[1-5][0-4]))?(?:-((?:[0-9a-f]{2}){1,240}))?$/.exec(code || "");
+    const m = /^s-([0-9]{6,8})-([a-vA-V]{1,22})-([0-9a-f]{6})(?:-z([0-9][0-9x]{5}[1-5][0-4]))?(?:-((?:[0-9a-f]{2}){1,240}))?$/.exec(code || "");
     if (!m) return null;
     const d = m[1].split("").map(Number);
     const pick = (list, i, def) => (list[i] ? list[i] : def);
@@ -459,6 +473,33 @@ function sec(id) {
         box.append(...qs);
     }
     else if (id === "ask") box.append(askForm("card"));
+    else if (id === "follow") {
+        const on = !!W.follow;
+        box.append(el("button", { type: "button", class: "c-chip c-tog", "aria-pressed": String(on), onclick: () => { W.follow = !on; R(); }, "data-k": "follow" }, on ? "✓ Following this story" : "+ Follow this story"));
+        if (on) box.append(el("p", { class: "c-note" }, el("b", { text: "Since you were here: " }), "on your next visit, this card opens with the Courier's newer stories on Line 4. Kept on this device only, with consent. (Demo: nothing is kept.)"));
+    } else if (id === "saved") {
+        const on = !!W.saved;
+        box.append(el("button", { type: "button", class: "c-chip c-tog", "aria-pressed": String(on), onclick: () => { W.saved = !on; R(); }, "data-k": "saved" }, on ? "✓ Saved for later" : "Save for later"));
+        if (on) box.append(el("div", { class: "c-note" }, el("b", { text: "Your reading list, on this device" }), el("p", { class: "c-sv", text: "Tram Line 4 reopens early and under budget" }),
+            el("p", { class: "c-sub", text: "Kept only with consent. (Demo: nothing is kept.)" })));
+    } else if (id === "numbers") box.append(...wt("By the numbers", "Every value is in the article"), ...TRAM.numbers.map(([t, rows]) => {
+        const max = Math.max(...rows.map(r => r[1]));
+        return el("figure", { class: "c-chart" }, el("figcaption", { text: t }), ...rows.map(([l, v, shown]) => el("div", { class: "c-cr" }, el("span", { text: l }), el("i", { style: `width:${Math.round(v / max * 100)}%` }), el("b", { text: shown }))));
+    }));
+    else if (id === "terms") {
+        box.append(...wt("Explain this term"), el("div", { class: "c-chips" }, TRAM.terms.map(([t], i) => el("button", { type: "button", class: "c-chip c-sm", "aria-pressed": String(W.term === i), onclick: () => { W.term = W.term === i ? -1 : i; R(); }, "data-k": "term" + i, text: t }))));
+        if (W.term >= 0 && TRAM.terms[W.term]) box.append(el("p", { class: "c-note" }, el("b", { text: TRAM.terms[W.term][0] + ": " }), TRAM.terms[W.term][1]));
+    } else if (id === "calendar") box.append(...wt("Add to calendar", "Dates from the article"), ...TRAM.dates.map(([m, d, t, src], i) => el("div", { class: "c-cal" },
+        el("span", { class: "c-date" }, el("small", { text: m }), el("b", { text: d })), el("span", { class: "c-ct" }, el("b", { text: t }), el("span", { class: "c-sub", text: src })),
+        el("button", { type: "button", class: "c-chip c-sm", onclick: () => toast("Demo: on a site this saves a calendar file, made in the page. Nothing is sent."), "data-k": "cal" + i, text: "Add" }))));
+    else if (id === "places") {
+        const k = W.place >= 0 ? W.place : -1;
+        const map = el("div", { class: "c-map", role: "img", "aria-label": "A small map of Line 4 with the places the article names" });
+        map.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 320 120" aria-hidden="true"><path d="M20 92 C 90 92, 120 40, 180 46 S 270 30, 300 26" fill="none" stroke="var(--c-ac)" stroke-width="5" stroke-linecap="round" opacity=".55"/>${TRAM.places.map(([, , x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === k ? 9 : 6}" fill="${i === k ? "var(--c-ac)" : "var(--c-bg)"}" stroke="var(--c-ac)" stroke-width="3"/>`).join("")}</svg>`);
+        box.append(...wt("Where it happened"), map, el("div", { class: "c-chips" }, TRAM.places.map(([n], i) => el("button", { type: "button", class: "c-chip c-sm", "aria-pressed": String(k === i), onclick: () => { W.place = k === i ? -1 : i; R(); }, "data-k": "pl" + i, text: n }))),
+            k >= 0 ? el("p", { class: "c-note" }, el("b", { text: TRAM.places[k][0] + ": " }), TRAM.places[k][1]) : null,
+            el("p", { class: "c-sub", text: "Demo map, drawn for this page. On a site the map uses the tile service the site chooses; without one, the places show as a list." }));
+    }
     return box;
 }
 const questionList = (list, icon) => list.map((q, i) => el("button", { type: "button", class: "c-q", onclick: () => ask(q, ui.open ? ui.via : "card"), "data-k": `q-${icon}-${i}` }, el("span", { text: q }), el("span", { class: "c-qi", icon })));
@@ -470,7 +511,7 @@ function askForm(where) {
 
 // the card's sections in order, with the ad at its place; `home` = inside a panel (the panel has its own ask box)
 function sectionsWithAd(home) {
-    const list = sections(S).filter(id => !(home && id === "ask"));
+    const list = sections(S).filter(id => !(home && id === "ask") && !NOT_SECTION.includes(id));
     const out = [];
     let adDone = !S.ad && !ui.edit;
     const ad = () => { if (!adDone) { adDone = true; out.push(S.ad ? adRow() : cardAdAdd()); } };
@@ -495,6 +536,7 @@ function thread(page) {
         if (m.a.quote && !m.a.site) box.append(el("button", { type: "button", class: "cv-src", onclick: () => showSource(m.a.quote), "data-k": "src" + i, text: "Show the source" }));
         if (S.helpful) box.append(m.fb ? el("p", { class: "cv-help", role: "status", text: m.fb === "yes" ? "Thanks for the feedback." : "Thanks. We use this to improve the answers." })
             : el("div", { class: "cv-help" }, el("span", { text: "Did this help?" }), ...["Yes", "No"].map(t => el("button", { type: "button", class: "cv-yn", onclick: () => { m.fb = t.toLowerCase(); render(); }, "data-k": `fb${i}${t}`, text: t }))));
+        if (S.on.includes("share")) box.append(el("button", { type: "button", class: "cv-share", onclick: () => toast(`Demo: this copies a link that opens the article with "${m.q}" asked again. The question travels after the #, so the site's server never sees it.`), "data-k": "share" + i, text: "↗ Share this answer" }));
         if (i === 0 && S.ad) box.append(el("hr", { class: "cv-hr" }), adRow());
         else if (i === 0 && cardAdAdd()) box.append(cardAdAdd());
         // the ad page: one more slot after every Nth answer, at most M more (a cap, so the answers stay the main thing)
@@ -799,7 +841,7 @@ function openDrawer(on) {
 // = public/lib/config.js dashSettings(): the Companion dashboard's settings object for this setup
 function dashSettings(s) {
     const secs = sections(s), on = id => secs.includes(id);
-    return { sections: secs, summary: on("summary"), questions: on("questions"), askBox: on("ask"), alsoLike: on("also"), listenArticle: on("listen"), voiceAsk: false,
+    return { sections: secs.filter(id => !NOT_SECTION.includes(id)), share: on("share"), summary: on("summary"), questions: on("questions"), askBox: on("ask"), alsoLike: on("also"), listenArticle: on("listen"), voiceAsk: false,
         alsoFeed: DEMO.articleFeed, alsoSources: ["similar"], ad: s.ad, adPos: s.adPos, adViewPos: "thread", title: s.title.trim() || TITLE_DEFAULT, logo: "", theme: s.theme, accent: s.accent, chatMax: 5,
         mode: s.mode, side: "right", offset: 16, expand: true, poll: DEMO.poll, videoFeed: DEMO.videoFeed, videoAdTag: "", newsletterUrl: DEMO.newsletterUrl,
         newsletterPrivacy: DEMO.newsletterPrivacy, newsletterText: DEMO.newsletterText, newsletterList: DEMO.newsletterList };
@@ -896,7 +938,7 @@ const AT_REST = {
     lightbox: ["Lightbox: the card sits in the article, under the main image.", "Lightbox: a question opens a window over the dimmed article.", "Lightbox: the card sits in the article. Tap a question: a window opens over the dimmed article."]
 };
 const PAGE_TEXT = "After a question, the conversation becomes its own page, with ads on top, bottom, rails and between answers.";
-const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›" };
+const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›", follow: "◉", saved: "⚑", share: "↗", numbers: "#", terms: "i", calendar: "31", places: "◎" };
 function buildSite() {
     $("mode-tabs").replaceChildren(...MODES.map(([v, t]) => el("button", { type: "button", role: "radio", class: "mt", "data-mode": v, onclick: () => pickMode(v) },
         el("span", { class: "mt-pic" }), el("span", { class: "mt-t", text: t }))));
@@ -914,8 +956,9 @@ function buildSite() {
         c.firstChild.insertAdjacentHTML("afterbegin", miniMode("page"));
         return c;
     })());
-    $("widget-grid").replaceChildren(...SEC.map(([id, name, sub]) => el("article", { class: "wg", "data-id": id },
-        el("span", { class: "wg-i", "aria-hidden": "true", text: SEC_ICON[id] }), el("h3", { text: name }), el("p", { text: sub }),
+    // the grid: the card's own order (ask last), the new widgets marked with their state
+    $("widget-grid").replaceChildren(...DEF.order.map(id => SEC.find(x => x[0] === id)).map(([id, name, sub, isNew]) => el("article", { class: "wg" + (isNew ? " wg-n" : ""), "data-id": id },
+        el("span", { class: "wg-i", "aria-hidden": "true", text: SEC_ICON[id] }), isNew ? el("span", { class: "wg-new", text: "New · not live yet" }) : null, el("h3", { text: name }), el("p", { text: sub }),
         id === "ask" ? el("span", { class: "wg-fix", text: "Always on, always last" })
             : sw("In the demo", S.on.includes(id), v => {
                 set({ on: v ? S.on.concat(id) : S.on.filter(x => x !== id) });
