@@ -30,7 +30,12 @@ export const WIDGETS = [
     ["numbers", "By the numbers"], // patch 258
     ["terms", "Explain this term"], // patch 259
     ["calendar", "Add to calendar"], // patch 260
-    ["places", "Where it happened"] // patch 261
+    ["places", "Where it happened"], // patch 261
+    ["resume", "Pick up where you left off"], // patch 266
+    ["phone", "Continue on your phone"], // patch 267
+    ["report", "Report a mistake"], // patch 268
+    ["comments", "What readers are saying"], // patch 269
+    ["steps", "Step by step"] // patch 270
 ];
 export const WIDGET_IDS = WIDGETS.map(x => x[0]);
 export const sectionName = id => (SECTIONS.concat(WIDGETS).find(x => x[0] === id) || [id, id])[1];
@@ -212,10 +217,17 @@ export function widgetRows(s) {
         // patch 215: the publisher's sign-up endpoint and privacy page (both required), optional heading and list id
         ...newsletterRows(s, has("newsletter")),
         // patches 255 / 256: follow and save work on a site without a consent tool only when the site says so
-        ["ui.aianswer.keepNoCmp", (has("follow") || has("saved")) && s.keepNoCmp === true ? "true" : ""],
+        ["ui.aianswer.keepNoCmp", (has("follow") || has("saved") || has("resume")) && s.keepNoCmp === true ? "true" : ""], // + 266 resume
         // patch 261: the map needs the tile address AND its credit line (else a list, no map request)
         ["ui.aianswer.mapTiles", has("places") && mapReady(s) ? mapTilesOk(s.mapTiles) : ""],
         ["ui.aianswer.mapAttribution", has("places") && mapReady(s) ? mapCredit(s.mapAttribution) : ""],
+        // patch 268: where a report goes: the site's own https endpoint and / or an email address (without either, no section)
+        ["ui.aianswer.reportUrl", has("report") ? httpsOk(s.reportUrl) : ""],
+        ["ui.aianswer.reportEmail", has("report") ? emailOk(s.reportEmail) : ""],
+        // patch 269: the site's comment list (required), one comment, its text (CSS selectors)
+        ["ui.aianswer.commentsList", has("comments") ? selectorOk(s.commentsList) : ""],
+        ["ui.aianswer.commentsItem", has("comments") && selectorOk(s.commentsList) ? selectorOk(s.commentsItem) : ""],
+        ["ui.aianswer.commentsText", has("comments") && selectorOk(s.commentsList) ? selectorOk(s.commentsText) : ""],
         // patch 202: the advertiser's copy (all of it, or nothing), and / or a feed of sponsored questions
         ...(has("sponsor") ? sponsorRows(s) : [])
     ];
@@ -251,6 +263,17 @@ export const mapTilesOk = v => {
 };
 export const mapCredit = v => String(v || "").replace(/\s+/g, " ").trim().slice(0, 120);
 export const mapReady = s => !!(s && mapTilesOk(s.mapTiles) && mapCredit(s.mapAttribution));
+/** patch 268: one plain email address ("" when not) */
+export const emailOk = v => {
+    const t = String(v || "").trim();
+    return t.length <= 120 && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(t) ? t : "";
+};
+/** patch 269: a CSS selector the SDK can use (no markup, no style blocks, one line) ("" when not) */
+export const selectorOk = v => {
+    const t = String(v || "").trim();
+    return t.length <= 200 && !/[\u0000-\u001f<>{}\\]/.test(t) ? t : "";
+};
+export const reportReady = s => !!(s && (httpsOk(s.reportUrl) || emailOk(s.reportEmail)));
 export const newsletterReady = s => !!(httpsOk(s && s.newsletterUrl) && httpsOk(s && s.newsletterPrivacy));
 function newsletterRows(s, on) {
     const ok = on && newsletterReady(s);

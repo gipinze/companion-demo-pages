@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261219";
+import { mustRows } from "./must.js?v=20261220";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -113,6 +113,23 @@ const TRAM = {
     places: [["Eastgate", "One end of Line 4, with a covered stop at Eastgate Market.", 20, 92], ["Mill Street", "Where residents complained about the rattle for years.", 95, 78],
         ["Customs Square", "One of the two rebuilt junctions; crews worked there only at night.", 180, 46], ["Harbour Quarter", "The other end of the line, where a spare tram waits every morning.", 300, 26]]
 };
+// patches 266-270, demo content: the comments' points are demo comments; the steps are an example how-to (this article is news)
+const NEWW = {
+    passage: "The final bill came to 38.2 million marks, which is 2.1 million under the approved budget.",
+    comments: ["Several readers say Mill Street is much quieter now.", "Readers welcome the level platforms for prams and wheelchairs.", "A few still find the new overhead wires too heavy."],
+    steps: ["Hold the Bay Card flat against the reader at the new gate.", "Wait for the green light and the short beep.", "Walk through before the gate closes.", "Tap again at the gate when you leave."]
+};
+// a QR-like picture for the demo (21 x 21, three corner squares): drawn, not a working code
+function qrSvg() {
+    let r = 7, d = "";
+    const fin = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+        if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
+        r = (r * 1103515245 + 12345) & 0x7fffffff;
+        if (r % 5 < 2) d += `M${x} ${y}h1v1h-1z`;
+    }
+    return `<svg viewBox="-2 -2 25 25" aria-hidden="true"><rect x="-2" y="-2" width="25" height="25" fill="#fff"/><g fill="#111">${fin(0, 0)}${fin(14, 0)}${fin(0, 14)}<path d="${d}"/></g></svg>`;
+}
 // the demo addresses the MUST values name (as text only: nothing here is ever fetched)
 const DEMO = { articleFeed: "https://feeds.baycourier.example/articles.json", videoFeed: "https://feeds.baycourier.example/videos.json", sponsorFeed: "https://feeds.baycourier.example/sponsor.json",
     newsletterUrl: "https://news.baycourier.example/subscribe", newsletterPrivacy: "https://www.baycourier.example/privacy", newsletterText: "Get the Courier morning briefing", newsletterList: "morning-briefing",
@@ -206,7 +223,11 @@ const SEC = [
     ["follow", "Follow this story", "Next visit, the card opens with what's new", 1], ["saved", "Save for later", "A reading list on the reader's device", 1],
     ["share", "Share this answer", "A Share button under each answer", 1], ["numbers", "By the numbers", "The article's figures as small charts", 1],
     ["terms", "Explain this term", "Hard words explained in one tap", 1], ["calendar", "Add to calendar", "Dates from the article, to the calendar", 1],
-    ["places", "Where it happened", "The article's places on a map", 1]
+    ["places", "Where it happened", "The article's places on a map", 1],
+    // patches 266-270 (built, tested in the lab, not live yet); letters 27+ use "_" + a letter in setup links
+    ["resume", "Pick up where you left off", "A returning reader jumps back to where they stopped", 1], ["phone", "Continue on your phone", "A QR code of the page at the reader's point", 1],
+    ["report", "Report a mistake", "The reader flags a passage to the newsroom", 1], ["comments", "What readers are saying", "Up to 3 points from the comments", 1],
+    ["steps", "Step by step", "How-to articles as a checklist", 1]
 ];
 const NOT_SECTION = ["share"]; // a switch (ui.aianswer.share), shown under each answer: never a row of the card
 const IDS = SEC.map(x => x[0]);
@@ -237,11 +258,13 @@ let S = clone(DEF);
 const sections = s => s.order.filter(id => s.on.includes(id)); // on, in order; ask is last in `order` always
 
 // share link: #s-<6 digits>-<section letters, upper case = on>-<accent hex>[-<title as utf-8 hex>]
-const LET = "abcdefghijklmnopqrstuv";
+const LET = "abcdefghijklmnopqrstuvwxyz";
+// one widget = one letter (upper case = on); widget 27 and on: "_" + a letter (older links never have "_")
+const letOf = i => (i < 26 ? LET[i] : "_" + LET[i - 26]);
 const toHex = t => Array.from(new TextEncoder().encode(t), b => b.toString(16).padStart(2, "0")).join("");
 function encode(s) {
     const d = [MODES.findIndex(m => m[0] === s.mode), +s.ad, PLACES.findIndex(p => p[0] === s.adPos), THEMES.indexOf(s.theme), WIDTHS.findIndex(w => w[0] === s.width), +s.helpful, +s.adPage].join("") + (s.scope && s.scope !== "article" ? SCOPES.indexOf(s.scope) : ""); // 8th digit: patch 224, only when not the default
-    const o = s.order.map(id => (s.on.includes(id) ? LET[IDS.indexOf(id)].toUpperCase() : LET[IDS.indexOf(id)])).join("");
+    const o = s.order.map(id => (s.on.includes(id) ? letOf(IDS.indexOf(id)).toUpperCase() : letOf(IDS.indexOf(id)))).join("");
     // -z<card ad size><size per place, x = off><feed every><feed max>: left out when all are the defaults (older links stay valid)
     const z = `${s.cardAd}${PIDS.map(p => (s.pg[p] < 0 ? "x" : s.pg[p])).join("")}${s.feedEvery}${s.feedMax}`;
     return `s-${d}-${o}-${s.accent.slice(1)}${z === "0000022" ? "" : "-z" + z}${s.title ? "-" + toHex(s.title) : ""}`;
@@ -255,12 +278,15 @@ function decodeZ(z) {
     return out;
 }
 function decode(code) {
-    const m = /^s-([0-9]{6,8})-([a-vA-V]{1,22})-([0-9a-f]{6})(?:-z([0-9][0-9x]{5}[1-5][0-4]))?(?:-((?:[0-9a-f]{2}){1,240}))?$/.exec(code || "");
+    const m = /^s-([0-9]{6,8})-((?:_?[a-zA-Z]){1,40})-([0-9a-f]{6})(?:-z([0-9][0-9x]{5}[1-5][0-4]))?(?:-((?:[0-9a-f]{2}){1,240}))?$/.exec(code || "");
     if (!m) return null;
     const d = m[1].split("").map(Number);
     const pick = (list, i, def) => (list[i] ? list[i] : def);
     const order = [], on = [];
-    m[2].split("").forEach(c => { const id = IDS[LET.indexOf(c.toLowerCase())]; if (!order.includes(id)) { order.push(id); if (c !== c.toLowerCase()) on.push(id); } });
+    m[2].match(/_?[a-zA-Z]/g).forEach(t => {
+        const c = t.slice(-1), id = IDS[LET.indexOf(c.toLowerCase()) + (t.length > 1 ? 26 : 0)];
+        if (id && !order.includes(id)) { order.push(id); if (c !== c.toLowerCase()) on.push(id); }
+    });
     IDS.forEach(id => { if (!order.includes(id)) order.push(id); });
     order.splice(order.indexOf("ask"), 1);
     order.push("ask");
@@ -499,6 +525,59 @@ function sec(id) {
         box.append(...wt("Where it happened"), map, el("div", { class: "c-chips" }, TRAM.places.map(([n], i) => el("button", { type: "button", class: "c-chip c-sm", "aria-pressed": String(k === i), onclick: () => { W.place = k === i ? -1 : i; R(); }, "data-k": "pl" + i, text: n }))),
             k >= 0 ? el("p", { class: "c-note" }, el("b", { text: TRAM.places[k][0] + ": " }), TRAM.places[k][1]) : null,
             el("p", { class: "c-sub", text: "Demo map, drawn for this page. On a site the map uses the tile service the site chooses; without one, the places show as a list." }));
+    } else if (id === "resume") {
+        if (W.resumed) box.append(el("p", { class: "c-note", role: "status", text: "Demo: on a returning visit this scrolls the article back to where the reader stopped. The point is kept on this device only, with consent; no AI call." }));
+        else box.append(el("button", { type: "button", class: "c-chip c-tog", onclick: () => { W.resumed = true; R(); }, "data-k": "resume" }, "↧ Continue reading"),
+            el("div", { class: "c-rprog", role: "img", "aria-label": "Read up to 55 per cent" }, el("i", { style: "width:55%" })), el("p", { class: "c-sub", text: "You stopped at 55 %. About 2 min left." }));
+    } else if (id === "phone") {
+        if (S.width === "phone" || innerWidth < 700 || matchMedia("(pointer: coarse)").matches) box.append(...wt("Continue on your phone"), el("p", { class: "c-sub", text: "Shown on computers only: on a phone or tablet, this widget stays hidden." }));
+        else {
+            const on = !!W.phone;
+            box.append(...(on ? wt("Continue on your phone") : []), el("button", { type: "button", class: "c-chip c-tog", "aria-pressed": String(on), onclick: () => { W.phone = !on; R(); }, "data-k": "phone" }, on ? "Close" : "▯ Continue on your phone"));
+            if (on) {
+                const q = el("div", { class: "c-qr", role: "img", "aria-label": "Demo picture of a QR code" });
+                q.insertAdjacentHTML("afterbegin", qrSvg());
+                box.append(el("div", { class: "c-note c-qrbox" }, q, el("div", null, el("p", { text: "Scan with your phone's camera to keep reading at the same point." }),
+                    el("p", { class: "c-sub", text: "Demo picture, not a working code. On a site the card draws a real QR code of this page, in the page: nothing is sent." }))));
+            }
+        }
+    } else if (id === "report") {
+        const st = W.rep || 0;
+        if (st === 2) box.append(el("p", { class: "c-note", role: "status", text: "Demo: nothing was sent. On a site the report goes to the newsroom's own address, or opens the reader's mail app. No name or email is asked." }),
+            el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.rep = 0; R(); }, "data-k": "rep-again", text: "Close" }));
+        else if (st === 1) {
+            const form = el("form", { class: "c-rep", novalidate: true, onsubmit: e => {
+                e.preventDefault();
+                W.repErr = (W.repNote || "").trim().length < 10;
+                if (!W.repErr) W.rep = 2;
+                R();
+            } }, el("label", { for: "rep-pass", text: "The passage" }), el("textarea", { id: "rep-pass", rows: "3", "data-k": "rep-pass", oninput: e => { W.repPass = e.target.value; } }),
+                el("label", { for: "rep-note", text: "What is wrong?" }), el("textarea", { id: "rep-note", rows: "2", "data-k": "rep-note", oninput: e => { W.repNote = e.target.value; } }),
+                W.repErr ? el("p", { class: "c-err", role: "alert", text: "Tell us a bit more." }) : null,
+                el("div", { class: "c-rep-b" }, el("button", { type: "submit", class: "c-btn", "data-k": "rep-send", text: "Send" }), el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.rep = 0; W.repErr = false; R(); }, text: "Cancel" })));
+            form.querySelector("#rep-pass").value = W.repPass || "";
+            form.querySelector("#rep-note").value = W.repNote || "";
+            box.append(...wt("Report a mistake", "No name or email is asked"), form);
+        } else box.append(el("button", { type: "button", class: "c-chip c-sm", onclick: () => {
+            const sel = String(window.getSelection ? window.getSelection() : "").trim().slice(0, 300);
+            W.rep = 1; W.repPass = sel || NEWW.passage; W.repNote = ""; W.repErr = false; R();
+        }, "data-k": "rep" }, "⚑ Something wrong in this article?"));
+    } else if (id === "comments") box.append(...wt("What readers are saying"), el("ul", { class: "c-cm" }, NEWW.comments.map(t => el("li", { text: t }))),
+        el("div", { class: "c-cm-f" }, el("span", { class: "c-sub", text: "AI summary of 6 comments (demo comments)" }),
+            el("button", { type: "button", class: "c-chip c-sm", onclick: () => toast("Demo: this page has no comment list. On a site this brings the comments into view."), "data-k": "cm", text: "Read the comments" })));
+    else if (id === "steps") {
+        const done = W.stepsDone || [];
+        box.append(...wt("Step by step", "Only on how-to articles"));
+        if (!W.stepsEx) box.append(el("p", { class: "c-note", text: "This article is news, so on a site this widget stays hidden: it needs three or more steps written in the article." }),
+            el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.stepsEx = true; R(); }, "data-k": "steps-ex", text: "See a how-to example" }));
+        else {
+            const n = done.length, next = NEWW.steps.findIndex((x, i) => !done.includes(i));
+            box.append(el("p", { class: "c-sub", text: "Example from a how-to article: \"Tapping on at the new gates\" (demo)" }),
+                el("ol", { class: "c-steps" }, NEWW.steps.map((t, i) => el("li", { class: done.includes(i) ? "ok" : i === next ? "nx" : "" },
+                    el("label", null, el("input", { type: "checkbox", checked: done.includes(i) ? "" : null, onchange: () => { W.stepsDone = done.includes(i) ? done.filter(x => x !== i) : done.concat(i); R(); }, "data-k": "st" + i }), el("span", { text: t }))))),
+                el("div", { class: "c-cm-f" }, el("b", { text: n === NEWW.steps.length ? "All done!" : `${n} of ${NEWW.steps.length} done` }),
+                    next >= 0 ? el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.stepsDone = done.concat(next); R(); }, "data-k": "st-next", text: "Next step" }) : null));
+        }
     }
     return box;
 }
@@ -852,6 +931,9 @@ function mustOf(s) {
     if (!s.helpful) extra.push(["ui.aianswer.helpful", "false"]);
     if (s.scope && s.scope !== "article") extra.push(["ui.aianswer.scope", s.scope]); // patch 224; needs the Neuwo index of the site's stories
     if (s.ad) extra.push(["ui.aianswer.adTrigger", "ready"]);
+    // patches 268 / 269: the newsroom's address and the site's comment list are the site's own (the demo has neither)
+    if (s.on.includes("report")) extra.push(["ui.aianswer.reportEmail", "<the newsroom's corrections address>"]);
+    if (s.on.includes("comments")) extra.push(["ui.aianswer.commentsList", "<CSS selector of the site's comment list>"]);
     if (s.on.includes("sponsor")) extra.push(["ui.aianswer.sponsorFeed", DEMO.sponsorFeed], ["ui.aianswer.sponsorFaq", "true"]);
     // the card's ad is the card node's own template: its sizes set the ad's size (phones: the Mobile column)
     if (s.ad) {
@@ -938,7 +1020,7 @@ const AT_REST = {
     lightbox: ["Lightbox: the card sits in the article, under the main image.", "Lightbox: a question opens a window over the dimmed article.", "Lightbox: the card sits in the article. Tap a question: a window opens over the dimmed article."]
 };
 const PAGE_TEXT = "After a question, the conversation becomes its own page, with ads on top, bottom, rails and between answers.";
-const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›", follow: "◉", saved: "⚑", share: "↗", numbers: "#", terms: "i", calendar: "31", places: "◎" };
+const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›", follow: "◉", saved: "⚑", share: "↗", numbers: "#", terms: "i", calendar: "31", places: "◎", resume: "↧", phone: "▯", report: "⚑", comments: "❝", steps: "☑" };
 function buildSite() {
     $("mode-tabs").replaceChildren(...MODES.map(([v, t]) => el("button", { type: "button", role: "radio", class: "mt", "data-mode": v, onclick: () => pickMode(v) },
         el("span", { class: "mt-pic" }), el("span", { class: "mt-t", text: t }))));
