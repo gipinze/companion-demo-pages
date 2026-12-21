@@ -1329,6 +1329,14 @@ async function showAdPage() {
     if (t === tour) { $("frame").classList.remove("touring"); $("frame").classList.add("shown"); }
 }
 $("adpage-btn").addEventListener("click", showAdPage);
+// the new widgets up close (tiles from the product page): "Try It" switches the widget on and shows it in the card
+document.getElementById("new-widgets")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-try]"); if (!b) return;
+    const id = b.dataset.try; if (!SEC.some(x => x[0] === id)) return;
+    if (!S.on.includes(id)) set({ on: S.on.concat(id) });
+    ui.seen = true; syncSite(); toCard();
+    toast(`${SEC.find(x => x[0] === id)[1]}: on in the demo card.`);
+});
 // "The ad travels with the conversation": the IAB sizes take turns in the card picture until the visitor picks one
 {
     const btns = [...document.querySelectorAll("#asSizes button")], img = $("asAd");
