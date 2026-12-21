@@ -257,7 +257,8 @@ svg.spark :is(.s1,.s2){stroke:none}
 .c-q{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid var(--c-line);background:none;text-align:left;font-size:15px}
 .c-q:last-child{border-bottom:0}
 .c-q:hover span:first-child{color:var(--c-tx)}
-.c-qi{color:var(--c-tx)}
+.c-qi{flex:none;color:var(--c-tx)}
+.c-q>span:first-child{min-width:0;overflow-wrap:anywhere}
 .c-qi svg{width:20px;height:20px;display:block}
 .c-q-sp{border:1px solid var(--c-line);border-radius:12px;padding:10px 14px;margin-top:6px}
 .c-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
