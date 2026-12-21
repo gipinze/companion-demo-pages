@@ -286,7 +286,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .c-nl input{flex:1 1 200px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-bg);font-size:16px}
 .c-nl .c-btn{margin:0}
 .c-err{margin:8px 0 0;color:#c62828;font-size:13.5px}
-.c-al{display:block;padding:0;border:0;background:none;text-align:left;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--c-strong)}
+.c-al{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;border:0;background:none;text-align:left;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--c-strong)}
 .c-al svg,.c-al-img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;border-radius:10px;margin-bottom:6px}
 .c-al:hover span{color:var(--c-tx)}
 .c-listen{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-soft);font-weight:600;text-align:left;font-size:14px}
@@ -398,7 +398,7 @@ svg.spark :is(.s1,.s2){stroke:none}
 .sw-l:empty{display:none}
 .fld{margin-top:12px}
 .lbl{display:block;margin-bottom:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:#eef2f6}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:24px;background:#eef2f6}
 .seg-b{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:600;color:var(--mut)}
 .seg-b[aria-checked=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgb(11 17 32/.15)}
 .acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
