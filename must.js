@@ -35,7 +35,15 @@ export const WIDGETS = [
     ["phone", "Continue on your phone"], // patch 267
     ["report", "Report a mistake"], // patch 268
     ["comments", "What readers are saying"], // patch 269
-    ["steps", "Step by step"] // patch 270
+    ["steps", "Step by step"], // patch 270
+    ["match", "Match centre"], // patch 272
+    ["readlang", "Read in your language"], // patch 273
+    ["quote", "Share a quote"], // patch 274
+    ["comfort", "Reading comfort"], // patch 275
+    ["explain", "Explain my selection"], // patch 277
+    ["liveblog", "New since you arrived (live blogs)"], // patch 278
+    ["changed", "Updated since your last visit"], // patch 279
+    ["sources", "Sources in this article"] // patch 280
 ];
 export const WIDGET_IDS = WIDGETS.map(x => x[0]);
 export const sectionName = id => (SECTIONS.concat(WIDGETS).find(x => x[0] === id) || [id, id])[1];
@@ -217,7 +225,14 @@ export function widgetRows(s) {
         // patch 215: the publisher's sign-up endpoint and privacy page (both required), optional heading and list id
         ...newsletterRows(s, has("newsletter")),
         // patches 255 / 256: follow and save work on a site without a consent tool only when the site says so
-        ["ui.aianswer.keepNoCmp", (has("follow") || has("saved") || has("resume")) && s.keepNoCmp === true ? "true" : ""], // + 266 resume
+        ["ui.aianswer.keepNoCmp", (has("follow") || has("saved") || has("resume") || has("comfort") || has("changed")) && s.keepNoCmp === true ? "true" : ""], // + 266 resume, 275 comfort, 279 changed
+        ["ui.aianswer.readLangAlways", has("readlang") && s.readLangAlways === true ? "true" : ""], // patch 273
+        ["ui.aianswer.quoteBrand", has("quote") ? quoteBrandOk(s.quoteBrand) : ""], // patch 274
+        // patch 278: the live list (needed), one entry, and "Catch me up" off (the SDK default is on)
+        ["ui.aianswer.liveList", has("liveblog") ? selectorOk(s.liveList) : ""],
+        ["ui.aianswer.liveItem", has("liveblog") && selectorOk(s.liveList) ? selectorOk(s.liveItem) : ""],
+        ["ui.aianswer.liveCatchUp", has("liveblog") && selectorOk(s.liveList) && s.liveCatchUp === false ? "false" : ""],
+        ["ui.aianswer.changedNote", has("changed") ? selectorOk(s.changedNote) : ""], // patch 279
         // patch 261: the map needs the tile address AND its credit line (else a list, no map request)
         ["ui.aianswer.mapTiles", has("places") && mapReady(s) ? mapTilesOk(s.mapTiles) : ""],
         ["ui.aianswer.mapAttribution", has("places") && mapReady(s) ? mapCredit(s.mapAttribution) : ""],
@@ -272,6 +287,11 @@ export const emailOk = v => {
 export const selectorOk = v => {
     const t = String(v || "").trim();
     return t.length <= 200 && !/[\u0000-\u001f<>{}\\]/.test(t) ? t : "";
+};
+/** patch 274: the quote card's site name, up to 40 characters, no markup ("" when not) */
+export const quoteBrandOk = v => {
+    const t = String(v || "").replace(/\s+/g, " ").trim();
+    return t.length <= 40 && !/[<>]/.test(t) ? t : "";
 };
 export const reportReady = s => !!(s && (httpsOk(s.reportUrl) || emailOk(s.reportEmail)));
 export const newsletterReady = s => !!(httpsOk(s && s.newsletterUrl) && httpsOk(s && s.newsletterPrivacy));

@@ -2,7 +2,7 @@
 // service worker, no frames. The demo texts come from the local builder's demo data (public/site, public/mock/tram.js).
 // MUST values: must.js is an unchanged copy of the Companion dashboard's file; the settings object below follows
 // public/lib/config.js (dashSettings + mustOf).
-import { mustRows } from "./must.js?v=20261220";
+import { mustRows } from "./must.js?v=20261221";
 
 const $ = id => document.getElementById(id);
 function el(tag, attrs, ...kids) {
@@ -119,6 +119,26 @@ const NEWW = {
     comments: ["Several readers say Mill Street is much quieter now.", "Readers welcome the level platforms for prams and wheelchairs.", "A few still find the new overhead wires too heavy."],
     steps: ["Hold the Bay Card flat against the reader at the new gate.", "Wait for the green light and the short beep.", "Walk through before the gate closes.", "Tap again at the gate when you leave."]
 };
+// patches 272-275, 277-280, demo content. The quote and the explanations come from the article; the match, the live blog, the
+// return visit and the sources are labelled examples (this article is news with no links, so on a site those widgets stay hidden)
+const NEW2 = {
+    quote: ["We practised every night's job in the depot first, so the street only saw the final fit.", "Tomas Rhee, site manager"],
+    explainEx: "level boarding",
+    match: { home: "Harbour City", away: "Marlowe Bay", score: "2 – 1", info: "Full time · City League", goals: ["23' Goal, Ruiz", "58' Goal, Okafor", "81' Goal, Lind"], next: "Next: Marlowe Bay v Northpoint, Saturday" },
+    live: ["The first tram left Eastgate at 5.30; about 400 people rode before nine.", "The covered stops at Eastgate Market and Customs Square are open."],
+    changed: ["Fares have not changed.", "The old paper tickets will be accepted until the end of January."],
+    sources: [["Official documents", [["Marlowe Bay Transit: weekly progress notes", "transit.example"], ["City council: Line 4 budget decision", "council.example"]]],
+        ["Studies and data", [["Noise measured at Mill Street during test runs", "data.example"]]],
+        ["Social media posts", [["Marlowe Bay Transit: the first tram, on video", "social.example"]]]]
+};
+// patch 275: the reader's text options, on the article text only (never the card or the ads)
+const RC = { size: [["100 %", ""], ["130 %", "rc-130"], ["150 %", "rc-150"]], lines: [["Normal", ""], ["Wide lines", "rc-wide"]], col: [["Site", ""], ["Warm", "rc-warm"], ["Dark", "rc-dark"]] };
+function applyComfort() {
+    const b = $("body"); if (!b) return;
+    const on = S.on.includes("comfort"), r = W.rc || {};
+    b.classList.remove("rc-130", "rc-150", "rc-wide", "rc-warm", "rc-dark");
+    if (on) [RC.size[r.size || 0][1], RC.lines[r.lines || 0][1], RC.col[r.col || 0][1]].filter(Boolean).forEach(c => b.classList.add(c));
+}
 // a QR-like picture for the demo (21 x 21, three corner squares): drawn, not a working code
 function qrSvg() {
     let r = 7, d = "";
@@ -227,7 +247,12 @@ const SEC = [
     // patches 266-270 (built, tested in the lab, not live yet); letters 27+ use "_" + a letter in setup links
     ["resume", "Pick up where you left off", "A returning reader jumps back to where they stopped", 1], ["phone", "Continue on your phone", "A QR code of the page at the reader's point", 1],
     ["report", "Report a mistake", "The reader flags a passage to the newsroom", 1], ["comments", "What readers are saying", "Up to 3 points from the comments", 1],
-    ["steps", "Step by step", "How-to articles as a checklist", 1]
+    ["steps", "Step by step", "How-to articles as a checklist", 1],
+    // patches 272-275, 277-280 (built, tested in the lab, not live yet): setup-link letters "_a" to "_h"
+    ["match", "Match centre", "Score and key moments of a match report", 1], ["readlang", "Read in your language", "The whole article in the reader's language", 1],
+    ["quote", "Share a quote", "A picture card of a quote from the article", 1], ["comfort", "Reading comfort", "Text size, spacing and colours for the article", 1],
+    ["explain", "Explain my selection", "Select words in the article, tap Explain", 1], ["liveblog", "New since you arrived", "Live blogs: new updates and Catch me up", 1],
+    ["changed", "Updated since your last visit", "What changed since the reader's last visit", 1], ["sources", "Sources in this article", "The links the article cites, grouped", 1]
 ];
 const NOT_SECTION = ["share"]; // a switch (ui.aianswer.share), shown under each answer: never a row of the card
 const IDS = SEC.map(x => x[0]);
@@ -578,6 +603,68 @@ function sec(id) {
                 el("div", { class: "c-cm-f" }, el("b", { text: n === NEWW.steps.length ? "All done!" : `${n} of ${NEWW.steps.length} done` }),
                     next >= 0 ? el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.stepsDone = done.concat(next); R(); }, "data-k": "st-next", text: "Next step" }) : null));
         }
+    } else if (id === "match") {
+        box.append(...wt("Match centre", "Only on match reports"));
+        if (!W.matchEx) box.append(el("p", { class: "c-note", text: "This article is not a match report, so on a site this widget stays hidden. Both teams and the score must be in the article." }),
+            el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.matchEx = true; R(); }, "data-k": "match-ex", text: "See a match example" }));
+        else {
+            const m = NEW2.match;
+            box.append(el("p", { class: "c-sub", text: `Example from a match report (demo) · ${m.info}` }),
+                el("div", { class: "c-score", role: "group", "aria-label": `${m.home} ${m.score.replace("–", "to")} ${m.away}` }, el("span", { text: m.home }), el("b", { text: m.score }), el("span", { text: m.away })),
+                el("ul", { class: "c-cm" }, m.goals.map(t => el("li", { text: t }))), el("p", { class: "c-sub", text: m.next }));
+        }
+    } else if (id === "readlang") {
+        box.append(el("button", { type: "button", class: "c-chip c-tog", lang: "es", "aria-pressed": String(!!W.readlang), onclick: () => { W.readlang = !W.readlang; R(); }, "data-k": "readlang" }, "文 Leer este artículo en español"));
+        if (W.readlang) box.append(el("p", { class: "c-note", role: "status", text: "Demo: on a site the whole article shows here in Spanish, paragraph by paragraph, with \"Show original\". It is a machine translation; a paragraph that fails the check stays in the original." }));
+        box.append(el("p", { class: "c-sub", text: "Shown to readers whose browser uses another of the six languages." }));
+    } else if (id === "quote") {
+        const [q, who] = NEW2.quote;
+        box.append(...wt("Share a quote"), el("figure", { class: "c-qcard" }, el("span", { class: "c-qm", "aria-hidden": "true", text: "\u201C" }), el("blockquote", { text: q }),
+            el("figcaption", { text: `${who} · The Marlowe Bay Courier` })),
+            el("div", { class: "c-chips" }, ["Share", "Download", "Copy link"].map(t => el("button", { type: "button", class: "c-chip c-sm", onclick: () => toast(`Demo: nothing is shared. On a site "${t}" works on the reader's device; no AI call.`), "data-k": "q-" + t.split(" ")[0].toLowerCase(), text: t }))),
+            el("p", { class: "c-sub", text: "A quote from the article, or a sentence the reader selects." }));
+    } else if (id === "comfort") {
+        const r = W.rc || (W.rc = {});
+        const grp = (k, list, label) => el("div", { class: "c-chips", role: "group", "aria-label": label }, list.map(([t], i) => el("button", { type: "button", class: "c-chip c-sm c-tog", "aria-pressed": String((r[k] || 0) === i), onclick: () => { r[k] = i; R(); }, "data-k": `rc-${k}${i}`, text: t })));
+        box.append(...wt("Reading comfort", "For the article's text only, never the card or the ads"), grp("size", RC.size, "Text size"), grp("lines", RC.lines, "Line spacing"), grp("col", RC.col, "Colours"),
+            el("button", { type: "button", class: "c-more", onclick: () => { W.rc = {}; R(); }, "data-k": "rc-reset", text: "Reset" }));
+    } else if (id === "explain") {
+        const n = W.exN || 0;
+        box.append(...wt("Explain my selection", "Select a word or a sentence in the article, then tap Explain"));
+        if (W.ex) box.append(el("div", { class: "c-note c-ex", role: "status" }, el("p", null, el("b", { text: W.ex.q })), el("p", { text: "From the article: \u201C" + W.ex.quote + "\u201D" }), el("p", { class: "c-sub", text: "Demo: the sentence the answer is based on. On a site the answer explains it in plain words, from the article only." })));
+        box.append(n >= 5 ? el("p", { class: "c-sub", text: "5 of 5 questions used on this page view." }) : el("button", { type: "button", class: "c-chip c-sm", onclick: () => {
+            let t = String(window.getSelection ? window.getSelection() : "").replace(/\s+/g, " ").trim().slice(0, 300), ex = false;
+            if (!t || !$("body").contains((window.getSelection().anchorNode || {}).parentElement || null)) { t = NEW2.explainEx; ex = true; }
+            const q = t.length > 40 ? `Explain this part: \u201C${t.slice(0, 60)}${t.length > 60 ? "…" : ""}\u201D` : `What does \u201C${t}\u201D mean here?`;
+            const h = answerFor(t);
+            W.ex = { q: (ex ? "Nothing selected, an example: " : "") + q, quote: h.quote || ART.summary[0] };
+            W.exN = n + 1; R();
+        }, "data-k": "explain" }, "? Explain"),
+            el("p", { class: "c-sub", text: "On a site the button appears under the selection and the answer opens in a bubble right there, from the article only." }));
+    } else if (id === "liveblog") {
+        box.append(...wt("New since you arrived", "Only on live blogs"));
+        if (!W.liveEx) box.append(el("p", { class: "c-note", text: "This article is not a live blog, so on a site this widget stays hidden. The site names its live list in the settings." }),
+            el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.liveEx = true; R(); }, "data-k": "live-ex", text: "See a live-blog example" }));
+        else {
+            box.append(el("p", { class: "c-sub", text: "Example: \"Line 4 reopening day, live\" (demo)" }),
+                el("div", { class: "c-live" }, el("span", { text: "● 2 new updates since you arrived" }), el("button", { type: "button", class: "c-chip c-sm", onclick: () => toast("Demo: on a site this scrolls to the first new update."), "data-k": "live-show", text: "Show them" })));
+            if (!W.liveCU) box.append(el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.liveCU = true; R(); }, "data-k": "live-cu", text: "✦ Catch me up" }));
+            else box.append(el("ul", { class: "c-cm" }, NEW2.live.map(t => el("li", { text: t }))), el("p", { class: "c-sub", text: "From the new updates only. On a site this is a new AI call." }));
+        }
+    } else if (id === "changed") {
+        box.append(...wt("Updated since your last visit"));
+        if (!W.chEx) box.append(el("p", { class: "c-note", text: "Nothing shows on a first visit. When a reader comes back and the article has changed, the card shows up to three new or changed paragraphs. Only a short fingerprint of each paragraph is kept, never the text, and only with consent." }),
+            el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.chEx = true; R(); }, "data-k": "ch-ex", text: "See a return visit (example)" }));
+        else box.append(el("p", { class: "c-sub", text: "Example of a return visit (demo)" }),
+            el("div", { class: "c-note" }, el("span", { class: "c-new", text: "Changed" }), el("p", { text: NEW2.changed.join(" ") })),
+            el("p", { class: "c-sub", text: "With the article's own note, when it has one (\"Update:\" or \"Correction:\")." }));
+    } else if (id === "sources") {
+        box.append(...wt("Sources in this article"));
+        if (!W.srcEx) box.append(el("p", { class: "c-note", text: "This article links to no sources, so on a site this widget stays hidden: it needs at least two cited links." }),
+            el("button", { type: "button", class: "c-chip c-sm", onclick: () => { W.srcEx = true; R(); }, "data-k": "src-ex", text: "See an example" }));
+        else box.append(el("p", { class: "c-sub", text: "Example sources (demo)" }), ...NEW2.sources.map(([g, list]) => el("div", { class: "c-src" }, el("p", { class: "c-src-h", text: `${g} · ${list.length}` }),
+            el("ul", null, list.map(([t, d]) => el("li", null, el("button", { type: "button", class: "c-src-l", onclick: () => toast("Demo: example sources, nothing opens. On a site each opens in a new tab."), text: t }), el("span", { class: "c-sub", text: " " + d })))))),
+            el("p", { class: "c-sub", text: "Links to the site itself, share buttons, ads and e-mail links are left out." }));
     }
     return box;
 }
@@ -728,6 +815,7 @@ function showSource(quote) {
 /* ---------------- render the article's card and the floating layer ---------------- */
 const mount = $("card-mount"), vp = $("vp");
 function render() {
+    applyComfort();
     const fk = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
     const inCv = document.activeElement && document.activeElement.closest && !!document.activeElement.closest(".cv");
     const oldScroll = (document.querySelector(".cv-body") || {}).scrollTop || 0;
@@ -934,6 +1022,7 @@ function mustOf(s) {
     // patches 268 / 269: the newsroom's address and the site's comment list are the site's own (the demo has neither)
     if (s.on.includes("report")) extra.push(["ui.aianswer.reportEmail", "<the newsroom's corrections address>"]);
     if (s.on.includes("comments")) extra.push(["ui.aianswer.commentsList", "<CSS selector of the site's comment list>"]);
+    if (s.on.includes("liveblog")) extra.push(["ui.aianswer.liveList", "<CSS selector of the site's live-blog list>"]); // patch 278
     if (s.on.includes("sponsor")) extra.push(["ui.aianswer.sponsorFeed", DEMO.sponsorFeed], ["ui.aianswer.sponsorFaq", "true"]);
     // the card's ad is the card node's own template: its sizes set the ad's size (phones: the Mobile column)
     if (s.ad) {
@@ -1020,7 +1109,7 @@ const AT_REST = {
     lightbox: ["Lightbox: the card sits in the article, under the main image.", "Lightbox: a question opens a window over the dimmed article.", "Lightbox: the card sits in the article. Tap a question: a window opens over the dimmed article."]
 };
 const PAGE_TEXT = "After a question, the conversation becomes its own page, with ads on top, bottom, rails and between answers.";
-const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›", follow: "◉", saved: "⚑", share: "↗", numbers: "#", terms: "i", calendar: "31", places: "◎", resume: "↧", phone: "▯", report: "⚑", comments: "❝", steps: "☑" };
+const SEC_ICON = { listen: "♪", summary: "≡", facts: "✓", who: "@", simple: "Aa", poll: "%", quiz: "?", timeline: "↧", sponsor: "★", shop: "€", video: "▶", newsletter: "✉", also: "+", questions: "…", ask: "›", follow: "◉", saved: "⚑", share: "↗", numbers: "#", terms: "i", calendar: "31", places: "◎", resume: "↧", phone: "▯", report: "⚑", comments: "❝", steps: "☑", match: "vs", readlang: "文", quote: "❞", comfort: "Aa", explain: "?!", liveblog: "●", changed: "Δ", sources: "§" };
 function buildSite() {
     $("mode-tabs").replaceChildren(...MODES.map(([v, t]) => el("button", { type: "button", role: "radio", class: "mt", "data-mode": v, onclick: () => pickMode(v) },
         el("span", { class: "mt-pic" }), el("span", { class: "mt-t", text: t }))));

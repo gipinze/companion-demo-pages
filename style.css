@@ -917,3 +917,19 @@ svg.spark :is(.s1,.s2){stroke:none}
 .c-steps label::before{content:counter(cs) ".";font-weight:700;color:var(--c-ac)}
 .c-steps input{width:20px;height:20px;accent-color:var(--c-ac);flex:none}
 .c-steps li.ok span{text-decoration:line-through;color:var(--c-muted)}
+
+/* patches 272-275, 277-280 */
+.c-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border:1px solid var(--c-line);border-radius:10px;font-weight:600;color:var(--c-strong)}
+.c-score span:last-child{text-align:right}.c-score b{font-size:20px}
+.c-qcard{margin:8px 0;max-width:340px;padding:16px 18px;border-radius:12px;background:#0a4f63;color:#fff}
+.c-qcard .c-qm{display:block;font:700 30px/1 Georgia,serif;color:#7fdcee}.c-qcard blockquote{margin:4px 0 8px;font:600 16px/1.4 "Source Serif 4",Georgia,serif;color:#fff}
+.c-qcard figcaption{font-size:12.5px;color:#d8f3f8}
+.c-ex p{margin:0 0 6px}.c-ex p:last-child{margin:0}
+.c-live{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;border:1px solid var(--c-line);border-radius:10px;font-weight:600;color:var(--c-strong)}
+.c-new{display:inline-block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-ac)}.c-note .c-new+p{margin:0}
+.c-src{margin-top:8px}.c-src-h{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--c-strong)}.c-src ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.c-src-l{padding:0;border:0;background:none;font:inherit;font-size:14px;color:var(--c-ac);text-decoration:underline;text-underline-offset:2px;text-align:left;cursor:pointer}
+.body.rc-130{font-size:calc(clamp(17px,2.6cqi,19px)*1.3)}.body.rc-150{font-size:calc(clamp(17px,2.6cqi,19px)*1.5)}
+.body.rc-wide{line-height:2.05;letter-spacing:.02em;word-spacing:.08em}
+.body.rc-warm{background:#fbf3e4;color:#2b2118;box-shadow:0 0 0 14px #fbf3e4}
+.body.rc-dark{background:#15191f;color:#e8e6e3;box-shadow:0 0 0 14px #15191f}.body.rc-dark h2,.body.rc-dark figcaption,.body.rc-dark blockquote{color:#e8e6e3}
